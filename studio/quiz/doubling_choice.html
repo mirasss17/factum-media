@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-600-normal.woff2)}
+@font-face{font-family:U;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+20B8}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+20B8}
+html,body{margin:0;background:#0d0b24}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
+window.DUR=14.5;
+const GOLD='#ffc83d',TEAL='#3fd6c6',RED='#ff3b5c',INK='#ffffff',DIM='rgba(255,255,255,.6)';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>1-Math.pow(1-cl(t),3);
+const back=t=>{t=cl(t);const s=1.7;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+// day schedule (shared with sound.py)
+const K=[[2.6,1],[5.6,15],[6.8,15],[8.0,21],[9.0,21],[10.8,30]];
+function dayAt(t){if(t<=K[0][0])return 1;for(let i=1;i<K.length;i++){if(t<=K[i][0]){const[a,da]=K[i-1],[b,db]=K[i];return da+(db-da)*((t-a)/(b-a));}}return 30;}
+function txt(s,X,Y,size,col,font='U9',align='center',alpha=1){x.save();x.globalAlpha*=alpha;x.font=`${size}px ${font}`;x.textAlign=align;x.textBaseline='middle';x.fillStyle=col;x.fillText(s,X,Y);x.restore();}
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
+function pill(s,X,Y,size,bg,col,alpha=1,sc=1){x.save();x.globalAlpha*=alpha;x.translate(X,Y);x.scale(sc,sc);x.font=`${size}px U9`;const w=x.measureText(s).width+size*1.1,h=size*1.9;x.fillStyle='rgba(0,0,0,.35)';rr(-w/2,-h/2+8,w,h,h/2);x.fill();x.fillStyle=bg;rr(-w/2,-h/2,w,h,h/2);x.fill();x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.fillText(s,0,3);x.restore();}
+function bg(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b1550');g.addColorStop(1,'#07061a');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(255,255,255,.045)';x.lineWidth=2;for(let i=0;i<=W;i+=90){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}for(let j=(t*30)%90;j<=H;j+=90){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}}
+function card(Y,letter,col,big,small,alpha,sc){x.save();x.globalAlpha=alpha;x.translate(W/2,Y);x.scale(sc,sc);
+ x.fillStyle='rgba(255,255,255,.07)';rr(-460,-150,920,300,44);x.fill();x.strokeStyle=col;x.lineWidth=6;rr(-460,-150,920,300,44);x.stroke();
+ x.fillStyle=col;x.beginPath();x.arc(-340,0,82,0,7);x.fill();txt(letter,-340,4,96,'#100c2e');
+ txt(big,90,-38,big.length>9?74:92,INK);txt(small[0],90,48,30,DIM,'U');if(small[1])txt(small[1],90,92,30,DIM,'U');x.restore();}
+const coins=[];for(let i=0;i<70;i++)coins.push({x:Math.random()*W,v:600+Math.random()*900,d:Math.random()*0.9,r:16+Math.random()*16,s:Math.random()*6});
+window.renderAt=function(t){
+ x.setTransform(1,0,0,1,0,0);bg(t);
+ // ---------- intro: question + 2 cards ----------
+ const out=ease((t-2.0)/0.4); // 0..1 leaving
+ if(t<2.45){const a=1-out;
+  txt('ЧТО ВЫБЕРЕШЬ?',W/2,420-out*80,80,INK,'U9','center',a);
+  card(720-out*60,'A',TEAL,'1 000 000 ₸',['прямо сейчас'],a,1+0.02*Math.sin(t*6));
+  txt('ИЛИ',W/2,925-out*60,48,RED,'U9','center',a);
+  card(1130-out*60,'B',GOLD,'1 ₸',['и он удваивается каждый день','30 дней подряд'],a,1+0.02*Math.sin(t*6+3));
+  txt('досмотри до 30-го дня',W/2,1400-out*60,40,DIM,'U','center',a*(0.6+0.4*Math.sin(t*5)));}
+ // ---------- counting ----------
+ if(t>=2.35){const a=ease((t-2.35)/0.4);const d=dayAt(t),di=Math.floor(d+1e-6);
+  const Bc=Math.pow(2,d-1),Bv=Math.pow(2,di-1),A=1e6;
+  const fin=ease((t-10.8)/0.5);
+  x.save();x.globalAlpha=a;
+  // day header
+  const dayPop=1+0.12*Math.max(0,1-((d%1)*4));
+  x.save();x.translate(W/2,300);x.scale(dayPop,dayPop);txt('ДЕНЬ '+di,0,0,88,INK);x.restore();
+  // progress dots
+  for(let i=0;i<30;i++){const px=W/2-29*14+i*28;x.fillStyle=i<di?GOLD:'rgba(255,255,255,.15)';x.beginPath();x.arc(px,395,8,0,7);x.fill();}
+  // big B number
+  const over=Bv>=A;
+  txt('B',W/2,470,40,GOLD,'U9');
+  x.save();x.translate(W/2,555);const sc=fin>0?1+0.15*back((t-10.8)/0.6)-0.15*cl((t-11.4)/0.4):1;x.scale(sc,sc);
+  const s=fmt(Bv)+' ₸';txt(s,0,0,s.length>12?96:112,over?GOLD:INK);x.restore();
+  // bars
+  const base=1360,maxH=520,mx=Math.max(A,Bc);
+  const hA=Math.max(8,A/mx*maxH),hB=Math.max(8,Bc/mx*maxH);
+  const bw=300,xa=W/2-190-bw/2,xb=W/2+190-bw/2;
+  x.fillStyle='rgba(255,255,255,.12)';x.fillRect(80,base,W-160,4);
+  let g=x.createLinearGradient(0,base-hA,0,base);g.addColorStop(0,TEAL);g.addColorStop(1,'#1c7f78');x.fillStyle=g;rr(xa,base-hA,bw,hA,[24,24,0,0]);x.fill();
+  g=x.createLinearGradient(0,base-hB,0,base);g.addColorStop(0,'#ffe082');g.addColorStop(1,'#d9890b');x.fillStyle=g;rr(xb,base-hB,bw,hB,[24,24,0,0]);x.fill();
+  txt('A',xa+bw/2,base+55,52,TEAL);txt('B',xb+bw/2,base+55,52,GOLD);
+  txt('1 000 000 ₸',xa+bw/2,base+115,32,DIM,'U');txt('1 ₸ × 2 каждый день',xb+bw/2,base+115,28,DIM,'U');
+  if(hA<maxH*0.6)txt('1 млн',xa+bw/2,base-hA-40,36,TEAL,'U9');
+  x.restore();
+  if(t>10.8){
+   for(const k of coins){const tt=t-10.8-k.d;if(tt<0)continue;const y=-60+k.v*tt;if(y>H+60)continue;x.save();x.translate(k.x,y);x.scale(Math.cos(k.s+tt*8),1);x.fillStyle=GOLD;x.beginPath();x.arc(0,0,k.r,0,7);x.fill();x.fillStyle='#d9890b';x.beginPath();x.arc(0,0,k.r*0.62,0,7);x.fill();x.restore();}
+  }
+  // sticker day 15
+  const s15=t>5.6&&t<6.95?1:0;if(s15){const p=back((t-5.6)/0.35),q=1-cl((t-6.75)/0.2);
+   pill('ВСЕГО 16 384 ₸ ЗА 15 ДНЕЙ',W/2,690,44,RED,'#fff',q,p*q);
+   txt('здесь сдаётся почти каждый',W/2,780,40,INK,'U','center',q*cl((t-5.8)/0.3));}
+  // sticker day 21
+  if(t>8.0&&t<9.15){const p=back((t-8.0)/0.35),q=1-cl((t-8.95)/0.2);
+   x.save();x.globalAlpha=0.35*(1-cl((t-8.0)/0.4));x.fillStyle='#fff';x.fillRect(0,0,W,H);x.restore();
+   pill('ДЕНЬ 21: B ОБОГНАЛ A',W/2,690,50,RED,'#fff',q,p*q);
+   txt('1 048 576 ₸ > 1 000 000 ₸',W/2,780,40,INK,'U','center',q*cl((t-8.2)/0.3));}
+  // finale
+  if(t>10.8){const f1=back((t-11.0)/0.45),f2=ease((t-11.9)/0.5);
+   pill('В 536 РАЗ БОЛЬШЕ, ЧЕМ A',W/2,690,48,RED,'#fff',cl((t-11.0)/0.15),f1);
+   x.save();x.globalAlpha=f2;x.fillStyle='rgba(10,8,30,.88)';rr(90,860,900,270,40);x.fill();x.restore();
+   txt('А ТЫ БЫ ДОЖДАЛСЯ?',W/2,945,56,INK,'U9','center',f2);
+   txt('пиши в комментариях A или B',W/2,1050,40,GOLD,'U','center',f2);}
+ }
+ // end fade (loop to start-ish)
+ if(t>14.2){x.fillStyle=`rgba(7,6,26,${cl((t-14.2)/0.3)})`;x.fillRect(0,0,W,H);}
+};
+Promise.all([document.fonts.load('600 40px U'),document.fonts.load('900 60px U9'),document.fonts.load('600 40px U','₸0'),document.fonts.load('900 60px U9','₸0')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
