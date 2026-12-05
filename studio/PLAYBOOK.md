@@ -26,7 +26,7 @@ B. **metaphor_bright** — `studio/neuron/bright_books.html`, `bright_coins.html
 C. **transformation** — `studio/neuron/room_build.html` (room that builds itself). Use for "что будет, если…", "до/после", "комната/город/тело через N лет". 12–20 s.
 D. **kinetic quiz / countdown** — new HTML+canvas each time (example: `studio/quiz/doubling_choice.html`): big type, 3 fast beats, answer reveal, "напиши ответ в комментариях". 8–15 s. Strong comment bait.
 E. **relatable split-screen** — "Ты в понедельник vs ты в пятницу", "Ожидание vs реальность": top/bottom halves with stickmen. 8–12 s.
-F. **story** — `studio/story2d/` (2D stickman canvas engine; examples: desert survival, night-phone mystery). 30–60 s. Voice only if `~/.secrets/gemini_key_chat` exists (tools/tts.py, model gemini-3.1-flash-tts-preview, voice Fenrir, check every block with tools/asr.py word-for-word); otherwise large on-screen captions + music.
+F. **story** — `studio/story2d/` (2D stickman canvas engine; examples: desert survival, night-phone mystery). 30–60 s. NO AI voiceover (see Voice rule) — large on-screen captions + music + SFX.
 Invent new formats too; when one works, add it here.
 
 Mechanics you can change inside templates: labels, moral line, colours, props (books/coins/blocks), counters, camera path, confetti, durations. The A-vs-B climb is only one mechanic — also try: pushing a boulder, filling a jar, a crowd walking one way, a bar chart growing, two paths splitting, a timer race.
@@ -73,6 +73,9 @@ J. **list / top-3** — "3 привычки, которые делают теб�
 - Characters big in frame (fill ≥ 40% of width), warm saturated palettes, one clear focal point.
 - Examples: studio/toon/budilnik_vs_podushka.html, homa_bublik.html, cat_righting.html, kz_3_facts.html; studio/fruitdrama/ep2_alma_banan.html (multi-voice KZ).
 - Multi-voice: studio/tools/vo2.py (per-character pitch; sync mouths to the printed VO timings).
+
+## Voice rule (Miras, 06.12.2026)
+Miras: the AI voiceovers sound weak and robotic («как от трупа робота»). Until he approves a new voice sample himself, publish NO synthetic narration. Tell the story with big on-screen text, music and synced SFX. A new voice pipeline (acting direction per line, emotion, pauses, music ducking) may be tested only as a sample file sent to Miras, never published automatically.
 
 ## Hooks (rotate types)
 Conflict on frame 0 (A vs B labels visible) · shocking number · direct question to "ты" · "Это одна и та же…" · countdown "3 секунды" · forbidden/secret ("никто не говорит…") · POV · open loop ("в конце поймёшь").
