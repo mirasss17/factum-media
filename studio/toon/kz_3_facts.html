@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-ext-800-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#0e1b3d}canvas{display:block}
+</style><script src="toon.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl,eio}=T;
+const F1=2.6,F2=7.8,F3=13.0,CTA=18.2;window.DUR=21.4;
+window.EV=[{t:F1,k:'fact'},{t:F2,k:'fact'},{t:F3,k:'fact'},{t:F2+1.2,k:'launch'},{t:CTA,k:'cta'}];
+const KT={size:58,font:'M',weight:800,sticker:true};
+function title(t){T.sky('#2b1d6e','#ff7aa8');T.sparkles(t,30,2,'#fff6c0');
+ // steppe + mountains
+ x.fillStyle='#5a3fa8';x.beginPath();x.moveTo(0,1300);for(const [px,py] of [[150,1000],[300,1150],[480,900],[650,1120],[820,980],[1080,1200]])x.lineTo(px,py);x.lineTo(1080,1920);x.lineTo(0,1920);x.fill();
+ x.fillStyle='#fff';for(const [px,py] of [[150,1000],[480,900],[820,980]]){x.beginPath();x.moveTo(px-50,py+60);x.lineTo(px,py);x.lineTo(px+50,py+60);x.quadraticCurveTo(px,py+40,px-50,py+60);x.fill();}
+ T.hills(1350,'#ffcf5a',30,2,t,0.2);
+ // sun with face
+ const sy=760+Math.sin(t*2)*10;x.beginPath();x.arc(540,sy,150,0,7);T.shade(540,sy,150,'#ffd23f');T.eyes(540,sy-20,30,{blink:T.blink(t,4),look:[0,0.2],lid:'#ffd23f'});T.mouth(540,sy+40,30,{mood:'happy',open:0});T.blush(540,sy-20,30,0.5);
+ x.save();x.globalAlpha=.35;x.strokeStyle='#ffd23f';x.lineWidth=14;x.lineCap='round';for(let i=0;i<16;i++){const a=i/16*Math.PI*2+t*0.4;x.beginPath();x.moveTo(540+Math.cos(a)*190,sy+Math.sin(a)*190);x.lineTo(540+Math.cos(a)*240,sy+Math.sin(a)*240);x.stroke();}x.restore();
+ T.sticker('Қазақстан туралы',540,330,66,0,t,{static:true,font:'M',weight:800});T.sticker('3 таңғаларлық факт',540,430,72,0,t,{static:true,font:'M',weight:800,color:'#ffd23f'});
+ T.sticker('Үшіншісін көбі білмейді 😳',540,1500,46,0.6,t,{font:'M',weight:800,color:'#bff7d0',rot:-0.03});}
+function badge(n,t,t0){const p=back((t-t0-0.1)/0.4,2.4);x.save();x.translate(540,260);x.scale(p,p);x.fillStyle='#1b1030';x.beginPath();x.arc(0,0,78,0,7);x.fill();x.strokeStyle='#ffd23f';x.lineWidth=8;x.stroke();T.text(n,0,6,{size:84,font:'U9',color:'#ffd23f'});x.restore();}
+function fact1(t){T.sky('#a8f0c6','#e9fff1');const k=t-F1;
+ // mountains
+ x.fillStyle='#7fa7d9';x.beginPath();x.moveTo(0,1100);for(const [px,py] of [[120,820],[300,960],[520,700],[760,930],[930,780],[1080,900]])x.lineTo(px,py);x.lineTo(1080,1920);x.lineTo(0,1920);x.fill();
+ x.fillStyle='#fff';for(const [px,py] of [[120,820],[520,700],[930,780]]){x.beginPath();x.moveTo(px-60,py+70);x.lineTo(px,py);x.lineTo(px+60,py+70);x.quadraticCurveTo(px,py+45,px-60,py+70);x.fill();}
+ T.hills(1150,'#4cc35a',40,1,t,0);T.hills(1350,'#3aa84a',30,3,t,0);
+ // tree
+ x.fillStyle='#7a4a2a';x.strokeStyle='#1b1030';x.lineWidth=10;x.beginPath();x.moveTo(500,1400);x.lineTo(520,1080);x.lineTo(560,1080);x.lineTo(580,1400);x.closePath();x.fill();x.stroke();
+ const C=[[-150,-60,140],[150,-60,150],[0,-200,170],[0,-20,150]];x.lineWidth=16;for(const [dx,dy,r] of C){x.beginPath();x.arc(540+dx,1000+dy,r,0,7);x.stroke();}const g=x.createRadialGradient(470,850,30,540,950,330);g.addColorStop(0,'#8ae86a');g.addColorStop(1,'#2f9a3f');x.fillStyle=g;for(const [dx,dy,r] of C){x.beginPath();x.arc(540+dx,1000+dy,r,0,7);x.fill();}
+ // apples with faces, popping
+ const A=[[400,930],[660,910],[540,800],[460,1060],[640,1050],[760,980],[330,1010]];A.forEach(([ax,ay],i)=>{const p=back((k-0.3-i*0.12)/0.4,2.4);if(p<=0)return;x.save();x.translate(ax,ay+Math.sin(t*3+i)*5);x.scale(p,p);x.beginPath();x.arc(0,0,44,0,7);T.shade(0,0,44,'#e3242f');x.fillStyle='#3fae3a';x.beginPath();x.ellipse(14,-46,16,8,-0.5,0,7);x.fill();T.eyes(0,-4,11,{blink:T.blink(t,i),lid:'#e3242f'});T.mouth(0,14,11,{mood:'happy'});x.restore();});
+ badge('1',t,F1);
+ T.sticker('Әлемдегі алманың атасы —',540,420,52,F1+0.3,t,{font:'M',weight:800});T.sticker('Алатаудың жабайы алмасы 🍎',540,500,52,F1+0.6,t,{font:'M',weight:800,color:'#ff4d6d'});
+ T.text('Malus sieversii',540,1560,{size:34,font:'M',weight:800,sticker:true,color:'#e9fff1'});}
+function fact2(t){T.sky('#140b3d','#4a2a8a');T.sparkles(t,50,5,'#fff');const k=t-F2;
+ x.fillStyle='#d9a75a';x.fillRect(0,1450,1080,470);T.hills(1440,'#c48f45',20,2,t,0);
+ // launch tower
+ x.strokeStyle='#ffb347';x.lineWidth=10;for(let i=0;i<9;i++){x.beginPath();x.moveTo(300,1450-i*60);x.lineTo(360,1390-i*60);x.stroke();}x.beginPath();x.moveTo(300,1450);x.lineTo(300,910);x.moveTo(360,1450);x.lineTo(360,910);x.stroke();
+ const lift=k>1.2?Math.pow(k-1.2,2)*160:0;const ry=1180-lift,sh=k>0.8&&k<1.6?Math.sin(t*80)*4:0;
+ // smoke
+ if(k>0.8){for(let i=0;i<14;i++){const s=((k*1.3+i/14)%1);x.save();x.globalAlpha=0.8*(1-s);x.fillStyle='#fff';x.beginPath();x.arc(540+(i%2?1:-1)*(40+s*260)*((i%5)/5+0.4),1450-s*60,40+s*90,0,7);x.fill();x.restore();}}
+ x.save();x.translate(540+sh,ry);
+ // flame
+ if(k>0.8){const fl=60+Math.sin(t*40)*15+(k>1.2?60:0);x.beginPath();x.moveTo(-40,150);x.quadraticCurveTo(0,150+fl*2.2,40,150);x.fillStyle='#ffd23f';x.fill();x.beginPath();x.moveTo(-22,150);x.quadraticCurveTo(0,150+fl*1.3,22,150);x.fillStyle='#ff6a3d';x.fill();}
+ // rocket body
+ x.beginPath();x.moveTo(0,-260);x.quadraticCurveTo(95,-140,80,150);x.lineTo(-80,150);x.quadraticCurveTo(-95,-140,0,-260);T.shade(0,-60,200,'#f4f6ff');
+ x.fillStyle='#e8323f';x.beginPath();x.moveTo(0,-260);x.quadraticCurveTo(55,-200,68,-150);x.lineTo(-68,-150);x.quadraticCurveTo(-55,-200,0,-260);x.fill();x.stroke();
+ for(const d of[-1,1]){x.beginPath();x.moveTo(d*78,60);x.lineTo(d*140,170);x.lineTo(d*80,150);x.closePath();T.shade(d*100,120,60,'#e8323f');}
+ x.beginPath();x.arc(0,-50,46,0,7);x.fillStyle='#8fd0ff';x.fill();x.lineWidth=10;x.strokeStyle='#1b1030';x.stroke();
+ T.eyes(0,-56,12,{look:[0,-0.3],blink:T.blink(t,7),mood:k>1.2?'shock':'happy',lid:'#8fd0ff'});T.mouth(0,-32,12,{mood:k>1.2?'shock':'happy'});
+ x.restore();
+ badge('2',t,F2);
+ T.sticker('Адамзаттың алғашқы',540,420,54,F2+0.3,t,{font:'M',weight:800});T.sticker('ғарышкері Байқоңырдан',540,500,54,F2+0.5,t,{font:'M',weight:800,color:'#ffd23f'});T.sticker('ұшты 🚀',540,580,54,F2+0.7,t,{font:'M',weight:800,color:'#ffd23f'});
+ T.text('Гагарин · 1961',540,1600,{size:40,font:'M',weight:800,sticker:true,color:'#fff'});}
+function fact3(t){T.sky('#4fb6ff','#bfe7ff');const k=t-F3;
+ // ocean edges with waves trying
+ const reach=Math.sin(t*2.2)*30;
+ x.fillStyle='#1f7fd6';x.fillRect(0,0,150+reach,1920);x.fillRect(930-reach,0,150+reach,1920);
+ x.strokeStyle='#fff';x.lineWidth=8;for(let j=0;j<10;j++){x.beginPath();x.arc(150+reach,j*200+60,30,-Math.PI/2,Math.PI/2);x.stroke();x.beginPath();x.arc(930-reach,j*200+160,30,Math.PI/2,Math.PI*1.5);x.stroke();}
+ // wave faces
+ for(const [wx,d] of [[110+reach,1],[970-reach,-1]]){x.beginPath();x.arc(wx,1100,70,0,7);T.shade(wx,1100,70,'#3aa0ff');T.eyes(wx+d*8,1090,16,{look:[d,0],mood:'sad',blink:T.blink(t,d>0?8:9),lid:'#3aa0ff'});T.mouth(wx+d*8,1120,16,{mood:'sad'});}
+ // KZ blob character (steppe), wide
+ const p=back((k-0.2)/0.5,2);x.save();x.translate(540,1150);x.scale(p,p);x.rotate(Math.sin(t*2)*0.03);
+ x.beginPath();x.moveTo(-330,-60);x.bezierCurveTo(-300,-190,-120,-170,-40,-200);x.bezierCurveTo(80,-240,220,-150,330,-170);x.bezierCurveTo(380,-80,320,20,350,90);x.bezierCurveTo(260,190,90,150,-40,190);x.bezierCurveTo(-200,220,-340,140,-330,-60);T.shade(0,0,360,'#ffcf5a');
+ x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.ellipse(-150,-90,80,30,-0.2,0,7);x.fill();
+ T.eyes(0,-40,40,{blink:T.blink(t,3),mood:'smug',look:[Math.sin(t*1.5),0],lid:'#ffcf5a'});T.mouth(0,30,40,{mood:'smug'});T.blush(0,-40,40,0.5);
+ // flag-ish cap colors: own design sky-blue cap with sun
+ x.restore();
+ badge('3',t,F3);
+ T.sticker('Теңізге шыға алмайтын',540,420,54,F3+0.3,t,{font:'M',weight:800});T.sticker('ең үлкен ел — біз! 🌍',540,500,58,F3+0.5,t,{font:'M',weight:800,color:'#ffd23f'});
+ T.text('Каспий — көл, теңіз емес 😉',540,1560,{size:36,font:'M',weight:800,sticker:true,color:'#fff'});}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);x.save();T.camera(t,[[F1,0.06],[F2,0.06],[F3,0.06],[F2+1.2,0.04]],[[F2+0.8,1.0,6]]);
+ const scenes=[[0,title],[F1,fact1],[F2,fact2],[F3,fact3]];
+ let cur=0;for(let i=0;i<scenes.length;i++)if(t>=scenes[i][0])cur=i;
+ if(cur>0&&t-scenes[cur][0]<0.45){scenes[cur-1][1](t);const r=ease((t-scenes[cur][0])/0.45)*1300;x.save();x.beginPath();x.arc(540,960,r,0,7);x.clip();scenes[cur][1](t);x.restore();x.strokeStyle='#fff';x.lineWidth=14;x.beginPath();x.arc(540,960,r,0,7);x.stroke();}
+ else scenes[cur][1](t);
+ x.restore();
+ if(t>=CTA){const a=ease((t-CTA)/0.35),s=0.8+0.2*back((t-CTA)/0.5,2.2);x.save();x.globalAlpha=a;x.fillStyle='rgba(15,20,50,.6)';x.fillRect(0,0,1080,1920);x.translate(540,900);x.scale(s,s);
+  x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-460,-250,920,500,60);x.fill();x.stroke();T.text('Қайсысын білмедің?',0,-150,{size:60,font:'M',weight:800,color:'#1b1030'});
+  for(let i=0;i<3;i++){const X=-260+i*260;x.fillStyle=['#ff4d6d','#8f7cff','#ffcf5a'][i];x.beginPath();x.arc(X,-10,80,0,7);x.fill();x.stroke();T.text(String(i+1),X,-4,{size:84,font:'U9',color:'#1b1030'});}
+  x.fillStyle='#1b1030';T.rr(-360,100,720,100,40);x.fill();T.text('Комментке жаз 👇',0,152,{size:46,font:'M',weight:800,color:'#fff'});x.restore();}
+ T.vignette(0.25);
+};
+Promise.all([document.fonts.load('800 40px M','әғқңөұүһі Қазақстан'),document.fonts.load('800 40px M','abc 1961 Malus'),document.fonts.load('900 60px U9','123'),document.fonts.load(`40px ${T.EMO}`,'😳🍎🚀🌍😉👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
