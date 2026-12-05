@@ -60,6 +60,13 @@ I. **wait for it** — slow build with a counter/progress, punchline at the end;
 K. **deadpan protocol** — tactical HUD (terminal/hazard tape), dry military checklist about a trivial life thing, balance/countdown counters, twist + loop to frame 0. Template: `studio/protocol/do_zarplaty.html` (edit STEPS; EV → ev.json → protocol_sound.py). 18–22 s.
 J. **list / top-3** — "3 привычки, которые делают тебя бедным", big numbers, 1 beat each, under 15 s.
 
+## Owner feedback 05.12 (MUST)
+- ONE language per video: either Russian or Kazakh. Never duplicate text in two languages (viewers can't read both in a short video). Caption in the same language.
+- Add voiceover where it helps (stories, what-if, explainers, lists); skip it for pure music/visual gags.
+- Free TTS: piper (`pip install piper-tts`), voices from GitHub (HF is blocked): `https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-ru-irinia-medium.tar.gz` (RU, female), `voice-kk-issai-high.tar.gz` (KZ, 6 speakers, use -s 0 male / 3 female). Extract to /home/claude/voices/.
+- Pipeline: `studio/tools/vo.py model spk vo.json vo.wav DUR` (fits each line into its [start,end] window; spell numbers as words, avoid long dashes) → `duck.py music.wav vo.wav sound.wav` → `mux.sh out.mp4` (iterative −14 LUFS). sfx.py = shared synth helpers.
+- piper reads slowly (~2 words/s): keep VO lines short; on-screen text = shorter version of the VO.
+
 ## Hooks (rotate types)
 Conflict on frame 0 (A vs B labels visible) · shocking number · direct question to "ты" · "Это одна и та же…" · countdown "3 секунды" · forbidden/secret ("никто не говорит…") · POV · open loop ("в конце поймёшь").
 
