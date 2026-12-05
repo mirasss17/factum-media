@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+00B7,U+00D7,U+2070-209F}
+html,body{margin:0;background:#050816}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>1-Math.pow(1-cl(t),3);
+const eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const back=t=>{t=cl(t);const s=1.8;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const EMO='"Noto Color Emoji"';
+const CY='#38e8ff',PK='#ff3d8b',YL='#ffd84a',WH='#ffffff',DIM='rgba(255,255,255,.62)';
+window.DUR=18;
+// beats (shared with sound): [time,label]
+window.EV=[{t:3.2,k:'order'},{t:6.3,k:'chaos'},{t:10.6,k:'formula'},{t:12.9,k:'punch'},{t:14.8,k:'cta'}];
+const ITEMS=['🧦','📚','☕','📱','👕','🎧','🍕','🎮','👟','🔑'];
+function rnd(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280;}}
+function messy(k){const r=rnd(k*31+7);return ITEMS.map((_,i)=>({x:140+r()*800,y:860+r()*330,a:(r()-.5)*1.6}));}
+const TIDY=ITEMS.map((_,i)=>({x:162+i*84,y:668,a:0}));
+// shuffle times during chaos (accelerating)
+const SH=[];{let t=6.55,d=0.42;while(t<10.3){SH.push(t);t+=d;d=Math.max(0.12,d*0.82);}}
+window.EV.push(...SH.map(t=>({t,k:'shuf'})));
+function posAt(t,i){
+ const M0=messy(0);
+ if(t<3.2)return M0[i];
+ if(t<6.3){const p=eio((t-3.3-i*0.12)/0.7);return lerp(M0[i],TIDY[i],p,1);}
+ // chaos: from tidy -> messy(1) -> messy(2) ...
+ let prev=TIDY[i],k=0;for(let j=0;j<SH.length;j++){if(t>=SH[j]){prev=j==0?TIDY[i]:messy(j)[i];k=j+1;}}
+ if(k===0)return TIDY[i];
+ const st=SH[k-1],dur=Math.min(0.3,(SH[k]||st+0.4)-st);const p=eio((t-st)/dur);return lerp(prev,messy(k)[i],p,1);}
+function lerp(a,b,p,arc){return{x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p-Math.sin(Math.PI*p)*120*arc,a:a.a+(b.a-a.a)*p};}
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
+function txt(s,X,Y,font,col,align='center',glow=0){x.save();x.font=font;x.fillStyle=col;x.textAlign=align;x.textBaseline='middle';if(glow){x.shadowColor=col;x.shadowBlur=glow;}x.fillText(s,X,Y);x.restore();}
+function bg(t){x.fillStyle='#050816';x.fillRect(0,0,W,H);
+ const g=x.createRadialGradient(W/2,900,50,W/2,900,1100);g.addColorStop(0,'rgba(56,232,255,.13)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ // drifting particles
+ const r=rnd(5);for(let i=0;i<70;i++){const px=(r()*W+t*20*(r()-.5))%W,py=(r()*H-t*(10+r()*25)+H*4)%H;x.fillStyle=`rgba(160,230,255,${.15+r()*.35})`;x.beginPath();x.arc(px,py,1.5+r()*2.5,0,7);x.fill();}}
+function room(t){x.save();x.strokeStyle='rgba(56,232,255,.75)';x.lineWidth=4;x.shadowColor=CY;x.shadowBlur=14;
+ rr(90,540,900,700,36);x.stroke();
+ // shelf
+ x.beginPath();x.moveTo(120,712);x.lineTo(960,712);x.stroke();
+ for(let i=0;i<10;i++){x.globalAlpha=.25;x.beginPath();x.moveTo(120+i*84+84,712);x.lineTo(120+i*84+84,722);x.stroke();}
+ x.globalAlpha=1;
+ // floor
+ x.beginPath();x.moveTo(90,1110);x.lineTo(990,1110);x.stroke();
+ // window
+ x.globalAlpha=.5;rr(700,770,200,150,10);x.stroke();x.beginPath();x.moveTo(800,770);x.lineTo(800,920);x.moveTo(700,845);x.lineTo(900,845);x.stroke();
+ x.restore();}
+window.renderAt=function(t){
+ x.setTransform(1,0,0,1,0,0);bg(t);
+ // ---- headline ----
+ const f1=1-ease((t-10.3)/0.4);
+ if(t<10.7){x.save();x.globalAlpha=f1;
+  txt('Бардак в твоей комнате —',W/2,270,'900 50px U9',WH);
+  const p=1+0.04*Math.sin(t*5);x.translate(W/2,385);x.scale(p,p);txt('это ФИЗИКА',0,0,'900 96px U9',CY,'center',30);x.restore();}
+ // ---- room + items ----
+ const roomA=t<10.6?1:1-ease((t-10.6)/0.5)*0.88;
+ x.save();x.globalAlpha=roomA;room(t);
+ for(let i=0;i<ITEMS.length;i++){const p=posAt(t,i);let jig=t<3.2?Math.sin(t*3+i)*4:0;
+  x.save();x.translate(p.x,p.y+jig);x.rotate(p.a);x.font=`72px ${EMO}`;x.textAlign='center';x.textBaseline='middle';x.fillText(ITEMS[i],0,0);x.restore();}
+ x.restore();
+ // ---- labels / counters ----
+ if(t>=3.2&&t<6.4){const a=ease((t-3.2)/0.3)*(1-ease((t-6.1)/0.3));x.save();x.globalAlpha=a;
+  txt('ПОРЯДОК',W/2,1330,'900 70px U9',YL,'center',20);
+  txt('всего 1 вариант',W/2,1430,'800 52px M',WH);x.restore();}
+ if(t>=6.3&&t<10.7){const a=ease((t-6.3)/0.3)*(1-ease((t-10.3)/0.4));x.save();x.globalAlpha=a;
+  txt('БЕСПОРЯДОК',W/2,1330,'900 70px U9',PK,'center',20);
+  const v=Math.pow(10,1+9*cl((t-6.5)/3.6));const n=Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  txt(n,W/2,1440,'900 72px U9',WH);
+  txt('вариантов',W/2,1520,'800 44px M',DIM);
+  txt('10 вещей × 10 мест = 10¹⁰',W/2,470+0,'800 40px M',DIM);x.restore();}
+ // ---- formula ----
+ if(t>=10.6&&t<15.1){const a=ease((t-10.6)/0.4)*(1-ease((t-14.7)/0.4));const s=0.7+0.3*back((t-10.6)/0.6);
+  x.save();x.globalAlpha=a;x.translate(W/2,700);x.scale(s,s);txt('S = k · ln W',0,0,'900 120px U9',CY,'center',40);x.restore();
+  x.save();x.globalAlpha=a;txt('ЭНТРОПИЯ',W/2,320,'900 84px U9',WH,'center',18);
+  txt('Хаос побеждает не потому,',W/2,1310,'800 50px M',WH);
+  txt('что ты ленивый.',W/2,1380,'800 50px M',WH);
+  const b=ease((t-12.9)/0.4);x.globalAlpha=a*b;
+  txt('Просто беспорядка',W/2,1480,'900 48px U9',PK,'center',14);
+  txt('в миллиарды раз больше.',W/2,1555,'900 48px U9',PK,'center',14);x.restore();}
+ // ---- CTA ----
+ if(t>=14.8){const a=ease((t-14.8)/0.4);const s=0.85+0.15*back((t-14.8)/0.5);x.save();x.globalAlpha=a;x.fillStyle='rgba(5,8,22,.6)';x.fillRect(0,0,W,H);
+  x.translate(W/2,900);x.scale(s,s);x.fillStyle=YL;rr(-450,-260,900,520,48);x.fill();
+  txt('Сколько вещей',0,-160,'900 66px U9','#0b0d24');txt('сейчас лежит',0,-70,'900 66px U9','#0b0d24');txt('на твоём стуле?',0,20,'900 66px U9','#0b0d24');
+  x.fillStyle='#0b0d24';rr(-310,100,620,100,50);x.fill();txt('пиши число 👇',0,152,`800 48px M, ${EMO}`,'#fff');x.restore();}
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','S=k ln W 0123'),document.fonts.load('800 40px M'),document.fonts.load('800 40px M','10¹⁰ × ·'),document.fonts.load(`40px ${EMO}`,ITEMS.join('')+'👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>

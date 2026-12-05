@@ -39,6 +39,15 @@ Mechanics you can change inside templates: labels, moral line, colours, props (b
 - Text-message story format (a dramatic/funny/shocking chat unfolding) is one of the most viral faceless formats.
 - Multi-character debate format growing; jump cuts every 3–5 s.
 - 05.12 12:13 run: adapted the classic English viral "a million now or a penny doubled for 30 days" (compound-interest choice) as a KZ quiz in ₸ — template `studio/quiz/doubling_choice.html` (+ doubling_sound.py). Reusable mechanic: choice on frame 0 → counter + bars race → "boring middle" sticker → overtake flash → result + "A или B" CTA. Other foreign money hits worth rebuilding later: latte-factor (daily coffee → 10 years), "rule of 72", rich vs poor daily routine split.
+## Deep research EN + CN (05.12.2026 evening, web data)
+Data (viral.app, 3.3M videos Oct-25→Aug-26): median length TikTok 16 s, Reels 18 s, Shorts 19 s; 66–74% under 30 s. Reels get ~1.35× the views of the same TikTok. 5 hashtags is the norm (6+ almost gone). Original sound = no penalty. Doubling posting volume → 2.4× total views (per-post ~0.94×) → 3/day is right.
+EN hits Oct-2026 (AdAnt, >1M each): looping dense checklist under a bold rule (10.5M), street "one question" (5.0M), deadpan "tactical protocol" POV about a trivial thing (4.9M), beat-synced montage with cuts every ~2 s (3.6M), "did you know you could just…" hack (3.2M), pets with human voice (2.4M), sketch→reality build (1.5M).
+CN hits:
+- **"Vibe knowledge" (氛围知识)** on Bilibili/Douyin/Xiaohongshu: abstract science (entropy, game theory, Bayes) as an MV-like code-generated animation, no face, music; structure = famous setup → visual breakdown → tie to your life. Douyin tag 1.17B views; small accounts (<1.5k followers) break out. Our version: 15–25 s, one concept, one life punchline.
+- **AI micro-dramas with pets/fruit** (duanju): fruit/animals living human drama (jealousy, rich vs poor, betrayal), 1–2 min episodes, every episode ends on a cliffhanger → series = return viewers. Our version: 15–20 s episodes, local setting (Алматы базар, апорт), Kazakh speech bubbles + Russian subtitle, "жалғасы керек пе?" CTA.
+- Micro-drama hook grammar: conflict in the first line, status reversal, freeze on the decision, "continue?".
+Adaptation rules for KZ/RU: bilingual on-screen text (big Kazakh line + small Russian line) for Kazakh videos — reaches both audiences; local props (тенге, базар, апорт, маршрутка, бешбармак, зима −30); keep Kazakh lines short and simple, re-check spelling (ә ғ қ ң ө ұ ү һ і).
+Weekly mix to test: vibe-knowledge (RU) ×3, fruit drama series (KZ+RU) ×2, chat story ×2, quiz/money ×4, checklist loop ×2, metaphor ×2, story ×2, deadpan POV ×1–2. Turn the winners into series.
 => Weighting for runs: ~40% money/habits (owner likes it), ~20% stories/scary/mystery, ~20% what-if/how-it-works, ~20% new experiments (text-chat story, quiz, debate, POV).
 
 ## Adapting foreign hits
