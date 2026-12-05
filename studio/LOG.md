@@ -4,4 +4,4 @@
 2026-11-28 | story (voice) | Звонок в 3:17 (мистика) | вопрос-интрига | 88 s | file sent to Miras
 2026-11-29 | metaphor_dark | Понедельник не наступит | конфликт A/B | 12.5 s | file sent to Miras
 2026-11-29 | metaphor_bright | Каждая книга — ступенька | конфликт A/B | 12.5 s | file sent to Miras
-2026-12-05 09:50 | metaphor_bright (coins) | Богатство — это привычка | конфликт A/B + счётчик ₸ | 12.5 s | publish blocked: Instagram reconnect needed
+2026-12-05 09:50 | metaphor_bright (coins) | Богатство — это привычка | конфликт A/B + счётчик ₸ | 12.5 s | https://www.instagram.com/reel/Dgjc_zFugRi/ (09:47)
