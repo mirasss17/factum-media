@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2248}
+@font-face{font-family:M;font-weight:700;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-700-normal.woff2)}
+@font-face{font-family:M;font-weight:700;src:url(node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2248}
+html,body{margin:0;background:#03030a}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>1-Math.pow(1-cl(t),3);
+const back=t=>{t=cl(t);const s=1.8;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const EMO='"Noto Color Emoji"';
+const YL='#ffd84a',WH='#fff',DIM='rgba(255,255,255,.62)',CY='#4fd8ff';
+const CX=540,CY0=930,R=400;
+const F0=2.6,F1=10.6,BK=11.0,NOTE=14.2,CTA=16.6;
+window.DUR=19.6;
+window.EV=[{t:F0,k:'jump'},{t:(F0+F1)/2,k:'core'},{t:F1,k:'arrive'},{t:BK,k:'back'},{t:NOTE,k:'note'},{t:CTA,k:'cta'}];
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
+function txt(s,X,Y,font,col,align='center',glow=0){x.save();x.font=font;x.fillStyle=col;x.textAlign=align;x.textBaseline='middle';if(glow){x.shadowColor=col;x.shadowBlur=glow;}x.fillText(s,X,Y);x.restore();}
+function sec(a,fn){if(a<=0)return;x.save();x.globalAlpha*=a;fn();x.restore();}
+function stars(t){const r=(i,k)=>((i*9301+k*49297)%233280)/233280;for(let i=0;i<140;i++){x.fillStyle=`rgba(255,255,255,${.2+.6*r(i,3)*(0.6+0.4*Math.sin(t*2+i))})`;x.beginPath();x.arc(r(i,1)*W,r(i,2)*H,1+r(i,4)*2,0,7);x.fill();}}
+function earth(t){
+ // atmosphere glow
+ let g=x.createRadialGradient(CX,CY0,R*0.9,CX,CY0,R*1.15);g.addColorStop(0,'rgba(79,216,255,.35)');g.addColorStop(1,'rgba(79,216,255,0)');x.fillStyle=g;x.beginPath();x.arc(CX,CY0,R*1.15,0,7);x.fill();
+ const L=[[1,'#2f6f3a'],[0.985,'#8a5a2b'],[0.9,'#c0532a'],[0.55,'#ff8a1f'],[0.19,'#ffe27a']];
+ // crust as land/ocean ring
+ x.fillStyle='#1f5fa8';x.beginPath();x.arc(CX,CY0,R,0,7);x.fill();
+ x.fillStyle='#3d8a45';for(const [a0,a1] of [[-2.2,-1.0],[-0.4,0.5],[1.2,2.0],[2.6,3.4]]){x.beginPath();x.arc(CX,CY0,R,a0,a1);x.arc(CX,CY0,R*0.965,a1,a0,true);x.fill();}
+ for(const [k,col] of L.slice(1)){const rg=x.createRadialGradient(CX,CY0,0,CX,CY0,R*k);rg.addColorStop(0,col);rg.addColorStop(1,shade(col));x.fillStyle=rg;x.beginPath();x.arc(CX,CY0,R*k,0,7);x.fill();}
+ // core glow pulse
+ x.save();x.globalAlpha=.4+.2*Math.sin(t*4);x.fillStyle='#fff6c0';x.beginPath();x.arc(CX,CY0,R*0.12,0,7);x.fill();x.restore();
+ // tunnel
+ x.fillStyle='#05050c';x.fillRect(CX-16,CY0-R-4,32,2*R+8);x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=2;x.strokeRect(CX-16,CY0-R-4,32,2*R+8);
+ // labels
+ x.save();x.globalAlpha=.85;txt('кора',CX+R*0.72,CY0-R*0.72,'700 28px M',WH);txt('мантия',CX-R*0.55,CY0-R*0.35,'700 30px M',WH);txt('ядро',CX+R*0.2,CY0+R*0.38,'700 30px M','#3a1500');x.restore();
+}
+function shade(h){const n=parseInt(h.slice(1),16);const r=(n>>16)*0.7,g=((n>>8)&255)*0.7,b=(n&255)*0.7;return `rgb(${r|0},${g|0},${b|0})`;}
+function phase(t){ // returns theta in [0,pi] for main fall, then partial back
+ if(t<F0)return 0;if(t<F1)return Math.PI*(t-F0)/(F1-F0);
+ if(t<BK)return Math.PI;const k=(t-BK)/(F1-F0);return Math.PI+Math.PI*Math.min(k,0.9);}
+function person(X,Y,rot){x.save();x.translate(X,Y);x.rotate(rot);x.fillStyle='#ff4d6d';rr(-14,-20,28,40,12);x.fill();x.fillStyle='#ffd9b8';x.beginPath();x.arc(0,-32,14,0,7);x.fill();
+ x.strokeStyle='#ff4d6d';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(-12,-14);x.lineTo(-30,-34);x.moveTo(12,-14);x.lineTo(30,-34);x.stroke();x.restore();}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);x.fillStyle='#03030a';x.fillRect(0,0,W,H);stars(t);
+ earth(t);
+ // pins
+ x.fillStyle=YL;x.beginPath();x.arc(CX,CY0-R-6,10,0,7);x.fill();
+ rr(CX+30,CY0-R-70,250,56,28);x.fillStyle='rgba(0,0,0,.6)';x.fill();txt('📍 АЛМАТЫ',CX+155,CY0-R-42,`800 32px M, ${EMO}`,YL);
+ const arr=t>=F1-0.2;sec(t<F0?0.0:1,()=>{rr(CX+30,CY0+R+14,330,56,28);x.fillStyle='rgba(0,0,0,.6)';x.fill();txt(arr?'🌊 Тихий океан':'🌊 ???',CX+195,CY0+R+42,`800 32px M, ${EMO}`,CY);});
+ // person
+ const th=phase(t);const py=CY0-R*Math.cos(th)-(t<F0?28:0);const rot=t<F0?0:t*6;
+ person(CX,py+(t<F0?Math.sin(t*4)*3:0),rot);
+ // speed & timer HUD
+ const minutes=(th/Math.PI)*42;const speed=Math.abs(Math.sin(th))*28000;
+ sec(t>=F0&&t<NOTE+0.3?ease((t-F0)/0.3)*(1-ease((t-NOTE)/0.3)):0,()=>{
+  rr(60,1420,440,150,28);x.fillStyle='rgba(255,255,255,.08)';x.fill();txt('⏱ время',90,1458,`700 30px M, ${EMO}`,DIM,'left');txt(Math.floor(Math.min(minutes,42))+' мин',90,1520,'900 56px U9',WH,'left');
+  rr(580,1420,440,150,28);x.fillStyle='rgba(255,255,255,.08)';x.fill();txt('🚀 скорость',610,1458,`700 30px M, ${EMO}`,DIM,'left');txt((Math.round(speed/100)*100).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' '),610,1520,'900 52px U9',speed>20000?YL:WH,'left');txt('км/ч',1000,1530,'700 30px M',DIM,'right');});
+ // hook
+ sec(1-ease((t-F0+0.2)/0.3),()=>{txt('Если прыгнуть в дыру',W/2,240,'900 54px U9',WH);txt('СКВОЗЬ ЗЕМЛЮ',W/2,330,'900 84px U9',YL,'center',26);txt('из Алматы — где вылезешь?',W/2,420,'800 46px M',WH);});
+ // during fall captions
+ sec(t>=F0&&t<F1?ease((t-F0)/0.3)*(1-ease((t-F1+0.4)/0.3)):0,()=>{const mid=(F0+F1)/2;
+  if(t<mid-0.8){txt('Ты разгоняешься…',W/2,300,'900 60px U9',WH);}
+  else if(t<mid+1.6){txt('В центре — ≈ 28 000 км/ч',W/2,280,'900 50px U9',YL,'center',18);txt('и ядро ≈ 5 000 °C 🔥',W/2,360,`800 46px M, ${EMO}`,WH);}
+  else{txt('…и тормозишь',W/2,300,'900 60px U9',WH);}});
+ sec(t>=F1-0.3&&t<BK+2.6?ease((t-F1+0.3)/0.3)*(1-ease((t-BK-2.3)/0.3)):0,()=>{const s=0.8+0.2*back((t-F1+0.3)/0.5);x.save();x.translate(W/2,290);x.scale(s,s);txt('42 минуты',0,-30,'900 96px U9',YL,'center',30);x.restore();txt('и ты посреди Тихого океана 🌊',W/2,370,`800 46px M, ${EMO}`,WH);});
+ sec(t>=BK+2.0&&t<NOTE+2.4?ease((t-BK-2.0)/0.3)*(1-ease((t-NOTE-2.1)/0.3)):0,()=>{txt('…а потом падаешь обратно.',W/2,250,'900 46px U9',WH);txt('И так вечно — туда-сюда',W/2,330,'800 46px M',CY);txt('(если без воздуха 😅)',W/2,400,`800 38px M, ${EMO}`,DIM);});
+ sec(t>=NOTE?ease((t-NOTE)/0.3)*(1-ease((t-CTA)/0.3)):0,()=>{txt('простая модель: ≈ 42 мин · с реальной плотностью Земли ≈ 38 мин',W/2,1620,'700 27px M',DIM);});
+ // CTA
+ if(t>=CTA){const a=ease((t-CTA)/0.4),s=0.85+0.15*back((t-CTA)/0.5);x.save();x.globalAlpha=a;x.fillStyle='rgba(3,3,10,.65)';x.fillRect(0,0,W,H);x.translate(W/2,930);x.scale(s,s);
+  x.fillStyle=YL;rr(-450,-230,900,460,48);x.fill();txt('А ты бы',0,-130,'900 70px U9','#120d02');txt('прыгнул?',0,-40,'900 70px U9','#120d02');
+  x.fillStyle='#1d8f55';rr(-330,50,300,120,40);x.fill();txt('ДА',-180,112,'900 60px U9','#fff');x.fillStyle='#c42a3e';rr(30,50,300,120,40);x.fill();txt('НЕТ',180,112,'900 60px U9','#fff');x.restore();
+  x.save();x.globalAlpha=a;txt('пиши в комменты 👇',W/2,1240,`800 46px M, ${EMO}`,WH);x.restore();}
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789 °C'),document.fonts.load('800 40px M','≈ °C 0123'),document.fonts.load('700 40px M','≈ абв'),document.fonts.load(`40px ${EMO}`,'📍🌊⏱🚀🔥😅👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
