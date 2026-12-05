@@ -24,7 +24,7 @@ Owner Miras approved: 3 Reels a day, fully automatic, no approval needed. Vary f
 A. **metaphor_dark** — `studio/neuron/dark_stairs.html`. Black void, glossy white capsule figures, one red accent. A vs B, visible progress, moral line at ~55%, fade to black. 11–14 s, no voice.
 B. **metaphor_bright** — `studio/neuron/bright_books.html`, `bright_coins.html`. Saturated gradient, colourful props, crimson counter badge, confetti. 11–14 s.
 C. **transformation** — `studio/neuron/room_build.html` (room that builds itself). Use for "что будет, если…", "до/после", "комната/город/тело через N лет". 12–20 s.
-D. **kinetic quiz / countdown** — new HTML+canvas each time: big type, 3 fast beats, answer reveal, "напиши ответ в комментариях". 8–15 s. Strong comment bait.
+D. **kinetic quiz / countdown** — new HTML+canvas each time (example: `studio/quiz/doubling_choice.html`): big type, 3 fast beats, answer reveal, "напиши ответ в комментариях". 8–15 s. Strong comment bait.
 E. **relatable split-screen** — "Ты в понедельник vs ты в пятницу", "Ожидание vs реальность": top/bottom halves with stickmen. 8–12 s.
 F. **story** — `studio/story2d/` (2D stickman canvas engine; examples: desert survival, night-phone mystery). 30–60 s. Voice only if `~/.secrets/gemini_key_chat` exists (tools/tts.py, model gemini-3.1-flash-tts-preview, voice Fenrir, check every block with tools/asr.py word-for-word); otherwise large on-screen captions + music.
 Invent new formats too; when one works, add it here.
@@ -38,6 +38,7 @@ Mechanics you can change inside templates: labels, moral line, colours, props (b
 - Stick-figure "What if" thought experiments, mindset comparisons, 3D "how it works" explainers reach 1–11M on TikTok/Shorts.
 - Text-message story format (a dramatic/funny/shocking chat unfolding) is one of the most viral faceless formats.
 - Multi-character debate format growing; jump cuts every 3–5 s.
+- 05.12 12:13 run: adapted the classic English viral "a million now or a penny doubled for 30 days" (compound-interest choice) as a KZ quiz in ₸ — template `studio/quiz/doubling_choice.html` (+ doubling_sound.py). Reusable mechanic: choice on frame 0 → counter + bars race → "boring middle" sticker → overtake flash → result + "A или B" CTA. Other foreign money hits worth rebuilding later: latte-factor (daily coffee → 10 years), "rule of 72", rich vs poor daily routine split.
 => Weighting for runs: ~40% money/habits (owner likes it), ~20% stories/scary/mystery, ~20% what-if/how-it-works, ~20% new experiments (text-chat story, quiz, debate, POV).
 
 ## Adapting foreign hits
