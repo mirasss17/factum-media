@@ -15,3 +15,4 @@
 2026-12-05 21:54 | money kinetic KZ+RU (rule of 72) | Ақшаң неше жылда 2 есе өседі — правило 72 | вопрос + большое число 72 | 18.2 s | https://www.instagram.com/reel/DgkwSzlBiug/
 2026-12-05 22:19 | what-if + RU voiceover (piper) | Сквозь Землю из Алматы — 42 минуты | вопрос «где вылезешь?» + таймер/скорость | 19.6 s | https://www.instagram.com/reel/DgkzFM3hfGR/
 2026-12-05 22:47 | checklist loop KZ-only + KZ voiceover (piper ISSAI) | Қазақстанда өскеніңнің 5 белгісі | счётчик 0/5→5/5 + «Нешеуі сен туралы?» | 16 s | https://www.instagram.com/reel/Dgk2UZvzur4/
+2026-12-06 00:29 | toon debate (M1, RU 2 voices) | Будильник vs Подушка | конфликт VS + «ещё 5 минуточек» | 19 s | https://www.instagram.com/reel/DglB61ISeVH/
