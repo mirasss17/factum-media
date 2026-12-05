@@ -57,6 +57,7 @@ Allowed and encouraged: take a winning English/foreign concept (idea, structure,
 G. **chat story** — fake-phone chat bubbles appearing with typing dots + notification sound; twist in the last message. 15–30 s. Obviously fictional scenarios only. Template: `studio/chat/future_self.html` (edit MSG array; timeline auto-computed, `window.EV` → ev.json → `chat_sound.py`; loudness: volume+alimiter, check ebur128 I≈−14, peak<0).
 H. **debate** — two or three characters with name tags argue (A/B/C bubbles), jump cut every 3–5 s, viewer picks a side in comments.
 I. **wait for it** — slow build with a counter/progress, punchline at the end; loopable.
+K. **deadpan protocol** — tactical HUD (terminal/hazard tape), dry military checklist about a trivial life thing, balance/countdown counters, twist + loop to frame 0. Template: `studio/protocol/do_zarplaty.html` (edit STEPS; EV → ev.json → protocol_sound.py). 18–22 s.
 J. **list / top-3** — "3 привычки, которые делают тебя бедным", big numbers, 1 beat each, under 15 s.
 
 ## Hooks (rotate types)
