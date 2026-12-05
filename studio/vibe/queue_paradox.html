@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#0b1020}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>1-Math.pow(1-cl(t),3);
+const back=t=>{t=cl(t);const s=1.8;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const EMO='"Noto Color Emoji"';
+const GR='#34e39a',RD='#ff4d6d',YL='#ffd84a',WH='#fff',DIM='rgba(255,255,255,.6)',BL='#5b8cff';
+window.DUR=18;
+window.EV=[{t:0.9,k:'beep'},{t:2.0,k:'beep'},{t:2.6,k:'beep'},{t:3.5,k:'beep'},{t:4.2,k:'stat'},{t:5.6,k:'pop'},{t:7.0,k:'pop'},{t:9.3,k:'stat'},{t:10.6,k:'pop'},{t:12.6,k:'hit'},{t:15.4,k:'cta'}];
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
+function txt(s,X,Y,font,col,align='center',glow=0){x.save();x.font=font;x.fillStyle=col;x.textAlign=align;x.textBaseline='middle';if(glow){x.shadowColor=col;x.shadowBlur=glow;}x.fillText(s,X,Y);x.restore();}
+const COLS=['#8fb3ff','#ffb27a','#c59bff','#7fe0c2','#ff9ec4','#ffe08a','#9ad0ff'];
+const LX=[220,540,860],TOPY=700,SP=118;
+function laneOff(l,t){if(l===1)return 0;const sp=l===0?1.0:1.3;return Math.max(0,(t-0.4))*sp;}
+function person(X,Y,col,a,me,s=1){x.save();x.globalAlpha*=a;x.translate(X,Y);x.scale(s,s);
+ x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(0,40,36,10,0,0,7);x.fill();
+ x.fillStyle=me?RD:col;x.beginPath();x.arc(0,0,38,0,7);x.fill();x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.arc(-12,-12,12,0,7);x.fill();
+ x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=4;rr(44,-20,40,34,6);x.stroke();
+ if(me){x.strokeStyle=RD;x.lineWidth=6;x.beginPath();x.arc(0,0,52+4*Math.sin(Date.now?0:0),0,7);x.stroke();}
+ x.restore();}
+function store(t,alpha){x.save();x.globalAlpha=alpha;
+ for(let l=0;l<3;l++){const X=LX[l];
+  // lane
+  x.fillStyle='rgba(255,255,255,.04)';rr(X-120,TOPY-40,240,760,24);x.fill();
+  // checkout
+  x.fillStyle='#1d2745';rr(X-120,TOPY-150,240,90,18);x.fill();x.fillStyle=l===1?RD:GR;x.beginPath();x.arc(X+85,TOPY-105,12,0,7);x.fill();
+  txt('КАССА '+(l+1),X-20,TOPY-105,'800 32px M',WH);
+  const off=laneOff(l,t);
+  for(let i=0;i<9;i++){const p=i-off;if(p<-0.6||p>6.2)continue;const Y=TOPY+20+p*SP;const a=cl(1+p/0.6)*cl((6.2-p)/0.4);
+   const me=l===1&&i===4;person(X-18,Y,COLS[(i*3+l)%7],a,me);
+   if(me){txt('ТЫ',X-18,Y+2,'900 30px U9',WH);}}
+  if(l===1&&t>0.8){const a=cl((t-0.8)/0.3);x.save();x.globalAlpha=a*alpha;x.fillStyle=WH;rr(X-160,TOPY-232,320,64,32);x.fill();txt('🐢 «а сколько стоит?»',X,TOPY-200,`800 26px M, ${EMO}`,'#0b1020');x.restore();}}
+ x.restore();}
+window.renderAt=function(t){
+ x.setTransform(1,0,0,1,0,0);
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#121a36');g.addColorStop(1,'#070a16');x.fillStyle=g;x.fillRect(0,0,W,H);
+ // hook (always visible first 4s, then becomes small header)
+ const h1=1-ease((t-4.0)/0.4);
+ if(h1>0){x.save();x.globalAlpha=h1;txt('Почему СОСЕДНЯЯ очередь',W/2,280,'900 50px U9',WH);
+  const p=1+0.04*Math.sin(t*5);x.translate(W/2,385);x.scale(p,p);txt('ВСЕГДА быстрее?',0,0,'900 74px U9',YL,'center',24);x.restore();}
+ const sA=1-ease((t-4.0)/0.4);
+ if(sA>0)store(t,sA);
+ // ---- stat 1: 3 кассы ----
+ if(t>=4.2&&t<9.5){const a=ease((t-4.2)/0.35)*(1-ease((t-9.1)/0.35));x.save();x.globalAlpha=a;
+  txt('3 кассы. Шанс, что твоя',W/2,330,'900 48px U9',WH);txt('— самая быстрая:',W/2,405,'900 48px U9',WH);
+  const s=0.6+0.4*back((t-4.4)/0.5);x.save();x.translate(W/2,640);x.scale(s,s);txt('1 из 3',0,0,'900 150px U9',GR,'center',30);x.restore();
+  // 3 blocks
+  const b2=ease((t-5.6)/0.4);for(let i=0;i<3;i++){const X=W/2-300+i*300,Y=980;x.fillStyle=i===1?GR:RD;x.globalAlpha=a*(i===1?1:b2);rr(X-120,Y-120,240,240,40);x.fill();
+   txt(i===1?'ТВОЯ':'другая',X,Y,'900 40px U9','#0b1020');}
+  x.globalAlpha=a*ease((t-7.0)/0.4);txt('В 2 случаях из 3',W/2,1260,'900 62px U9',RD,'center',16);txt('быстрее окажется другая',W/2,1350,'800 50px M',WH);x.restore();}
+ // ---- stat 2: 5 касс ----
+ if(t>=9.3&&t<12.8){const a=ease((t-9.3)/0.35)*(1-ease((t-12.4)/0.35));x.save();x.globalAlpha=a;
+  txt('А если касс 5?',W/2,380,'900 72px U9',WH);
+  for(let i=0;i<5;i++){const X=W/2-400+i*200,Y=760;x.globalAlpha=a*ease((t-9.5-i*0.12)/0.3);x.fillStyle=i===2?GR:RD;rr(X-80,Y-80,160,160,30);x.fill();txt(i===2?'ТЫ':'',X,Y,'900 40px U9','#0b1020');}
+  x.globalAlpha=a*ease((t-10.6)/0.4);const s=0.7+0.3*back((t-10.6)/0.5);x.save();x.translate(W/2,1080);x.scale(s,s);txt('80%',0,0,'900 170px U9',RD,'center',30);x.restore();
+  txt('что ты в «не той» очереди',W/2,1260,'800 52px M',WH);x.restore();}
+ // ---- punch ----
+ if(t>=12.6&&t<15.6){const a=ease((t-12.6)/0.3)*(1-ease((t-15.2)/0.3));x.save();x.globalAlpha=a;
+  const s=0.8+0.2*back((t-12.6)/0.5);x.translate(W/2,700);x.scale(s,s);
+  txt('Это не',0,-90,'900 84px U9',WH);txt('невезение.',0,10,'900 84px U9',WH);txt('Это математика.',0,150,'900 76px U9',YL,'center',24);x.restore();
+  x.save();x.globalAlpha=a*ease((t-13.6)/0.4);txt('Выбрал очередь — не смотри на соседей 😅',W/2,1160,`800 44px M, ${EMO}`,DIM);x.restore();}
+ // ---- CTA ----
+ if(t>=15.4){const a=ease((t-15.4)/0.4),s=0.85+0.15*back((t-15.4)/0.5);x.save();x.globalAlpha=a;x.translate(W/2,900);x.scale(s,s);
+  x.fillStyle=YL;rr(-450,-240,900,480,48);x.fill();txt('А ты меняешь',0,-140,'900 70px U9','#0b1020');txt('очередь?',0,-45,'900 70px U9','#0b1020');
+  x.fillStyle=GR;rr(-330,50,300,120,40);x.fill();txt('ДА',-180,112,'900 60px U9','#0b1020');
+  x.fillStyle=RD;rr(30,50,300,120,40);x.fill();txt('НЕТ',180,112,'900 60px U9','#fff');x.restore();
+  x.save();x.globalAlpha=a;txt('пиши в комменты 👇',W/2,1240,`800 46px M, ${EMO}`,WH);x.restore();}
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','80% 1 3 5'),document.fonts.load('800 40px M'),document.fonts.load('800 40px M','123'),document.fonts.load(`40px ${EMO}`,'🐢😅👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
