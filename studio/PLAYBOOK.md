@@ -31,6 +31,24 @@ Invent new formats too; when one works, add it here.
 
 Mechanics you can change inside templates: labels, moral line, colours, props (books/coins/blocks), counters, camera path, confetti, durations. The A-vs-B climb is only one mechanic — also try: pushing a boulder, filling a jar, a crowd walking one way, a bar chart growing, two paths splitting, a timer race.
 
+## Market research (05.12.2026, web data)
+- Most-viewed Reels: short, faceless-friendly, list-based or "wait for it", under 15 s, built for rewatches. Before/after under 20 s also strong.
+- Faceless performs on par with face-on-camera on Instagram; breakouts most often in MONEY, fitness, lifestyle. Best hook type: shock statement.
+- Skits get ~1.7× views but are rare (opening); side-by-side comparisons, mystery and POV setups, TikTok trends that migrate to Reels.
+- Stick-figure "What if" thought experiments, mindset comparisons, 3D "how it works" explainers reach 1–11M on TikTok/Shorts.
+- Text-message story format (a dramatic/funny/shocking chat unfolding) is one of the most viral faceless formats.
+- Multi-character debate format growing; jump cuts every 3–5 s.
+=> Weighting for runs: ~40% money/habits (owner likes it), ~20% stories/scary/mystery, ~20% what-if/how-it-works, ~20% new experiments (text-chat story, quiz, debate, POV).
+
+## Adapting foreign hits
+Allowed and encouraged: take a winning English/foreign concept (idea, structure, hook pattern, pacing) and REBUILD it from scratch for the Russian/Kazakh audience — own visuals, own script, local details (₸, Astana/Almaty, local life). Never re-upload someone else's footage, music or verbatim script (copyright strikes kill reach and can get the account blocked). Find candidates with WebSearch ("viral what if animation", "stickman mindset reel", trending audio formats) once a day in the 12:13 run.
+
+## New formats to try
+G. **chat story** — fake-phone chat bubbles appearing with typing dots + notification sound; twist in the last message. 15–30 s. Obviously fictional scenarios only.
+H. **debate** — two or three characters with name tags argue (A/B/C bubbles), jump cut every 3–5 s, viewer picks a side in comments.
+I. **wait for it** — slow build with a counter/progress, punchline at the end; loopable.
+J. **list / top-3** — "3 привычки, которые делают тебя бедным", big numbers, 1 beat each, under 15 s.
+
 ## Hooks (rotate types)
 Conflict on frame 0 (A vs B labels visible) · shocking number · direct question to "ты" · "Это одна и та же…" · countdown "3 секунды" · forbidden/secret ("никто не говорит…") · POV · open loop ("в конце поймёшь").
 
