@@ -17,3 +17,4 @@
 2026-12-05 22:47 | checklist loop KZ-only + KZ voiceover (piper ISSAI) | Қазақстанда өскеніңнің 5 белгісі | счётчик 0/5→5/5 + «Нешеуі сен туралы?» | 16 s | https://www.instagram.com/reel/Dgk2UZvzur4/
 2026-12-06 00:29 | toon debate (M1, RU 2 voices) | Будильник vs Подушка | конфликт VS + «ещё 5 минуточек» | 19 s | https://www.instagram.com/reel/DglB61ISeVH/
 2026-12-06 01:27 | toon fruit drama ep2 (M2, KZ 3 voices) | Алма vs Банан 2-бөлім: әже келді | рекап-клиффхэнгер «Кімді алады?» | 18.6 s | https://www.instagram.com/reel/DglIozohFFi/
+2026-12-06 02:27 | toon fable money (M3, RU voice) | Хома vs Бублик: 1 семечка ×365 | вопрос «что будет через год?» + счётчик дней | 21.2 s | https://www.instagram.com/reel/DglPZYDAdbm/
