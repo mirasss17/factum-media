@@ -6,3 +6,4 @@
 2026-11-29 | metaphor_bright | Каждая книга — ступенька | конфликт A/B | 12.5 s | file sent to Miras
 2026-12-05 09:50 | metaphor_bright (coins) | Богатство — это привычка | конфликт A/B + счётчик ₸ | 12.5 s | https://www.instagram.com/reel/Dgjc_zFugRi/ (09:47)
 2026-12-05 12:40 | kinetic quiz (D, new: doubling_choice) | 1 млн ₸ сразу или 1 ₸ ×2 на 30 дней | вопрос-выбор A/B + растущий график | 14.5 s | https://www.instagram.com/reel/DgjuQG6gs-u/
+2026-12-05 17:22 | chat story (G, new: future_self) | POV: тебе пишет ты из 2036 (телефон, привычки) | POV + открытая петля, мета-твист | 28.8 s | https://www.instagram.com/reel/DgkRJIZTstW/
