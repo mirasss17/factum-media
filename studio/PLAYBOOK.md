@@ -1,0 +1,51 @@
+# Factum autopilot — playbook
+
+Account: Instagram @factum.today (vidIQ platformAccountId `29301219259507132`).
+Owner Miras approved: 3 Reels a day, fully automatic, no approval needed. Vary formats, topics, hooks, delivery. Goal: views, follows, comments.
+
+## Hard rules
+- Never anything about АО «Казпочта» or «СЕРПІН».
+- No politics, religion, tragedies of real private people, medical/financial advice.
+- Real facts: verify every fact by 2 sources (WebSearch). Never present invented events as real. Fiction only when it is obviously fiction (mystic, "А что, если…", metaphors).
+- Do not copy other creators' scenes or captions. Same themes are fine.
+- Quality gate before publishing (section below). If a video fails it, fix it; never publish a weak one.
+- Free tools only. vidIQ: only `vidiq_video_upload` and `vidiq_instagram_publish_reel` (both free). Do not call paid vidIQ tools.
+
+## One run = one video
+1. `git pull`. Read `studio/LOG.md` — pick a format, topic and hook type NOT used in the last 6 entries. Rotate formats.
+2. Build in `/home/claude/run-<date>-<n>/`. `npm i three@0.170 @fontsource/unbounded` (or symlink an existing node_modules). Serve with `python3 -m http.server <port> &`.
+3. Contact sheet first: `node render.js http://localhost:<port>/scene.html frames 0 3 7 11`, look at it (Read the jpg). Fix, then `node render.js <url> video` (writes `video_tmp.mp4`, ~5 min for 12 s).
+4. Sound: procedural with numpy (music + synced SFX), `loudnorm=I=-14:TP=-1.5`, mux with ffmpeg, `-movflags +faststart`.
+5. Quality gate. Then copy mp4 + caption.txt to `reels/<YYYY-MM-DD>/`, commit (message ends with the attribution lines from the session), `git push`.
+6. Publish: `vidiq_video_upload` with url `https://raw.githubusercontent.com/mirasss17/factum-media/main/reels/<date>/<file>.mp4`, then `vidiq_instagram_publish_reel` (platformAccountId above, caption from caption.txt, isAiGenerated true), continue with containerId until PUBLISHED. Never retry a failed publish; on a permission error write it to LOG.md and stop.
+7. Append a line to `studio/LOG.md`: date time | format | topic | hook | duration | permalink or error. Commit + push.
+
+## Formats (rotate)
+A. **metaphor_dark** — `studio/neuron/dark_stairs.html`. Black void, glossy white capsule figures, one red accent. A vs B, visible progress, moral line at ~55%, fade to black. 11–14 s, no voice.
+B. **metaphor_bright** — `studio/neuron/bright_books.html`, `bright_coins.html`. Saturated gradient, colourful props, crimson counter badge, confetti. 11–14 s.
+C. **transformation** — `studio/neuron/room_build.html` (room that builds itself). Use for "что будет, если…", "до/после", "комната/город/тело через N лет". 12–20 s.
+D. **kinetic quiz / countdown** — new HTML+canvas each time: big type, 3 fast beats, answer reveal, "напиши ответ в комментариях". 8–15 s. Strong comment bait.
+E. **relatable split-screen** — "Ты в понедельник vs ты в пятницу", "Ожидание vs реальность": top/bottom halves with stickmen. 8–12 s.
+F. **story** — `studio/story2d/` (2D stickman canvas engine; examples: desert survival, night-phone mystery). 30–60 s. Voice only if `~/.secrets/gemini_key_chat` exists (tools/tts.py, model gemini-3.1-flash-tts-preview, voice Fenrir, check every block with tools/asr.py word-for-word); otherwise large on-screen captions + music.
+Invent new formats too; when one works, add it here.
+
+Mechanics you can change inside templates: labels, moral line, colours, props (books/coins/blocks), counters, camera path, confetti, durations. The A-vs-B climb is only one mechanic — also try: pushing a boulder, filling a jar, a crowd walking one way, a bar chart growing, two paths splitting, a timer race.
+
+## Hooks (rotate types)
+Conflict on frame 0 (A vs B labels visible) · shocking number · direct question to "ты" · "Это одна и та же…" · countdown "3 секунды" · forbidden/secret ("никто не говорит…") · POV · open loop ("в конце поймёшь").
+
+## Topics (Russian-speaking audience, Kazakhstan)
+Money and habits, discipline, phone/scrolling, sleep, procrastination, relationships (light), work vs boss, students and exams, survival stories (real, verified), mysteries, "А что, если…" science, history curiosities, psychology tricks, self-improvement, KZ everyday life (prices in ₸, Astana/Almaty winters) — keep it light.
+
+## Caption
+Line 1 = hook/aphorism. 2–4 short lines. CTA that triggers comments (answer ДА/НЕТ, pick A or B, tag a friend). 5 hashtags incl. #factum.
+
+## Quality gate (all must pass)
+- Frame 0 tells the conflict with sound off in 1 second; nothing important cut by frame edges; safe zone y 220–1500 for text.
+- Text never overlaps faces/figures or other text; fonts load (Unbounded: also load the latin subset for digits).
+- No stale state (update moving things before render). No broken geometry, no black frames.
+- Duration matches the format; loudness ≈ −14 LUFS; sound synced to actions.
+- If voiced: ASR transcript equals the script word-for-word.
+
+## Analytics
+Paid vidIQ analytics is off-limits. When Claude in Chrome is connected, open instagram.com/factum.today/reels/, read view counts, and write a short "what works" note at the top of LOG.md; bias the next runs toward the winners.
