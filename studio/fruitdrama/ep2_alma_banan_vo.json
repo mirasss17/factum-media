@@ -1,0 +1,2 @@
+{"voices":{"A":{"model":"/home/claude/voices/voice-kk-issai-high/kk-issai-high.onnx","spk":3,"pitch":2,"ls":1.05},"B":{"model":"/home/claude/voices/voice-kk-issai-high/kk-issai-high.onnx","spk":1,"pitch":0,"ls":0.95},"G":{"model":"/home/claude/voices/voice-kk-issai-high/kk-issai-high.onnx","spk":5,"pitch":-2,"ls":0.9}},
+ "lines":[[0.9,2.7,"Көрдің бе?","B"],[4.6,6.4,"Балам, тоқта!","G"],[6.6,8.9,"Маған нағыз апорт керек!","G"],[10.6,12.9,"Әлі көреміз дедім ғой!","A"],[13.1,15.2,"Көзілдірігім қайда?!","B"]]}
