@@ -67,6 +67,13 @@ J. **list / top-3** — "3 привычки, которые делают теб�
 - Pipeline: `studio/tools/vo.py model spk vo.json vo.wav DUR` (fits each line into its [start,end] window; spell numbers as words, avoid long dashes) → `duck.py music.wav vo.wav sound.wav` → `mux.sh out.mp4` (iterative −14 LUFS). sfx.py = shared synth helpers.
 - piper reads slowly (~2 words/s): keep VO lines short; on-screen text = shorter version of the VO.
 
+## Owner feedback 05.12 night: CARTOON QUALITY (MUST)
+- Owner wants cartoon, beautiful, alive animation. Build every video on `studio/toon/toon.js` (blob characters with blinking eyes, brows/moods, talking mouths, noodle arms/legs, squash & stretch, soft shading + dark outline, sticker text, speech bubbles, parallax bg, sparkles/confetti/puffs/zzz/sweat, camera punch & shake, vignette).
+- Every scene needs constant life: idle bob/breathing, blinks, secondary motion (leaves, tails, curtains), camera punch on beats. No static frames > 1 s.
+- Characters big in frame (fill ≥ 40% of width), warm saturated palettes, one clear focal point.
+- Examples: studio/toon/budilnik_vs_podushka.html, homa_bublik.html, cat_righting.html, kz_3_facts.html; studio/fruitdrama/ep2_alma_banan.html (multi-voice KZ).
+- Multi-voice: studio/tools/vo2.py (per-character pitch; sync mouths to the printed VO timings).
+
 ## Hooks (rotate types)
 Conflict on frame 0 (A vs B labels visible) · shocking number · direct question to "ты" · "Это одна и та же…" · countdown "3 секунды" · forbidden/secret ("никто не говорит…") · POV · open loop ("в конце поймёшь").
 
