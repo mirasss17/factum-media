@@ -11,3 +11,4 @@
 2026-12-05 20:39 | fruit micro-drama ep1 (new, CN adapt, KZ+RU) | Алма vs Банан на Алматы базары | конфликт + клиффхэнгер «Кімді алады?» | 18.9 s | https://www.instagram.com/reel/DgknteghfZb/
 2026-12-05 21:40 | deadpan protocol (new, EN adapt; studio/protocol/do_zarplaty.html) | Протокол «До зарплаты»: 1 840 ₸ на 3 дня → зарплата → снова 30 дней | шок-цифра + обратный отсчёт, петля | 21 s | https://www.instagram.com/reel/DgksUBZNeb8/
 2026-12-05 21:29 | vibe knowledge #2 (queue paradox) | Почему соседняя очередь всегда быстрее | вопрос-жиза + 1 из 3 / 80% | 18 s | https://www.instagram.com/reel/DgktSI_tWTx/
+2026-12-05 21:32 | deadpan protocol (new, EN adapt) | Как выйти из дома в Астане зимой −35 | HUD-инструкция + твист «ключи внутри» | 17.8 s | https://www.instagram.com/reel/DgktwnIJ8Pv/
