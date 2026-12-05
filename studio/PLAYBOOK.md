@@ -45,7 +45,7 @@ Mechanics you can change inside templates: labels, moral line, colours, props (b
 Allowed and encouraged: take a winning English/foreign concept (idea, structure, hook pattern, pacing) and REBUILD it from scratch for the Russian/Kazakh audience — own visuals, own script, local details (₸, Astana/Almaty, local life). Never re-upload someone else's footage, music or verbatim script (copyright strikes kill reach and can get the account blocked). Find candidates with WebSearch ("viral what if animation", "stickman mindset reel", trending audio formats) once a day in the 12:13 run.
 
 ## New formats to try
-G. **chat story** — fake-phone chat bubbles appearing with typing dots + notification sound; twist in the last message. 15–30 s. Obviously fictional scenarios only.
+G. **chat story** — fake-phone chat bubbles appearing with typing dots + notification sound; twist in the last message. 15–30 s. Obviously fictional scenarios only. Template: `studio/chat/future_self.html` (edit MSG array; timeline auto-computed, `window.EV` → ev.json → `chat_sound.py`; loudness: volume+alimiter, check ebur128 I≈−14, peak<0).
 H. **debate** — two or three characters with name tags argue (A/B/C bubbles), jump cut every 3–5 s, viewer picks a side in comments.
 I. **wait for it** — slow build with a counter/progress, punchline at the end; loopable.
 J. **list / top-3** — "3 привычки, которые делают тебя бедным", big numbers, 1 beat each, under 15 s.
