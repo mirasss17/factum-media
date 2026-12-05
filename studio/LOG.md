@@ -14,3 +14,4 @@
 2026-12-05 21:32 | deadpan protocol (new, EN adapt) | Как выйти из дома в Астане зимой −35 | HUD-инструкция + твист «ключи внутри» | 17.8 s | https://www.instagram.com/reel/DgktwnIJ8Pv/
 2026-12-05 21:54 | money kinetic KZ+RU (rule of 72) | Ақшаң неше жылда 2 есе өседі — правило 72 | вопрос + большое число 72 | 18.2 s | https://www.instagram.com/reel/DgkwSzlBiug/
 2026-12-05 22:19 | what-if + RU voiceover (piper) | Сквозь Землю из Алматы — 42 минуты | вопрос «где вылезешь?» + таймер/скорость | 19.6 s | https://www.instagram.com/reel/DgkzFM3hfGR/
+2026-12-05 22:47 | checklist loop KZ-only + KZ voiceover (piper ISSAI) | Қазақстанда өскеніңнің 5 белгісі | счётчик 0/5→5/5 + «Нешеуі сен туралы?» | 16 s | https://www.instagram.com/reel/Dgk2UZvzur4/
