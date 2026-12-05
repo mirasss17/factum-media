@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:J;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-cyrillic-800-normal.woff2)}
+@font-face{font-family:J;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2212}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2212}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#020805}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>1-Math.pow(1-cl(t),3);
+const back=t=>{t=cl(t);const s=1.8;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1,2)};
+const EMO='"Noto Color Emoji"';
+const G='#39ff88',GD='rgba(57,255,136,.45)',RD='#ff3348',WH='#eafff2',YL='#ffd84a';
+const STEPS=[['01','ПУХОВИК','НАДЕТ'],['02','ШАПКА','x2 (мама)'],['03','ШАРФ','3 оборота'],['04','ВАРЕЖКИ','поверх перчаток'],['05','МАШИНА','прогрев 15 мин'],['06','ТЕЛЕФОН','внутр. карман']];
+const S0=1.3,SD=1.45;STEPS.forEach((s,i)=>s.t=S0+i*SD);
+const GO=S0+6*SD+0.2,SLAM=GO+1.3,ALERT=SLAM+0.7,CTA=ALERT+2.6;
+window.DUR=CTA+3.0;
+window.EV=[...STEPS.map(s=>({t:s.t,k:'type'})),...STEPS.map(s=>({t:s.t+0.75,k:'ok'})),{t:GO,k:'go'},{t:SLAM,k:'slam'},{t:ALERT,k:'alert'},{t:CTA,k:'cta'}];
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
+function txt(s,X,Y,font,col,align='left',glow=0){x.save();x.font=font;x.fillStyle=col;x.textAlign=align;x.textBaseline='middle';if(glow){x.shadowColor=col;x.shadowBlur=glow;}x.fillText(s,X,Y);x.restore();}
+function figure(t,fx,fy){const on=i=>t>=STEPS[i].t+0.75;const pop=i=>on(i)?back((t-STEPS[i].t-0.75)/0.35):0;
+ x.save();x.translate(fx,fy);
+ // legs
+ x.fillStyle='#1d3b2a';rr(-50,120,40,150,18);x.fill();rr(10,120,40,150,18);x.fill();
+ x.fillStyle='#0f2418';rr(-60,250,60,34,14);x.fill();rr(5,250,60,34,14);x.fill();
+ // body / coat
+ if(on(0)){const s=pop(0);x.save();x.scale(1,1);x.fillStyle='#2f6bff';rr(-105*s,-40,210*s,190,70);x.fill();x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=5;for(let k=0;k<3;k++){x.beginPath();x.moveTo(-95*s,10+k*45);x.lineTo(95*s,10+k*45);x.stroke();}x.restore();}
+ else{x.fillStyle='#d8e6dd';rr(-60,-30,120,170,50);x.fill();}
+ // arms
+ x.fillStyle=on(0)?'#2f6bff':'#d8e6dd';rr(-140,-20,46,150,22);x.fill();rr(94,-20,46,150,22);x.fill();
+ if(on(3)){const s=pop(3);x.fillStyle='#ff7a2f';x.beginPath();x.arc(-117,140,32*s,0,7);x.fill();x.beginPath();x.arc(117,140,32*s,0,7);x.fill();}
+ else{x.fillStyle='#f0d3b8';x.beginPath();x.arc(-117,138,20,0,7);x.fill();x.beginPath();x.arc(117,138,20,0,7);x.fill();}
+ if(on(5)){x.fillStyle='rgba(57,255,136,'+(0.5+0.5*Math.sin(t*6))+')';rr(30,10,40,60,8);x.fill();}
+ // head
+ x.fillStyle='#f0d3b8';x.beginPath();x.arc(0,-110,70,0,7);x.fill();
+ x.fillStyle='#1b1b1b';x.beginPath();x.arc(-24,-110,8,0,7);x.arc(24,-110,8,0,7);x.fill();
+ x.strokeStyle='#1b1b1b';x.lineWidth=6;x.beginPath();x.moveTo(-18,-78);x.lineTo(18,-78);x.stroke(); // deadpan mouth
+ if(on(2)){const s=pop(2);x.fillStyle=YL;rr(-80*s,-58,160*s,46,22);x.fill();rr(30,-30,40,110*s,14);x.fill();}
+ if(on(1)){const s=pop(1);x.fillStyle=RD;x.beginPath();x.ellipse(0,-150,80*s,52*s,0,Math.PI,0);x.fill();rr(-84*s,-160,168*s,30,12);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(0,-205*s,20*s,0,7);x.fill();}
+ x.restore();}
+function car(t){if(t<STEPS[4].t+0.75)return;const a=ease((t-STEPS[4].t-0.75)/0.3);x.save();x.globalAlpha=a;x.font=`90px ${EMO}`;x.textAlign='center';x.textBaseline='middle';x.fillText('🚗',200,560);
+ for(let k=0;k<4;k++){const p=((t*0.8+k*0.25)%1);x.fillStyle=`rgba(220,255,235,${0.5*(1-p)})`;x.beginPath();x.arc(270+p*90,580-p*40,14+p*30,0,7);x.fill();}x.restore();}
+function snow(t,a){x.save();x.globalAlpha=a;for(let i=0;i<120;i++){const r=(i*7919)%1000/1000,r2=(i*104729)%1000/1000;const X=((r*W)+t*(500+r2*300))%W,Y=((r2*H)+t*(200+r*200))%H;x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(X,Y,2+r*4,0,7);x.fill();}x.restore();}
+window.renderAt=function(t){
+ x.setTransform(1,0,0,1,0,0);
+ x.fillStyle='#020805';x.fillRect(0,0,W,H);
+ const al=t>=ALERT&&t<CTA+0.4;
+ if(al){const f=0.25+0.2*Math.max(0,Math.sin((t-ALERT)*12));x.fillStyle=`rgba(255,20,40,${f})`;x.fillRect(0,0,W,H);}
+ // grid
+ x.strokeStyle='rgba(57,255,136,.06)';x.lineWidth=2;for(let i=0;i<W;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}for(let j=0;j<H;j+=60){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}
+ const col=al?RD:G;
+ // header
+ txt('ПРОТОКОЛ №7',70,215,'800 34px J',col,'left',10);txt('REC ●',1010,215,'800 30px J',Math.floor(t*2)%2?RD:'rgba(255,51,72,.3)','right');
+ txt('Как выйти из дома',W/2,285,'900 62px U9',WH,'center',12);txt('в Астане зимой',W/2,360,'900 62px U9',WH,'center',12);
+ txt('−35°C · ВЕТЕР 15 м/с · ИНСТРУКЦИЯ',W/2,430,'800 34px J',col,'center',8);
+ // frame for scene
+ x.strokeStyle=col;x.lineWidth=3;x.globalAlpha=.6;rr(50,480,980,540,20);x.stroke();x.globalAlpha=1;
+ // corner brackets
+ // door
+ const dX=720,dY=540,dW=190,dH=440;
+ x.save();x.beginPath();x.rect(50,480,980,540);x.clip();
+ let open=0;if(t>=GO&&t<SLAM)open=ease((t-GO)/0.35);if(t>=SLAM)open=1-ease((t-SLAM)/0.12);
+ if(t>=GO){x.fillStyle='#bfe9ff';x.globalAlpha=open;x.fillRect(dX,dY,dW,dH);x.globalAlpha=1;}
+ x.fillStyle='#3a2a1a';x.fillRect(dX,dY,dW*(1-open*0.85),dH);x.fillStyle='#c9a227';x.beginPath();x.arc(dX+dW*(1-open*0.85)-25,dY+dH/2,10,0,7);x.fill();
+ car(t);
+ // figure walks to door and out
+ let fx=380,fa=1;if(t>=GO){const p=ease((t-GO-0.2)/0.9);fx=380+p*440;fa=1-cl((t-GO-0.8)/0.3);}
+ if(t<SLAM){x.save();x.globalAlpha=fa;x.translate(0,0);figure(t,fx,700);x.restore();}
+ if(t>=SLAM){ // outside view: figure at door, snow
+  x.fillStyle='rgba(180,220,255,.15)';x.fillRect(50,480,980,540);snow(t,1);
+  const sh=t<SLAM+0.4?Math.sin(t*90)*8:0;figure(t,420+sh,700);
+  txt('🔒',dX+dW/2,dY+dH/2,`90px ${EMO}`,'#fff','center');}
+ x.restore();
+ // checklist
+ STEPS.forEach((s,i)=>{if(t<s.t)return;const Y=1080+i*68;const k=cl((t-s.t)/0.6);const line=`${s[0]} ${s[1]}`;const n=Math.floor(line.length*k);
+  txt(line.slice(0,n),70,Y,'800 40px J',WH);
+  if(t>=s.t+0.6){txt('…'+s[2],440,Y,'800 30px J',GD);}
+  if(t>=s.t+0.75){const p=back((t-s.t-0.75)/0.3);x.save();x.translate(960,Y);x.scale(p,p);x.strokeStyle=al?RD:G;x.lineWidth=4;rr(-50,-26,100,52,10);x.stroke();txt('OK',0,2,'800 34px J',al?RD:G,'center',8);x.restore();}});
+ // status line
+ let st='СТАТУС: ПОДГОТОВКА',sc=G;if(t>=GO){st='СТАТУС: ВЫХОД…';}if(t>=SLAM){st='СТАТУС: ДВЕРЬ ЗАКРЫТА';}
+ if(t<ALERT)txt(st+(Math.floor(t*3)%2?'_':''),70,1520,'800 36px J',sc);
+ // alert
+ if(t>=ALERT&&t<CTA+0.4){const a=ease((t-ALERT)/0.15)*(1-ease((t-CTA)/0.4));const gx=t-ALERT<0.5?(Math.random?0:0)+Math.sin(t*120)*12:0;x.save();x.globalAlpha=a;x.translate(W/2+gx,1290);
+  x.fillStyle='#0a0002';rr(-480,-250,960,500,24);x.fill();x.strokeStyle=RD;x.lineWidth=6;rr(-480,-250,960,500,24);x.stroke();
+  txt('⚠ КРИТИЧЕСКАЯ ОШИБКА',0,-150,'800 46px J',RD,'center',14);
+  txt('КЛЮЧИ ОТ КВАРТИРЫ',0,-40,'900 56px U9',WH,'center');
+  txt('ОСТАЛИСЬ ВНУТРИ',0,40,'900 56px U9',WH,'center');
+  txt('миссия провалена. −35.',0,140,'800 36px J',RD,'center');x.restore();}
+ // CTA
+ if(t>=CTA){const a=ease((t-CTA)/0.4),s=0.85+0.15*back((t-CTA)/0.5);x.save();x.globalAlpha=a;x.fillStyle='rgba(2,8,5,.8)';x.fillRect(0,0,W,H);x.translate(W/2,960);x.scale(s,s);
+  x.fillStyle=G;rr(-460,-250,920,500,40);x.fill();txt('Какой пункт',0,-150,'900 64px U9','#02140a','center');txt('мы забыли?',0,-60,'900 64px U9','#02140a','center');
+  x.fillStyle='#02140a';rr(-380,40,760,150,40);x.fill();txt('пиши в комменты 👇',0,90,`800 46px M, ${EMO}`,'#fff','center');txt('и отметь друга из Астаны',0,148,'800 34px M','rgba(255,255,255,.7)','center');x.restore();}
+ // scanlines
+ x.fillStyle='rgba(0,0,0,.12)';for(let j=0;j<H;j+=6)x.fillRect(0,j,W,2);
+};
+Promise.all([document.fonts.load('800 40px J'),document.fonts.load('800 40px J','OK REC 01 −35°C x2 ●…⚠'),document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','−'),document.fonts.load('800 40px M'),document.fonts.load(`40px ${EMO}`,'🚗🔒👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
