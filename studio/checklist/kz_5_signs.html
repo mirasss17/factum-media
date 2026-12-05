@@ -16,7 +16,7 @@ const back=t=>{t=cl(t);const s=2.0;return 1+(s+1)*Math.pow(t-1,3)+s*Math.pow(t-1
 const EMO='"Noto Color Emoji"';
 const GOLD='#ffd23f',NAVY='#06264a',WH='#fff';
 const ROWS=[['🛍️','Пакеттерге толы пакет','Пакет с пакетами'],['🧶','Қабырғадағы кілем','Ковёр на стене'],['🍵','«Тағы бір кесе шай?»','«Ещё одну пиалу чая?»'],['🍽️','Қонаққа арналған сервиз','Сервиз «для гостей»'],['🧢','+5°C-та «Бас киіміңді ки!»','«Шапку надень!» при +5']];
-const R0=1.4,RD=1.85;ROWS.forEach((r,i)=>r.t=R0+i*RD);
+const R0=2.5,RD=2.0;ROWS.forEach((r,i)=>r.t=R0+i*RD);
 const FIN=R0+5*RD+0.1; window.DUR=FIN+3.4;
 window.EV=[...ROWS.map(r=>({t:r.t,k:'row'})),{t:FIN,k:'fin'}];
 function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r);}
@@ -30,7 +30,7 @@ window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);bg(t);
  // title
  txt('Қазақстанда өскеніңнің',W/2,230,'800 58px M',WH);
  x.save();x.translate(W/2,320);const p=1+0.03*Math.sin(t*5);x.scale(p,p);txt('5 белгісі',0,0,'800 92px M',GOLD);x.restore();
- txt('5 признаков, что ты вырос в Казахстане',W/2,402,'700 36px M','rgba(255,255,255,.85)');
+ txt('Нешеуі сен туралы? 👀',W/2,402,`700 38px M, ${EMO}`,'rgba(255,255,255,.85)');
  // rows
  ROWS.forEach((r,i)=>{const Y=520+i*176;const act=t>=r.t&&t<r.t+RD;const chk=t>=r.t+0.5;const pop=act?back((t-r.t)/0.35):1;const sc=act?1+0.04*pop:1;
   x.save();x.translate(W/2,Y+75);x.scale(sc,sc);x.translate(-W/2,-(Y+75));
@@ -39,7 +39,7 @@ window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);bg(t);
   x.globalAlpha=(t>=r.t||t<R0)?1:0.55;
   x.font=`84px ${EMO}`;x.textAlign='center';x.textBaseline='middle';x.fillText(r[0],150,Y+78);
   const tc=(t>=r.t)?NAVY:WH;
-  txt(r[1],230,Y+56,'800 44px M',tc,'left');txt(r[2],230,Y+106,'700 32px M',(t>=r.t)?'rgba(6,38,74,.6)':'rgba(255,255,255,.7)','left');
+  txt(r[1],230,Y+78,'800 46px M',tc,'left');
   // checkbox
   x.globalAlpha=1;x.strokeStyle=chk?'#15a35a':((t>=r.t)?NAVY:'rgba(255,255,255,.7)');x.lineWidth=6;rr(912,Y+43,64,64,14);x.stroke();
   if(chk){const k=ease((t-r.t-0.5)/0.25);x.fillStyle='#15a35a';rr(912,Y+43,64,64,14);x.fill();x.strokeStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(926,Y+76);x.lineTo(940,Y+91);if(k>0.4)x.lineTo(940+(962-940)*cl((k-0.4)/0.6),Y+91-(31)*cl((k-0.4)/0.6));x.stroke();}
@@ -49,9 +49,9 @@ window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);bg(t);
  x.save();x.translate(W/2,1440);x.scale(cp,cp);x.fillStyle=NAVY;rr(-150,-55,300,110,55);x.fill();txt(done+'/5',0,4,'900 64px U9',GOLD);x.restore();
  // finale
  if(t>=FIN){const a=ease((t-FIN)/0.35),s=0.85+0.15*back((t-FIN)/0.45);x.save();x.globalAlpha=a;x.fillStyle='rgba(6,38,74,.72)';x.fillRect(0,0,W,H);x.translate(W/2,960);x.scale(s,s);
-  x.fillStyle=GOLD;rr(-460,-250,920,500,48);x.fill();txt('Нешеуі сен туралы?',0,-150,'800 62px M',NAVY);txt('Сколько из 5 про тебя?',0,-80,'700 40px M','rgba(6,38,74,.7)');
+  x.fillStyle=GOLD;rr(-460,-250,920,500,48);x.fill();txt('Нешеуі сен туралы?',0,-120,'800 66px M',NAVY);
   txt('0 · 1 · 2 · 3 · 4 · 5',0,20,'900 54px U9',NAVY);
-  x.fillStyle=NAVY;rr(-380,90,760,120,40);x.fill();txt('Комментке санын жаз 👇',0,138,`800 44px M, ${EMO}`,'#fff');txt('пиши цифру в комменты',0,184,'700 28px M','rgba(255,255,255,.7)');x.restore();}
+  x.fillStyle=NAVY;rr(-380,90,760,120,40);x.fill();txt('Комментке санын жаз 👇',0,150,`800 46px M, ${EMO}`,'#fff');x.restore();}
 };
-Promise.all([document.fonts.load('900 60px U9','0123456789/ ·'),document.fonts.load('800 40px M','әғқңөұүһі Қазақстанда'),document.fonts.load('800 40px M','«» +5°C'),document.fonts.load('700 40px M','абв «» +5'),document.fonts.load(`40px ${EMO}`,'🛍️🧶🍵🍽️🧢👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+Promise.all([document.fonts.load('900 60px U9','0123456789/ ·'),document.fonts.load('800 40px M','әғқңөұүһі Қазақстанда'),document.fonts.load('800 40px M','«» +5°C'),document.fonts.load('700 40px M','абв «» +5'),document.fonts.load(`40px ${EMO}`,'🛍️🧶🍵🍽️🧢👇👀')]).then(()=>{window.renderAt(0);window.ready=true;});
 </script></body></html>
