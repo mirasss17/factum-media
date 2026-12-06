@@ -1,6 +1,6 @@
 # tts.py voice "style" out.wav "text" — one Gemini TTS call, 24kHz wav
 import sys,json,base64,os,time,urllib.request,wave
-v,style,out,text=sys.argv[1:5];K=open(os.path.expanduser('~/.secrets/gemini_key_chat')).read().strip()
+v,style,out,text=sys.argv[1:5];K=os.environ.get('GEMINI_API_KEY') or open(os.path.expanduser('~/.secrets/gemini_key_chat')).read().strip()
 body={"contents":[{"parts":[{"text":(style+" "+text).strip()}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":v}}}}}
 for a in range(6):
     try:

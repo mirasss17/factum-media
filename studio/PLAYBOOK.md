@@ -62,7 +62,7 @@ J. **list / top-3** — "3 привычки, которые делают теб�
 
 ## Owner feedback 05.12 (MUST)
 - ONE language per video: either Russian or Kazakh. Never duplicate text in two languages (viewers can't read both in a short video). Caption in the same language.
-- VOICE IS OFF (06.12, Miras: piper sounds dead — no emotion, wrong stress, not tied to the video). Do NOT use piper, vo.py, vo2.py or any TTS in published videos. See «Voice rule» below. Characters «talk» through speech bubbles and sticker text, with SFX and music.
+- PIPER IS BANNED (06.12, Miras: sounds dead — no emotion, wrong stress, not tied to the video). Do NOT use piper, vo.py, vo2.py. Voice only via Google Gemini TTS (see «Voice rule»). No Gemini key in the session → no voice: speech bubbles, sticker text, SFX, music.
 
 ## Owner feedback 05.12 night: CARTOON QUALITY (MUST)
 - Owner wants cartoon, beautiful, alive animation. Build every video on `studio/toon/toon.js` (blob characters with blinking eyes, brows/moods, talking mouths, noodle arms/legs, squash & stretch, soft shading + dark outline, sticker text, speech bubbles, parallax bg, sparkles/confetti/puffs/zzz/sweat, camera punch & shake, vignette).
@@ -72,7 +72,8 @@ J. **list / top-3** — "3 привычки, которые делают теб�
 - Talking mouths animate on speech-bubble timing (no audio voice).
 
 ## Voice rule (Miras, 06.12.2026)
-Miras: the AI voiceovers sound weak and robotic («как от трупа робота»). Until he approves a new voice sample himself, publish NO synthetic narration. Tell the story with big on-screen text, music and synced SFX. A new voice pipeline may be tested only as a sample file sent to Miras, never published automatically. His exact complaints (06.12): no emotion, no word stress, no connection to what happens on screen, "dead" delivery. A sample must fix all of them:
+Miras: piper voices are dead and robotic. He approved Google voice (Gemini TTS) — it was «более-менее нормально» before. Voice = ONLY `studio/tools/tts.py` (Gemini TTS; key from env GEMINI_API_KEY or ~/.secrets/gemini_key_chat). Check: `[ -n "$GEMINI_API_KEY" ] || [ -f ~/.secrets/gemini_key_chat ]`. If no key: make the video without voice, never fall back to piper. Generate line by line, each with its own acting direction in the style prompt (e.g. «Скажи шёпотом, с напряжением:», «Быстро и возбуждённо:», «С усмешкой, после паузы:»). Try 2–3 voices for the narrator (Fenrir, Charon, Puck, Kore, Aoede) and keep the most alive one.
+His exact complaints (06.12): no emotion, no word stress, no connection to what happens on screen, "dead" delivery. A sample must fix all of them:
 - Emotion: every line gets its own acting note tied to the scene (whisper in the dark, fast and tense at the climax, a pause before the twist, a smile on the joke). Never one flat style for the whole script.
 - Stress: write the script for the ear: short phrases, ё everywhere, stress marks on ambiguous words; listen for wrong stress and re-generate that line.
 - Sync: voice drives the edit. Cut or change the shot on each phrase, show the key word on screen at the moment it is spoken, put SFX on the spoken action. Check the timing frame by frame.
