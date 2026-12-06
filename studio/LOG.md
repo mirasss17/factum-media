@@ -23,3 +23,4 @@
 2026-12-06 10:08 | toon money wait-for-it (D1, RU voice) | Кофе 1500 ₸/день = 5 475 000 ₸ за 10 лет | шок-число в первом кадре | 19.6 s | https://www.instagram.com/reel/DgmEMInp8LQ/
 2026-12-06 10:39 | toon money, Google voice (Fenrir, re-voiced D1) | Кофе 1500 ₸/день = 5 475 000 ₸ — версия с голосом Google, монтаж под голос | шок-число в первом кадре | 23.8 s | https://www.instagram.com/reel/DgmHysJotAo/
 2026-12-06 12:24 | toon POV object-drama (new, Google voice Puck; studio/toon/salary_december.html) | POV: ты — зарплата в декабре (подарки/ёлка/корпоратив → январь 31 день) | POV + счётчик 300 000 → 94 000 ₸ | 22.6 s | https://www.instagram.com/reel/DgmTxy2P9R3/
+2026-12-06 12:38 | toon kinetic quiz + science (new: quiz+microscope, Google voice Fenrir; studio/toon/skrip_snega_quiz.html) | С какого мороза скрипит снег (≈ −10 °C; MPR/CIMSS/LiveScience + mail.ru) | вопрос A/Б/В + отсчёт 3-2-1 | 25 s | https://www.instagram.com/reel/DgmVYOdBDoU/
