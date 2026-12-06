@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=27;
+// [time, who, text, typingStart, kind]
+const MSG=[[0,'m','Ты поел?',0],[2.4,'y','да мам',1.7],[3.2,'m','Что поел?',0],[5.8,'y','ну… еду 🙂',5.0],[6.6,'m','Шапку надень.\nНа улице −20 🥶',0],[10.6,'y','мам, я дома',9.9],[11.6,'m','Дома тоже надень.',0],[14.8,'y','👍 надел',14.2],[15.6,'m','Скинь фото еды 📸',0],[19.3,'y','#photo',18.4],[21.0,'m','Всё. Завтра приеду.',20.2]];
+const VO=[0.6,3.3,6.7,11.7,15.7,21.1];
+const K={hat:13.2,panic:17.3,photo:19.3,doom:21.0,shock:23.0,cta:24.2};
+window.EV=[...MSG.map(([t,w],i)=>({t,k:(w=='m'?'mom':'you')+i})),...MSG.filter(m=>m[3]>0).map((m,i)=>({t:m[3],k:'type'+i})),...Object.entries(K).map(([k,t])=>({t,k})),...VO.map((t,i)=>({t,k:'vo'+(i+1)}))];
+const PX=100,PY=120,PW=880,PH=1020;
+function bg(t){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1b1446');g.addColorStop(1,'#0e0b2a');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ // window + moon
+ x.fillStyle='#ffe9a8';x.globalAlpha=.9;x.beginPath();x.arc(1000,1200,34,0,7);x.fill();x.globalAlpha=1;T.sparkles(t,30,6,'rgba(255,255,255,.6)',[0,1250,1080,1500]);}
+function hBubble(lines,size){x.font=`800 ${size}px M, ${T.EMO}`;let w=0;for(const l of lines)w=Math.max(w,x.measureText(l).width);return w;}
+function chat(t){x.save();
+ // phone frame
+ x.fillStyle='#111';x.strokeStyle='#1b1030';x.lineWidth=12;T.rr(PX-20,PY-20,PW+40,PH+40,70);x.fill();x.stroke();
+ x.fillStyle='#f1eefb';T.rr(PX,PY,PW,PH,56);x.fill();
+ x.save();T.rr(PX,PY,PW,PH,56);x.clip();
+ // messages layout
+ const items=[];let y=0;
+ for(const [tm,w,s,ty] of MSG){if(t<tm){if(ty>0&&t>=ty)items.push({typing:1,w,y,h:90});else if(ty==0&&t>=tm-0.6&&w=='m'){}break;}
+  if(s=='#photo'){items.push({w,y,h:330,photo:1,tm});y+=350;continue;}
+  const lines=s.split('\n');const h=62+lines.length*52;items.push({w,y,h,lines,tm});y+=h+22;}
+ // mom typing before her msgs (after first)
+ for(let i=1;i<MSG.length;i++){const [tm,w]=MSG[i];if(w=='m'&&t>=tm-0.8&&t<tm&&t>=MSG[i-1][0]){items.push({typing:1,w:'m',y,h:90});break;}}
+ const last=items.length?items[items.length-1]:null;const tot=last?last.y+last.h:0;const area=PH-260;
+ const scrollT=Math.max(0,tot-area);
+ window._sc=window._sc??0;const sc=scrollT; // instant but eased per-item via pop
+ const top=PY+150-sc;
+ for(const it of items){const by=top+it.y;const p=it.tm!==undefined?back((t-it.tm)/0.3,2.2):back((t-(t))/0.3,2.2);
+  const left=it.w=='m';
+  if(it.typing){const bx=left?PX+30:PX+PW-30-150;x.fillStyle=left?'#fff':'#d4f5c4';T.rr(bx,by,150,80,30);x.fill();for(let k=0;k<3;k++){x.fillStyle='#888';x.beginPath();x.arc(bx+45+k*30,by+40+Math.sin(t*10+k)*6,9,0,7);x.fill();}continue;}
+  const pp=it.tm===0?1:(it.tm!==undefined?back((t-it.tm)/0.3,2.2):1);
+  if(it.photo){const bw=400,bx=PX+PW-30-bw;x.save();x.translate(bx+bw,by);x.scale(pp,pp);x.translate(-bx-bw,-by);x.fillStyle='#d4f5c4';T.rr(bx,by,bw,330,30);x.fill();x.fillStyle='#3a2a20';T.rr(bx+15,by+15,bw-30,300,20);x.fill();
+   x.font=`170px ${T.EMO}`;x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';x.fillText('🍜',bx+bw/2,by+150);T.text('доширак',bx+bw/2,by+275,{size:30,font:'M',weight:800,color:'#ffd23f'});x.restore();continue;}
+  const size=46,w=hBubble(it.lines,size)+60;const bx=left?PX+30:PX+PW-30-w;
+  x.save();x.translate(left?bx:bx+w,by);x.scale(pp,pp);x.translate(-(left?bx:bx+w),-by);
+  x.fillStyle=left?'#fff':'#d4f5c4';x.shadowColor='rgba(0,0,0,.12)';x.shadowOffsetY=4;T.rr(bx,by,w,it.h,30);x.fill();x.shadowColor='transparent';
+  x.font=`800 ${size}px M, ${T.EMO}`;x.fillStyle='#111';x.textAlign='left';x.textBaseline='middle';it.lines.forEach((l,j)=>x.fillText(l,bx+30,by+42+j*52));
+  x.font=`800 22px M`;x.fillStyle='#8a8a8a';x.textAlign='right';x.fillText('23:4'+(7+Math.min(2,Math.floor(it.tm/9))),bx+w-18,by+it.h-16);x.restore();}
+ x.restore();
+ // header
+ x.save();T.rr(PX,PY,PW,130,56);x.clip();x.fillStyle='#6a4cff';x.fillRect(PX,PY,PW,130);x.restore();
+ x.fillStyle='#ffd1dc';x.beginPath();x.arc(PX+90,PY+68,42,0,7);x.fill();x.font=`52px ${T.EMO}`;x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';x.fillText('👩',PX+90,PY+70);
+ T.text('Мама ❤️',PX+160,PY+52,{size:42,font:'M',weight:800,color:'#fff',align:'left'});
+ const tp=MSG.some(([tm,w,s,ty],i)=>w=='m'&&i>0&&t>=tm-0.8&&t<tm);T.text(tp?'печатает…':'в сети',PX+160,PY+96,{size:28,font:'M',weight:800,color:'#e3dcff',align:'left'});
+ x.restore();}
+function you(t){const X=540,Y=1560;
+ // bed
+ x.fillStyle='#5a3d8a';T.rr(60,1650,960,220,40);x.fill();x.fillStyle='#e8e0ff';T.rr(110,1560,300,120,46);x.fill();
+ const panic=t>=K.panic&&t<K.photo,shock=t>=K.shock;const mood=shock?'shock':(panic?'shock':(t>=K.doom?'sad':(t>=11.6&&t<K.hat+1?'angry':'sleepy')));
+ const jump=shock?Math.max(0,Math.sin(Math.min(1,(t-K.shock)/0.4)*Math.PI))*-90:0;
+ const r=T.blobChar({x:360,y:1580+jump,s:1.55,col:'#ffb347',w:120,h:120,mood,look:[0.6,-0.4],blink:T.blink(t,2),eye:30,faceY:0,arms:[2.6,0.4],armLen:70,limbCol:'#d98a2a',handCol:'#fff',tilt:0.15+(panic?Math.sin(t*20)*0.05:0)});
+ if(panic||shock)T.sweat(220,1400+jump,t);
+ // hat
+ if(t>=K.hat){const k=cl((t-K.hat)/0.5),yy=1110+jump+(1-ease(k))*-400;x.save();x.translate(360,yy+50);x.rotate(0.15);x.fillStyle='#e8343f';x.strokeStyle='#1b1030';x.lineWidth=8;x.beginPath();x.ellipse(0,40,135,70,0,Math.PI,0);x.fill();x.stroke();x.fillStyle='#fff';T.rr(-140,30,280,46,20);x.fill();x.stroke();x.beginPath();x.arc(0,-40,30,0,7);x.fill();x.stroke();x.restore();}
+ // blanket
+ x.fillStyle='#7b5cd6';x.strokeStyle='#1b1030';x.lineWidth=10;x.beginPath();x.moveTo(60,1700);x.quadraticCurveTo(540,1620+Math.sin(t*2)*8,1020,1680);x.lineTo(1020,1880);x.lineTo(60,1880);x.closePath();x.fill();x.stroke();
+ // small phone in hand glow
+ x.save();x.translate(590,1500+jump);x.rotate(-0.3);x.fillStyle='#222';T.rr(-50,-80,100,160,18);x.fill();x.fillStyle='rgba(159,227,255,.85)';T.rr(-40,-68,80,136,12);x.fill();x.restore();
+ x.save();x.globalAlpha=0.18;x.fillStyle='#9fe3ff';x.beginPath();x.arc(500,1460+jump,190,0,7);x.fill();x.restore();}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);
+ bg(t);x.save();T.camera(t,[[0.5,0.04],[3.2,0.04],[6.6,0.04],[11.6,0.07],[15.6,0.06],[21.0,0.12]],[[K.doom,0.5,14],[K.panic,0.4,6]]);
+ chat(t);you(t);x.restore();
+ // hook sticker
+ if(t<2.2){T.sticker('Мама пишет',540,640,80,0,t,{color:'#ffd23f',rot:-0.03,static:true});T.sticker('в 23:47 😳',540,750,80,0,t,{color:'#ffd23f',rot:-0.03,static:true});}
+ if(t>=K.panic&&t<K.photo){T.sticker('В ХОЛОДИЛЬНИКЕ',840,1290,32,K.panic,t,{color:'#ff6b7a',rot:0.03});T.sticker('ПУСТО 😰',860,1360,44,K.panic+0.15,t,{color:'#ff6b7a',rot:0.03});}
+ if(t>=K.shock&&t<K.cta)T.sticker('😱',820,1400,130,K.shock,t,{});
+ if(t>=K.cta){x.save();x.globalAlpha=ease((t-K.cta)/0.3)*0.75;x.fillStyle='#0b0820';x.fillRect(0,0,1080,1920);x.restore();const s=0.85+0.15*back((t-K.cta)/0.4,2);x.save();x.translate(540,800);x.scale(s,s);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-440,-200,880,400,56);x.fill();x.stroke();
+  T.text('Твоя мама',0,-110,{size:64,color:'#1b1030'});T.text('пишет так же?',0,-30,{size:64,color:'#e8343f'});T.text('отметь брата или сестру 👇',0,90,{size:38,font:'M',weight:800,color:'#444'});x.restore();}
+ T.vignette(0.25);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789:'),document.fonts.load('800 40px M','0123456789:−… '),document.fonts.load(`40px ${T.EMO}`,'😳🥶🙂👍📸🍜👩❤️😰😱👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
