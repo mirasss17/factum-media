@@ -75,7 +75,12 @@ J. **list / top-3** — "3 привычки, которые делают теб�
 - Multi-voice: studio/tools/vo2.py (per-character pitch; sync mouths to the printed VO timings).
 
 ## Voice rule (Miras, 06.12.2026)
-Miras: the AI voiceovers sound weak and robotic («как от трупа робота»). Until he approves a new voice sample himself, publish NO synthetic narration. Tell the story with big on-screen text, music and synced SFX. A new voice pipeline (acting direction per line, emotion, pauses, music ducking) may be tested only as a sample file sent to Miras, never published automatically.
+Miras: the AI voiceovers sound weak and robotic («как от трупа робота»). Until he approves a new voice sample himself, publish NO synthetic narration. Tell the story with big on-screen text, music and synced SFX. A new voice pipeline may be tested only as a sample file sent to Miras, never published automatically. His exact complaints (06.12): no emotion, no word stress, no connection to what happens on screen, "dead" delivery. A sample must fix all of them:
+- Emotion: every line gets its own acting note tied to the scene (whisper in the dark, fast and tense at the climax, a pause before the twist, a smile on the joke). Never one flat style for the whole script.
+- Stress: write the script for the ear: short phrases, ё everywhere, stress marks on ambiguous words; listen for wrong stress and re-generate that line.
+- Sync: voice drives the edit. Cut or change the shot on each phrase, show the key word on screen at the moment it is spoken, put SFX on the spoken action. Check the timing frame by frame.
+- Mix: duck music −8…−10 dB under speech, light room reverb, de-ess; voice ≈ −14 LUFS total, clearly on top.
+- If any line still sounds flat, the whole sample is not sent.
 
 ## Hooks (rotate types)
 Conflict on frame 0 (A vs B labels visible) · shocking number · direct question to "ты" · "Это одна и та же…" · countdown "3 секунды" · forbidden/secret ("никто не говорит…") · POV · open loop ("в конце поймёшь").
