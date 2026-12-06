@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl,eio}=T;
+window.DUR=21;
+// stages: t, clock minutes from 22:00 base, label, phone emoji, mood
+const S=[[0,'23:00','«ещё 5 минут и сплю»','📱','happy'],[2.2,'23:05','одно видео… 🐱','🐱','happy'],[4.2,'23:48','ещё одно 😂','😂','happy'],[6.2,'00:37','как спят дельфины? 🐬','🐬','neutral'],[8.3,'01:52','кто изобрёл вилку? 🍴','🍴','sleepy'],[10.4,'02:44','последнее видео. честно.','🙃','sleepy'],[12.5,'03:12','надо спать… 😵‍💫','😵','sleepy'],[14.3,'07:00','⏰ БУДИЛЬНИК','⏰','shock'],[16.6,'07:01','«сегодня точно лягу в 23:00» 🤡','🤡','sad']];
+const K={alarm:14.3,promise:16.6,cta:18.6};
+window.EV=[...S.map(s=>({t:s[0],k:'st'})),{t:K.alarm,k:'alarm'},{t:K.promise,k:'promise'},{t:K.cta,k:'cta'}];
+function stage(t){let i=0;for(let j=0;j<S.length;j++)if(t>=S[j][0])i=j;return i;}
+const night=t=>t<K.alarm?cl(t/12.5):1-cl((t-K.alarm)/0.4); // darkness grows
+function bg(t){const n=night(t),day=t>=K.alarm;
+ const g=x.createLinearGradient(0,0,0,1920);if(day){g.addColorStop(0,'#ffe3a3');g.addColorStop(1,'#ffb38a');}else{g.addColorStop(0,`rgb(${40-25*n},${30-20*n},${90-50*n})`);g.addColorStop(1,`rgb(${20-12*n},${15-10*n},${50-30*n})`);}
+ x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ // window
+ x.save();x.fillStyle=day?'#9fdcff':'#0b0a24';x.strokeStyle='#3a2a5a';x.lineWidth=18;T.rr(640,620,340,420,20);x.fill();x.stroke();x.beginPath();x.moveTo(810,620);x.lineTo(810,1040);x.moveTo(640,830);x.lineTo(980,830);x.stroke();
+ x.save();T.rr(640,620,340,420,20);x.clip();
+ if(day){x.fillStyle='#ffd23f';x.beginPath();x.arc(740,980,70,0,7);x.fill();}else{const mk=cl(t/13);x.fillStyle='#fff3c4';x.beginPath();x.arc(680+mk*260,700+Math.sin(mk*Math.PI)*-30+mk*100,46,0,7);x.fill();for(let i=0;i<8;i++){x.fillStyle='rgba(255,255,255,'+(0.4+0.4*Math.sin(t*3+i))+')';x.beginPath();x.arc(660+i*41%320,650+i*67%360,4,0,7);x.fill();}}
+ x.restore();x.restore();}
+function clock(t,i){const s=S[i];const p=i==0?1:back((t-s[0])/0.3,2.4);x.save();x.translate(540,300);x.scale(p,p);x.fillStyle='#111';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-300,-120,600,240,40);x.fill();x.stroke();
+ const col=i>=7?'#ff3b3b':(i>=5?'#ff8a3d':'#3fe07a');x.shadowColor=col;x.shadowBlur=30;T.text(s[1],0,8,{size:150,color:col});x.restore();
+ if(i>=7&&Math.floor(t*6)%2==0){x.save();x.globalAlpha=.25;x.fillStyle='#ff3b3b';x.fillRect(0,0,1080,1920);x.restore();}}
+function you(t,i){const s=S[i];const day=t>=K.alarm;const shake=(t>=K.alarm&&t<K.alarm+1.2)?Math.sin(t*60)*10:0;
+ x.fillStyle='#5a3d8a';T.rr(40,1500,1000,260,40);x.fill();x.fillStyle='#e8e0ff';T.rr(90,1420,320,130,50);x.fill();
+ const eyeBag=false;
+ T.blobChar({x:330+shake,y:1480,s:1.7,col:'#ffb347',w:120,h:120,mood:s[4],look:day?[0,-0.2]:[0.7,0.1],blink:t<K.alarm?T.blink(t,2):0,eye:30,faceY:-6,arms:i>=7?[3.6,-0.4]:[2.6,0.3],armLen:70,limbCol:'#d98a2a',handCol:'#fff',tilt:0.12,
+  extra:(cy,W,H)=>{if(eyeBag){x.strokeStyle='rgba(90,40,120,.6)';x.lineWidth=7;for(const d of[-1,1]){x.beginPath();x.arc(d*32,cy-H*0.15+26,22,0.3,Math.PI-0.3);x.stroke();}}}});
+ if(i===8)T.puff(330,1150,t,K.promise,6);
+ // blanket
+ x.fillStyle='#7b5cd6';x.strokeStyle='#1b1030';x.lineWidth=10;x.beginPath();x.moveTo(40,1560);x.quadraticCurveTo(540,1480+Math.sin(t*2)*8,1040,1540);x.lineTo(1040,1800);x.lineTo(40,1800);x.closePath();x.fill();x.stroke();
+ // phone
+ if(t<K.alarm){x.save();x.translate(620,1230);x.rotate(-0.25);x.fillStyle='#222';T.rr(-80,-130,160,260,26);x.fill();x.fillStyle='#bfe9ff';T.rr(-66,-112,132,224,16);x.fill();
+  const sc=(t*400)%224;x.save();T.rr(-66,-112,132,224,16);x.clip();x.fillStyle='rgba(0,0,0,.08)';for(let k=0;k<3;k++)x.fillRect(-66,-112-sc+k*224+100,132,8);x.font=`90px ${T.EMO}`;x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';x.fillText(s[3],0,0);x.restore();x.restore();
+  const gl=0.15+0.25*night(t);x.save();x.globalAlpha=gl;const rg=x.createRadialGradient(480,1150,20,480,1150,360);rg.addColorStop(0,'#9fe3ff');rg.addColorStop(1,'rgba(159,227,255,0)');x.fillStyle=rg;x.fillRect(0,700,1080,900);x.restore();}
+ else{// alarm clock bouncing on nightstand
+  x.save();x.translate(860+Math.sin(t*50)*6,1380);x.font=`150px ${T.EMO}`;x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';x.fillText('⏰',0,0);x.restore();}}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const i=stage(t);
+ bg(t);x.save();T.camera(t,S.slice(1).map(s=>[s[0],0.05]).concat([[K.alarm,0.14]]),[[K.alarm,1.0,16]]);
+ you(t,i);x.restore();clock(t,i);
+ if(t<2.2)T.sticker('Ложусь в 23:00 🛌',540,520,64,0,t,{color:'#ffd23f',rot:-0.03,static:true});
+ if(i<8){const s=S[i];T.sticker(s[2],540,i==0?620:540,i==7?80:58,s[0]+(i==0?0:0.1),t,{color:i==7?'#ff3b3b':'#fff',rot:(i%2?0.03:-0.03),static:i==0});}
+ else if(t<K.cta){T.sticker('«сегодня точно',540,520,54,K.promise,t,{});T.sticker('лягу в 23:00» 🤡',540,610,54,K.promise+0.2,t,{color:'#ffd23f'});}
+ if(t>=K.cta){x.save();x.globalAlpha=ease((t-K.cta)/0.3)*0.6;x.fillStyle='#1b0a2a';x.fillRect(0,0,1080,1920);x.restore();const sc=0.85+0.15*back((t-K.cta)/0.4,2);x.save();x.translate(540,820);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-450,-200,900,400,56);x.fill();x.stroke();
+  T.text('Во сколько ты',0,-110,{size:64,color:'#1b1030'});T.text('реально лёг вчера?',0,-30,{size:56,color:'#6a4cff'});T.text('пиши время в комментах 👇',0,90,{size:38,font:'M',weight:800,color:'#444'});x.restore();}
+ T.vignette(0.3);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789:«»'),document.fonts.load('800 40px M','0123456789'),document.fonts.load(`40px ${T.EMO}`,'🛌📱🐱😂🐬🍴🙃😵😵‍💫⏰🤡👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
