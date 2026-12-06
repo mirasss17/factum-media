@@ -62,17 +62,14 @@ J. **list / top-3** — "3 привычки, которые делают теб�
 
 ## Owner feedback 05.12 (MUST)
 - ONE language per video: either Russian or Kazakh. Never duplicate text in two languages (viewers can't read both in a short video). Caption in the same language.
-- Add voiceover where it helps (stories, what-if, explainers, lists); skip it for pure music/visual gags.
-- Free TTS: piper (`pip install piper-tts`), voices from GitHub (HF is blocked): `https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-ru-irinia-medium.tar.gz` (RU, female), `voice-kk-issai-high.tar.gz` (KZ, 6 speakers, use -s 0 male / 3 female). Extract to /home/claude/voices/.
-- Pipeline: `studio/tools/vo.py model spk vo.json vo.wav DUR` (fits each line into its [start,end] window; spell numbers as words, avoid long dashes) → `duck.py music.wav vo.wav sound.wav` → `mux.sh out.mp4` (iterative −14 LUFS). sfx.py = shared synth helpers.
-- piper reads slowly (~2 words/s): keep VO lines short; on-screen text = shorter version of the VO.
+- VOICE IS OFF (06.12, Miras: piper sounds dead — no emotion, wrong stress, not tied to the video). Do NOT use piper, vo.py, vo2.py or any TTS in published videos. See «Voice rule» below. Characters «talk» through speech bubbles and sticker text, with SFX and music.
 
 ## Owner feedback 05.12 night: CARTOON QUALITY (MUST)
 - Owner wants cartoon, beautiful, alive animation. Build every video on `studio/toon/toon.js` (blob characters with blinking eyes, brows/moods, talking mouths, noodle arms/legs, squash & stretch, soft shading + dark outline, sticker text, speech bubbles, parallax bg, sparkles/confetti/puffs/zzz/sweat, camera punch & shake, vignette).
 - Every scene needs constant life: idle bob/breathing, blinks, secondary motion (leaves, tails, curtains), camera punch on beats. No static frames > 1 s.
 - Characters big in frame (fill ≥ 40% of width), warm saturated palettes, one clear focal point.
 - Examples: studio/toon/budilnik_vs_podushka.html, homa_bublik.html, cat_righting.html, kz_3_facts.html; studio/fruitdrama/ep2_alma_banan.html (multi-voice KZ).
-- Multi-voice: studio/tools/vo2.py (per-character pitch; sync mouths to the printed VO timings).
+- Talking mouths animate on speech-bubble timing (no audio voice).
 
 ## Voice rule (Miras, 06.12.2026)
 Miras: the AI voiceovers sound weak and robotic («как от трупа робота»). Until he approves a new voice sample himself, publish NO synthetic narration. Tell the story with big on-screen text, music and synced SFX. A new voice pipeline may be tested only as a sample file sent to Miras, never published automatically. His exact complaints (06.12): no emotion, no word stress, no connection to what happens on screen, "dead" delivery. A sample must fix all of them:
