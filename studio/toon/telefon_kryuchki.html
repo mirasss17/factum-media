@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl,eio}=T;
+window.DUR=41.0;
+const K={three:3.62,nobody:6.17,h1:9.51,feed:10.92,aza:12.83,sorry:15.05,h2:17.46,pull:19.1,slot:20.6,luck:23.44,h3:25.27,badge:26.69,blue:28.41,noclick:29.52,red:31.18,up:32.61,cta:34.71,honest:37.49};
+const PTALK=[[0.4,9.02],[9.51,16.98],[17.46,24.78],[25.27,34.13]];
+window.EV=Object.entries(K).map(([k,t])=>({t,k}));
+function bg(t){T.sky('#1a1035','#3b1f5e');x.save();x.globalAlpha=.12;x.fillStyle='#b388ff';for(let i=0;i<8;i++){x.beginPath();x.arc(540+Math.sin(t*0.3+i)*400,400+i*200,180,0,7);x.fill();}x.restore();T.sparkles(t,16,7,'rgba(255,255,255,.7)',[0,150,1080,1500]);}
+function phone(t,X,Y,s,o={}){x.save();x.translate(X,Y);x.scale(s,s);x.rotate(o.tilt||0);const W=230,H=400;
+ x.fillStyle='rgba(10,5,30,.4)';x.beginPath();x.ellipse(0,H+30,200,30,0,0,7);x.fill();
+ x.fillStyle='#232338';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-W,-H,W*2,H*2,60);x.fill();x.stroke();
+ const g=x.createLinearGradient(0,-H,0,H);g.addColorStop(0,'#6a4cff');g.addColorStop(1,'#ff4f9a');x.fillStyle=g;T.rr(-W+22,-H+40,W*2-44,H*2-80,40);x.fill();
+ x.fillStyle='#1b1030';T.rr(-50,-H+14,100,18,9);x.fill();
+ if(o.screen){x.save();T.rr(-W+22,-H+40,W*2-44,H*2-80,40);x.clip();o.screen(-W+22,-H+40,W*2-44,H*2-80);x.restore();}
+ else{T.eyes(0,-90,52,{mood:o.mood||'smug',blink:T.blink(t,4),look:o.look||[0,0.2],lid:'#7d5cff'});T.mouth(0,30,52,{open:T.talk(t,PTALK)*0.8,mood:o.mood||'smug'});}
+ // arms
+ x.restore();}
+function you(t,X,Y,s,o={}){return T.blobChar({x:X,y:Y,s,col:'#ffb347',w:120,h:120,mood:o.mood||'sleepy',look:o.look||[0,-0.6],blink:T.blink(t,2),eye:30,faceY:0,arms:o.arms||[2.2,1.0],armLen:70,handCol:'#fff',limbCol:'#d98a2a',tilt:o.tilt||0,legPhase:o.lp||0,squash:o.sq||0});}
+function hookLine(x1,y1,x2,y2,t,ph){x.save();x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=4;x.beginPath();x.moveTo(x1,y1);x.quadraticCurveTo((x1+x2)/2+Math.sin(t*2+ph)*30,(y1+y2)/2,x2,y2);x.stroke();
+ x.strokeStyle='#cfd6e6';x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(x2,y2);x.lineTo(x2,y2+40);x.arc(x2-20,y2+40,20,0,Math.PI*0.9);x.stroke();x.restore();}
+function badgeTop(n,t,t0){const p=back((t-t0)/0.35,2.2);x.save();x.translate(540,270);x.scale(p,p);x.fillStyle='#ffd23f';x.strokeStyle='#1b1030';x.lineWidth=9;T.rr(-260,-58,520,116,58);x.fill();x.stroke();T.text('🎣 КРЮЧОК '+n,0,4,{size:56,color:'#1b1030'});x.restore();}
+function feed(t,X,Y,W,H){x.fillStyle='#f4f4fa';x.fillRect(X,Y,W,H);const sp=t>=K.feed?620:120;const off=(t*sp)%260;const cols=['#ffb3c9','#9fe3ff','#ffe27a','#b8f0c0','#d7c2ff'];
+ for(let i=-1;i<6;i++){const y=Y+i*260-off+20;x.fillStyle='#fff';x.strokeStyle='#d0d0e0';x.lineWidth=3;T.rr(X+20,y,W-40,230,24);x.fill();x.stroke();x.fillStyle=cols[(i+Math.floor(t*sp/260)+50)%5];T.rr(X+34,y+60,W-68,150,16);x.fill();x.fillStyle='#ccd';x.beginPath();x.arc(X+56,y+30,18,0,7);x.fill();x.fillRect(X+84,y+22,140,14);}}
+function slot(t,X,Y,s){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle='#e8343f';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-300,-220,600,440,50);x.fill();x.stroke();x.fillStyle='#ffd23f';T.rr(-260,-260,520,80,30);x.fill();x.stroke();T.text('ДЖЕКПОТ?',0,-218,{size:44,color:'#1b1030'});
+ const sym=['🍒','🔔','💎','❤️','💬','⭐'];const stop=t>=K.luck+0.3;for(let i=0;i<3;i++){x.fillStyle='#fff';T.rr(-250+i*170,-120,160,240,20);x.fill();x.stroke();x.save();T.rr(-250+i*170,-120,160,240,20);x.clip();
+  let e;if(stop&&t>=K.luck+0.3+i*0.25){e=['❤️','❤️','💬'][i];x.fillStyle='#000';x.font=`110px ${T.EMO}`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,-170+i*170,4);}
+  else{const k=(t*14+i*3)%6;for(let j=-1;j<2;j++){x.fillStyle='#000';x.font=`100px ${T.EMO}`;x.textAlign='center';x.textBaseline='middle';x.fillText(sym[(Math.floor(k)+j+6)%6],-170+i*170,(j-(k%1))*150+4);}}x.restore();}
+ // lever
+ const pull=t>=K.slot&&t<K.slot+0.6?Math.sin((t-K.slot)/0.6*Math.PI):0;x.strokeStyle='#1b1030';x.lineWidth=26;x.lineCap='round';x.beginPath();x.moveTo(300,0);x.lineTo(380,-160+pull*240);x.stroke();x.strokeStyle='#cfd6e6';x.lineWidth=16;x.stroke();x.fillStyle='#ff4d6d';x.beginPath();x.arc(380,-160+pull*240,40,0,7);x.fill();x.lineWidth=8;x.stroke();x.restore();}
+function appIcon(t,X,Y,s){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle='#4267e8';x.strokeStyle='#1b1030';x.lineWidth=12;T.rr(-170,-170,340,340,80);x.fill();x.stroke();T.text('f',0,20,{size:260,font:'M',weight:800,color:'#fff'});
+ if(t>=K.blue){const red=t>=K.red;const k=red?ease((t-K.red)/0.3):0;const p=back((t-K.blue)/0.35,2.4)*(red?1+0.12*Math.abs(Math.sin(t*6)):1);x.save();x.translate(160,-160);x.scale(p,p);
+  x.fillStyle=red?'#ff2d55':'#3b7dff';x.beginPath();x.arc(0,0,80,0,7);x.fill();x.lineWidth=10;x.stroke();T.text('1',0,6,{size:90,color:'#fff'});x.restore();
+  if(red){x.save();x.globalAlpha=0.5*(1-((t*1.5)%1));x.strokeStyle='#ff2d55';x.lineWidth=8;x.beginPath();x.arc(160,-160,80+((t*1.5)%1)*80,0,7);x.stroke();x.restore();}}x.restore();}
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,540,Y,o.size||60,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:t0<0.05});}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);x.save();
+ T.camera(t,[[0.1,0.05],[K.three,0.08],[K.nobody,0.05],[K.h1,0.08],[K.feed,0.05],[K.aza,0.04],[K.h2,0.08],[K.slot,0.1],[K.luck,0.08],[K.h3,0.08],[K.red,0.1],[K.up,0.1],[K.cta,0.05]],[[K.slot,0.4,10],[K.red,0.4,10],[K.up,0.5,12]]);
+ bg(t);
+ if(t<K.h1-0.15){// S1
+  const pY=720;phone(t,540,pY,0.95,{mood:t>=K.nobody?'smug':'happy',look:[0,0.6],tilt:Math.sin(t*1.5)*0.04});
+  // rod arms
+  for(const d of[-1,1]){T.limb(540+d*210,pY+40,d<0?2.6:0.55,140,d*30,22,'#232338');}
+  const yy=1470+Math.sin(t*2)*15;you(t,540,yy,1.35,{mood:'sleepy',look:[0,-0.8],arms:[2.6+Math.sin(t*3)*0.2,0.55]});
+  const hk=t>=K.three?3:3;for(let i=0;i<hk;i++){const tx=440+i*100,ty=yy-330;hookLine(380+i*160,pY+380,tx,ty-40,t,i);if(t>=K.three&&t<K.three+0.6){x.save();x.globalAlpha=1-(t-K.three)/0.6;x.fillStyle='#fff';x.beginPath();x.arc(tx-20,ty+10,30+(t-K.three)*60,0,7);x.fill();x.restore();}}
+  cap('Телефон держит тебя',200,0,t,{size:56});cap('на 3 крючках 🎣',290,0,t,{size:72,color:'#ffd23f'});
+  if(t>=K.nobody)cap('🤫 и никто не говорит',1780,K.nobody,t,{size:52,color:'#9fe3ff'});
+ }else if(t<K.h2-0.15){// S2 feed
+  badgeTop(1,t,K.h1);phone(t,540,980,1.2,{screen:(X,Y,W,H)=>feed(t,X,Y,W,H)});
+  if(t>=K.feed){cap('бесконечная лента ♾',470,K.feed,t,{size:58});x.save();x.strokeStyle='#ffd23f';x.lineWidth=14;x.lineCap='round';const a=(t*3)%1;x.globalAlpha=1-a;x.beginPath();x.moveTo(900,1300-a*300);x.lineTo(900,1000-a*300);x.moveTo(860,1050-a*300);x.lineTo(900,1000-a*300);x.lineTo(940,1050-a*300);x.stroke();x.restore();}
+  if(t>=K.aza){const p=back((t-K.aza)/0.4,2);x.save();x.translate(250,1560);x.scale(p,p);x.translate(-250,-1560);
+   T.blobChar({x:250,y:1640,s:0.95,col:'#9fd6a8',w:120,h:130,mood:t>=K.sorry?'sad':'happy',look:[0.6,-0.3],blink:T.blink(t,6),eye:28,faceY:0,arms:t>=K.sorry?[1.6,1.5]:[2.4,-0.6],armLen:70,limbCol:'#6aa878',handCol:'#fff'});x.restore();
+   x.save();x.fillStyle='#1b1030';T.rr(380,1560,420,90,45);x.fill();T.text('Аза Раскин, 2006',590,1606,{size:34,font:'M',weight:800,color:'#ffd23f'});x.restore();
+   if(t>=K.sorry)T.bubble(['зря я это… 😔'],330,1330,280,1420,t,K.sorry,K.h2,{size:44});}
+ }else if(t<K.h3-0.15){// S3 slot
+  badgeTop(2,t,K.h2);
+  if(t<K.slot){const pull=ease(((t-K.pull)%1.4)/0.8);phone(t,540,1000,1.15,{screen:(X,Y,W,H)=>{feed(t*0.2,X,Y+(t>=K.pull?pull*140:0),W,H);if(t>=K.pull){x.save();x.translate(X+W/2,Y+60+pull*60);x.rotate(t*8);x.strokeStyle='#6a4cff';x.lineWidth=10;x.beginPath();x.arc(0,0,34,0,5);x.stroke();x.restore();}}});
+   if(t>=K.pull){cap('потяни вниз ⬇',470,K.pull,t,{size:62});const hy=820+pull*260;T.hand(540,hy,40,'#ffb347');}}
+  else{slot(t,500,1050,1.15);cap('как игровой автомат 🎰',470,K.slot,t,{size:56});if(t>=K.luck)cap('а вдруг повезёт?',1500,K.luck,t,{size:62,color:'#ffd23f'});}
+ }else if(t<K.cta-0.15){// S4 badge
+  badgeTop(3,t,K.h3);appIcon(t,540,960,1.4);
+  if(t>=K.badge&&t<K.blue)cap('красный значок',500,K.badge,t,{size:62,color:'#ff6b7a'});
+  if(t>=K.blue&&t<K.red)cap('сначала был синим',500,K.blue,t,{size:58,color:'#9fe3ff'});
+  if(t>=K.red)cap('сделали красным',500,K.red,t,{size:62,color:'#ff6b7a'});
+  // clicks meter
+  const v=t<K.noclick?0:(t<K.up?0.12:0.12+0.85*ease((t-K.up)/0.8));x.save();x.fillStyle='#1b1030';T.rr(200,1360,680,90,45);x.fill();x.fillStyle=t>=K.up?'#3fe07a':'#9fe3ff';T.rr(212,1372,656*Math.max(0.06,v),66,33);x.fill();x.restore();T.text('КЛИКИ '+(t>=K.up?'📈':''),540,1520,{size:50,sticker:true,color:'#fff'});
+  if(t>=K.up){T.sticker('ВЗЛЕТЕЛИ!',540,1660,90,K.up,t,{color:'#3fe07a',rot:-0.05});T.confetti(t,K.up,8,60);}
+ }else{// CTA
+  you(t,540,1600,1.3,{mood:'shock',look:[0,-0.7],arms:[3.6,-0.5+Math.sin(t*5)*0.2]});
+  const a=ease((t-K.cta)/0.35),sc=0.8+0.2*back((t-K.cta)/0.5,2.2);x.save();x.globalAlpha=a;x.translate(540,700);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-260,940,520,60);x.fill();x.stroke();
+  T.text('Сколько раз ты',0,-160,{size:58,color:'#1b1030'});T.text('сегодня открыл',0,-85,{size:58,color:'#1b1030'});T.text('телефон? 📱',0,-10,{size:58,color:'#6a4cff'});
+  if(t>=K.honest){x.fillStyle='#ff8a3d';T.rr(-330,110,660,92,46);x.fill();x.stroke();T.text('пиши честно 👇',0,158,{size:42,font:'M',weight:800,color:'#1b1030'});}x.restore();
+  T.text('источники: NPR, The Guardian, «Цифровой минимализм»',540,1850,{size:26,font:'M',weight:800,color:'rgba(255,255,255,.65)'});
+ }
+ x.restore();T.vignette(0.3);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789 КРЮЧОК'),document.fonts.load('800 40px M','0123 f«»,'),document.fonts.load(`40px ${T.EMO}`,'🎣🤫♾⬇🎰🍒🔔💎❤️💬⭐📈📱👇😔')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
