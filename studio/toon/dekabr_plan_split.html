@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#222}canvas{display:block}
+</style><script src="toon.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl,eio}=T;
+const B1=0.4,ALL=2.83,I1=4.56,I2=5.77,I3=6.82,B3=8.74,B4=12.61,X1=12.61,X2=14.45,X3=16.17,NEXT=17.78,CTA=20.04;window.DUR=25.5;
+const TOPT=[[0.4,4.2],[4.56,8.06]],BOTT=[[8.74,11.96],[12.34,19.46]];
+const ITEMS=[['🏋️','Спортзал',I1,X1],['🇬🇧','Английский',I2,X2],['📚','20 книг',I3,X3]];
+window.EV=[{t:0.1,k:'hit'},{t:ALL,k:'pop'},{t:I1,k:'item'},{t:I2,k:'item'},{t:I3,k:'item'},{t:B3,k:'switch'},{t:X1,k:'cross'},{t:X2,k:'cross'},{t:X3,k:'cross'},{t:NEXT,k:'shrug'},{t:CTA,k:'cta'}];
+function topBg(t){const g=x.createLinearGradient(0,0,0,960);g.addColorStop(0,'#ffe27a');g.addColorStop(1,'#ffb04a');x.fillStyle=g;x.fillRect(0,0,1080,960);
+ x.save();x.globalAlpha=.25;x.fillStyle='#fff';for(let i=0;i<10;i++){x.save();x.translate(540,-200);x.rotate(i*0.34-1.5+t*0.05);x.fillRect(-25,0,50,1400);x.restore();}x.restore();
+ x.fillStyle='#e08a3a';x.fillRect(0,880,1080,80);x.fillStyle='#c9732a';x.fillRect(0,876,1080,10);}
+function botBg(t){const g=x.createLinearGradient(0,960,0,1920);g.addColorStop(0,'#1d1638');g.addColorStop(1,'#3a1f4f');x.fillStyle=g;x.fillRect(0,960,1080,960);
+ // window night + garland
+ x.fillStyle='#0d1030';x.strokeStyle='#1b1030';x.lineWidth=8;T.rr(640,1110,330,250,20);x.fill();x.stroke();x.fillStyle='#fff';const r=T.rnd(5);for(let i=0;i<18;i++){x.globalAlpha=.8;x.beginPath();x.arc(650+r()*310,1120+((r()*230+t*40)%230),3+r()*3,0,7);x.fill();}x.globalAlpha=1;
+ const cols=['#ff4d6d','#ffd23f','#3ff0a0','#4fd8ff'];for(let i=0;i<12;i++){const X=60+i*90,Y=1100+Math.sin(i*0.9)*12;x.save();const on=.5+.5*Math.sin(t*4+i*1.9);x.shadowColor=cols[i%4];x.shadowBlur=24*on;x.fillStyle=cols[i%4];x.globalAlpha=.5+.5*on;x.beginPath();x.arc(X,Y,10,0,7);x.fill();x.restore();}
+ // TV glow
+ x.save();x.globalAlpha=.18+.06*Math.sin(t*9);x.fillStyle='#6fb6ff';x.beginPath();x.moveTo(1080,1500);x.lineTo(380,1380);x.lineTo(380,1760);x.closePath();x.fill();x.restore();
+ // sofa
+ x.fillStyle='#7a2f5f';x.strokeStyle='#1b1030';x.lineWidth=9;T.rr(60,1430,800,150,50);x.fill();x.stroke();T.rr(60,1560,820,170,40);x.fill();x.stroke();T.rr(30,1500,110,230,40);x.fill();x.stroke();
+ x.fillStyle='#2a1838';x.fillRect(0,1760,1080,160);}
+function hero(t,X,Y,s,o){const band=(cy,W2,H2)=>{x.save();x.fillStyle='#ff3d6e';x.strokeStyle='#1b1030';x.lineWidth=6;T.rr(-W2*0.95,cy-H2*0.72,W2*1.9,40,18);x.fill();x.stroke();x.restore();};
+ return T.blobChar({x:X,y:Y,s,col:'#5fc4ff',w:150,h:150,mood:o.mood,talk:T.talk(t,TOPT),look:o.look||[0,0],blink:T.blink(t,1),eye:36,faceY:-8,squash:o.sq||0,arms:o.arms,armLen:90,handCol:'#fff',limbCol:'#3d8fc0',lid:'#4fb2ea',acc:band,legPhase:o.lp||0});}
+function lazy(t){// lying blob under blanket on sofa
+ x.save();x.translate(420,1530);x.rotate(-0.12);
+ const br=Math.sin(t*1.6)*0.03;x.scale(1+br,1-br);
+ x.beginPath();x.ellipse(0,0,190,120,0,0,7);T.shade(0,0,190,'#5fc4ff');
+ T.eyes(-30,-35,34,{mood:'sleepy',blink:T.blink(t,3),look:[0.6,0.2],lid:'#4fb2ea'});
+ const tk=T.talk(t,BOTT);T.mouth(-30,20,34,{open:tk,mood:t>=NEXT?'smug':'sleepy'});x.restore();
+ // blanket
+ x.save();x.fillStyle='#ffb347';x.strokeStyle='#1b1030';x.lineWidth=8;x.beginPath();x.moveTo(280,1590);x.quadraticCurveTo(520,1500+Math.sin(t*1.6)*8,800,1560);x.lineTo(820,1680);x.lineTo(250,1700);x.closePath();x.fill();x.stroke();
+ x.strokeStyle='#e08a2a';x.lineWidth=5;for(let i=0;i<5;i++){x.beginPath();x.moveTo(320+i*100,1600);x.lineTo(300+i*100,1690);x.stroke();}x.restore();
+ // arm with mandarin
+ const ang=-1.2+Math.sin(t*1.2)*0.15;const e=T.limb(560,1560,ang,110,-20,20,'#3d8fc0');x.save();x.fillStyle='#000';x.font=`70px ${T.EMO}`;x.textAlign='center';x.textBaseline='middle';x.fillText('🍊',e[0],e[1]-10);x.restore();
+ // mandarin pile + peels
+ x.save();x.fillStyle='#000';x.font=`80px ${T.EMO}`;x.textAlign='center';x.textBaseline='middle';[[870,1700],[930,1680],[900,1630],[990,1700]].forEach(p=>x.fillText('🍊',p[0],p[1]));x.restore();
+ if(t>=B3)T.zzz(560,1360,t);}
+function board(t){x.save();x.translate(790,560);x.rotate(0.03);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=9;T.rr(-230,-250,460,500,36);x.fill();x.stroke();
+ T.text('ПЛАН НА ДЕКАБРЬ',0,-190,{size:34,color:'#1b1030'});
+ ITEMS.forEach(([e,n,ti,tx],i)=>{const Y=-90+i*120;const p=back((t-ti+0.05)/0.3,2.4);if(t<ti-0.05)return;x.save();x.translate(-190,Y);x.scale(p,p);
+  x.strokeStyle='#1b1030';x.lineWidth=6;T.rr(-4,-30,60,60,12);x.stroke();x.fillStyle='#000';x.font=`46px ${T.EMO}`;x.textAlign='center';x.textBaseline='middle';x.fillText(e,96,0);
+  T.text(n,150,2,{size:38,font:'M',weight:800,color:'#1b1030',align:'left'});
+  if(t>=tx){const k=ease((t-tx)/0.3);x.strokeStyle='#ff2d55';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(-10,0);x.lineTo(-10+400*k,-4);x.stroke();T.text('❌',26,0,{size:44});}
+  x.restore();});x.restore();}
+function badge(lbl,X,Y,bg,fg,s=1){x.save();x.translate(X,Y);x.scale(s,s);x.font='900 56px U9';const w=x.measureText(lbl).width+70;x.fillStyle=bg;x.strokeStyle='#1b1030';x.lineWidth=8;T.rr(-w/2,-50,w,100,50);x.fill();x.stroke();T.text(lbl,0,4,{size:56,color:fg});x.restore();}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);
+ const topOn=t<B3,dim=k=>`rgba(10,5,25,${k})`;
+ // TOP
+ x.save();x.beginPath();x.rect(0,0,1080,960);x.clip();x.save();
+ T.camera(t,[[0.1,0.05],[ALL,0.08],[I1,0.04],[I2,0.04],[I3,0.05]],[[ALL,0.3,8]]);topBg(t);board(t);
+ let hop=0,arms=[2.4+Math.sin(t*7)*0.4,0.7-Math.sin(t*7)*0.4],mood='happy';if(t>=ALL&&t<ALL+1.2){hop=-Math.abs(Math.sin((t-ALL)*7))*70;arms=[3.9,-0.75];}
+ if(t>=I1&&t<B3){arms=[3.7+Math.sin(t*10)*0.2,-0.6];}
+ if(t>=X1&&t<CTA)mood='shock';
+ hero(t,300,860+hop,1.15,{mood,arms,look:t>=I1&&t<B3?[0.8,-0.2]:(t>=X1?[0.6,0.6]:[0,-0.1]),sq:Math.sin(t*8)*0.04,lp:t*8});
+ if(t>=X1&&t<CTA)T.sweat(430,500,t);
+ if(t>=ALL&&t<B3)T.sparkles(t,10,2,'#fff',[60,300,500,400]);
+ x.restore();
+ x.fillStyle=dim(topOn?0:0.5*ease((t-B3)/0.4));x.fillRect(0,0,1080,960);
+ badge('1 ДЕКАБРЯ',300,290,'#fff','#ff3d6e');
+ if(t>=ALL&&t<B3)T.bubble(['Успею ВСЁ! 💪'],330,420,320,520,t,ALL,B3,{size:46});
+ x.restore();
+ // BOTTOM
+ x.save();x.beginPath();x.rect(0,960,1080,960);x.clip();x.save();
+ T.camera(t,[[B3,0.06],[X1,0.04],[X2,0.04],[X3,0.04],[NEXT,0.07]],[]);botBg(t);lazy(t);x.restore();
+ x.fillStyle=dim(topOn?0.45:0.45*(1-ease((t-B3)/0.4)));x.fillRect(0,960,1080,960);
+ badge('31 ДЕКАБРЯ',300,1240,'#2a1838','#9fe3ff');
+ if(t>=NEXT&&t<CTA)T.bubble(['в следующем году 🤷'],560,1340,470,1440,t,NEXT,CTA,{size:44});
+ x.restore();
+ // divider + VS
+ x.fillStyle='#1b1030';x.fillRect(0,950,1080,20);const vp=t<B3?1+0.06*Math.sin(t*6):1;badge('VS',540,960,'#ffd23f','#1b1030',vp);
+ if(t>=CTA){const a=ease((t-CTA)/0.35),sc=0.8+0.2*back((t-CTA)/0.5,2.2);x.save();x.globalAlpha=a;x.fillStyle='rgba(15,8,35,.6)';x.fillRect(0,0,1080,1920);x.translate(540,900);x.scale(sc,sc);
+  x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-250,940,500,60);x.fill();x.stroke();T.text('Узнал себя? 😅',0,-150,{size:62,color:'#1b1030'});
+  T.text('Отметь друга, который',0,-55,{size:44,font:'M',weight:800,color:'#1b1030'});T.text('«начнёт с понедельника»',0,5,{size:44,font:'M',weight:800,color:'#ff3d6e'});
+  x.fillStyle='#000';x.font=`80px ${T.EMO}`;x.textAlign='center';x.textBaseline='middle';x.fillText('👇',0,100);
+  x.fillStyle='#ff8a3d';T.rr(-300,150,600,80,40);x.fill();x.stroke();T.text('@ отметь в комментах',0,192,{size:36,font:'M',weight:800,color:'#1b1030'});x.restore();}
+ T.vignette(0.25);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789 ДЕКАБРЯVS'),document.fonts.load('800 40px M','0123 «»@'),document.fonts.load(`40px ${T.EMO}`,'🏋️🇬🇧📚❌✨💪🤷🍊😅👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
