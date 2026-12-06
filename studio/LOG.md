@@ -20,3 +20,4 @@
 2026-12-06 02:27 | toon fable money (M3, RU voice) | Хома vs Бублик: 1 семечка ×365 | вопрос «что будет через год?» + счётчик дней | 21.2 s | https://www.instagram.com/reel/DglPZYDAdbm/
 2026-12-06 03:27 | toon science (M4, RU voice) | Почему кошка падает на лапы | вопрос + замедление ×10, 4 шага | 19.6 s | https://www.instagram.com/reel/DglWWYBIdBE/
 2026-12-06 04:27 | toon top-3 facts (M5, KZ voice) | Қазақстан туралы 3 таңғаларлық факт | список + «үшіншісін көбі білмейді» | 21.4 s | https://www.instagram.com/reel/DgldMiNtpjC/
+2026-12-06 10:08 | toon money wait-for-it (D1, RU voice) | Кофе 1500 ₸/день = 5 475 000 ₸ за 10 лет | шок-число в первом кадре | 19.6 s | https://www.instagram.com/reel/DgmEMInp8LQ/
