@@ -86,6 +86,24 @@ His exact complaints (06.12): no emotion, no word stress, no connection to what 
 ## Daily long story (Miras, 06.12.2026)
 On top of the 3 autopilot reels and the day videos: ONE long story a day, 45–75 s (format F, examples in studio/story2d/ and LOG 28.11: Проспери 9 дней в Сахаре, Звонок в 3:17). Real stories (survival, history, incredible cases) only with every fact checked by 2 sources; mystic/fiction only when it is obviously fiction. Cartoon quality on studio/toon/toon.js (alive characters, scene change every 2–4 s), voice ONLY Google TTS per Voice rule (one narrator + character lines, acting note per line); no quota → large captions + music + SFX, never piper. Structure: hook in the first 2 s, second hook in the middle, cliffhanger before the twist, final line echoes the hook, CTA question. Log it as «story (long)».
 
+## Hit strategy (06.12.2026 evening analysis — MUST, overrides rotation when they conflict)
+Miras: our reels top out ~4 000 views; target is 100k–300k. Copy the TOPIC and STRUCTURE of proven foreign hits (EN YouTube Shorts/TikTok, CN Douyin), rebuilt from scratch in Russian for KZ.
+Evidence (web data, 06.12):
+- Zack D. Films (≈84B views, ~20M avg per Short): 3D-look curiosity Shorts. Biggest: «How Stitches Work» ≈253M (viewers "felt the pain" → shares), «How A Bullet Works» ≈79M; weekly charts lead with «What If…» («What If Humans Had Hummingbird Hearts», «What If The Hoover Dam Was Made Of Humans»).
+- «What If You Dig A Hole Through Earth and jump in?» ≈171M; «You Teleport Every Hour» ≈21.6M; «What If Everyone JUMPED At Once?» ≈23.8M.
+- Douyin: 3D organ/body animation accounts grow fastest in 科普; AI animated stories with a local accent hit 250M (locality = relatability). Break-100M rate <0.5% — hits are topic-driven.
+- RU reels study (Kaufman Lab, 265 reels): TOPIC gives 2.4× median views; editing tricks change comments, not views; all 48 strongest reels had a twist.
+- Instagram ranking: watch-through (short, rewatched) and SENDS per reach (DM shares) matter most for non-followers. 20–35 s with high completion beats 60 s.
+What we do now:
+1. Two main formats: (a) «Как это работает внутри» — visceral inside-body / inside-object process the viewer has felt but never seen (cross-section, x-ray, macro zoom); (b) «Что будет, если…» — absurd or extreme what-if, answered step by step with escalating stakes and a twist.
+2. Frame 0 = the most striking image + the question in ≤6 words, spoken at 0–1.5 s. Second person «ты».
+3. 20–35 s, one continuous visual process, a new escalation every 3–4 s, twist at ~70 %, last frame loops into frame 0.
+4. Look: «3D-look», not flat stickers — volumetric shading, specular highlights, cross-sections, depth blur, continuous camera dolly (Three.js allowed: `npm i three` in the run dir). Characters only if they serve the process.
+5. Voice: one narrator, calm curious documentary tone, 5–7 short lines, Google TTS.
+6. Caption line 1 = the question; CTA aimed at SENDS: «Отправь тому, кто…».
+7. Each run takes its slot from `studio/PLAN_<date>.md`; log the foreign analog in the LOG row.
+8. Measure: views at 24 h per reel → keep formats that beat the median ×3, drop the rest. vidIQ analytics costs 5 credits/call (balance 2, refills 08.12) — use when available.
+
 ## Hooks (rotate types)
 Conflict on frame 0 (A vs B labels visible) · shocking number · direct question to "ты" · "Это одна и та же…" · countdown "3 секунды" · forbidden/secret ("никто не говорит…") · POV · open loop ("в конце поймёшь").
 
