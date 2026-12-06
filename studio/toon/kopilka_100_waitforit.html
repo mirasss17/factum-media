@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl,eio}=T;
+window.DUR=20;
+const K={start:1.8,m30:8.0,year:9.6,y0:10.4,y365:13.6,but:14.8,twist:15.4,cta:17.8};
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function dayAt(t){if(t<K.start)return 1;if(t<K.m30){const k=(t-K.start)/(K.m30-K.start);return 1+Math.floor(29*Math.pow(k,1.6)+1e-9);}if(t<K.y0)return 30;if(t<K.y365){const k=(t-K.y0)/(K.y365-K.y0);return 30+Math.floor(335*eio(k));}return 365;}
+// coin drop events: each day change in month part
+const DROPS=[];{let p=1;for(let t=K.start;t<K.m30;t+=1/30){const d=dayAt(t);if(d!==p){DROPS.push(+t.toFixed(3));p=d;}}}
+window.EV=[...Object.entries(K).map(([k,t])=>({t,k})),...DROPS.map(t=>({t,k:'coin'}))];
+function bg(t){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#ffd6e8');g.addColorStop(1,'#ff9ec4');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.save();x.globalAlpha=.25;x.fillStyle='#fff';for(let i=0;i<14;i++){const X=(i*173+t*30)%1180-50,Y=(i*311)%1900;x.beginPath();x.arc(X,Y,30+i%3*14,0,7);x.fill();}x.restore();
+ x.fillStyle='#e86aa0';x.beginPath();x.ellipse(540,1700,620,150,0,0,7);x.fill();}
+function piggy(t,s,o={}){const d=o.mood||'happy';
+ T.blobChar({x:540,y:1640,s,col:'#ff8fbf',w:200,h:165,mood:d,look:o.look||[0,-0.3],blink:T.blink(t,1.2),eye:38,faceY:-38,arms:o.arms||[2.5,0.65],armLen:85,limbCol:'#e0699b',handCol:'#ffd6e8',squash:o.sq||0,tilt:o.tilt||0,
+  extra:(cy,W,H)=>{ // ears + slot + snout
+   for(const dd of[-1,1]){x.fillStyle='#ff7ab0';x.strokeStyle='#1b1030';x.lineWidth=8;x.beginPath();x.moveTo(dd*W*0.55,cy-H*0.8);x.lineTo(dd*W*0.85,cy-H*1.15);x.lineTo(dd*W*0.25,cy-H*0.95);x.closePath();x.fill();x.stroke();}
+   x.fillStyle='#1b1030';T.rr(-70,cy-H-6,140,22,11);x.fill();
+   x.fillStyle='#ff6aa6';x.strokeStyle='#1b1030';x.lineWidth=7;x.beginPath();x.ellipse(0,cy+H*0.5,62,44,0,0,7);x.fill();x.stroke();x.fillStyle='#8a2a55';for(const dd of[-1,1]){x.beginPath();x.ellipse(dd*20,cy+H*0.5,9,14,0,0,7);x.fill();}
+  }});}
+function coin(X,Y,r,rot){x.save();x.translate(X,Y);x.scale(Math.cos(rot),1);x.fillStyle='#ffd23f';x.strokeStyle='#1b1030';x.lineWidth=6;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.stroke();x.restore();T.text('₸',X,Y+3,{size:r*1.1,color:'#b8860b'});}
+function panel(t,day){const today=day*100,total=100*day*(day+1)/2;x.save();x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=9;T.rr(90,560,900,300,46);x.fill();x.stroke();
+ T.text('ДЕНЬ '+day,540,630,{size:72,color:'#e8346f'});
+ T.text('сегодня: +'+fmt(today)+' ₸',540,715,{size:40,font:'M',weight:800,color:'#444'});
+ T.text('в копилке: '+fmt(total)+' ₸',540,795,{size:54,color:'#1b1030'});x.restore();}
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||60,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:t0<0.05});}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);bg(t);
+ const day=dayAt(t);
+ let s=1.25+0.25*cl((day-1)/29)+0.35*cl((day-30)/335);
+ x.save();T.camera(t,[[K.m30,0.08],[K.year,0.05],[K.y365,0.1],[K.but,0.1],[K.twist,0.06]],[[K.but,0.5,14]]);
+ const tw=t>=K.but&&t<K.cta;const lastDrop=DROPS.filter(d=>d<=t).pop()||-9;const sq=t-lastDrop<0.2?0.08*Math.sin((t-lastDrop)/0.2*Math.PI):0;
+ piggy(t,s,{mood:tw?'shock':(day>=30?'happy':'happy'),sq,look:tw?[0,0]:[0,-0.6],arms:tw?[3.6,-0.5]:(t>=K.y365&&t<K.but?[3.4,-0.3]:[2.5,0.65])});
+ if(tw)T.sweat(540-230*s,1640-330*s,t);
+ // coin drops
+ for(const d of DROPS){const k=(t-d+0.35)/0.35;if(k>0&&k<1){const top=1640-(205+165*2)*s;coin(540,900+(top-900+20)*ease(k)*1,40,t*12);}}
+ if(t>=K.y0&&t<K.y365){for(let i=0;i<5;i++){const k=((t*2.2+i/5)%1);coin(540+Math.sin(i*2.1)*120,900+k*(1640-370*s*2-880),36,t*12+i);}}
+ x.restore();
+ panel(t,day);
+ if(t<K.start+0.3){cap('+100 ₸',250,0,t,{size:100,color:'#ffd23f'});cap('каждый день 🐷',370,0,t,{size:60});cap('в конце подвох 👀',475,0,t,{size:46,color:'#ff3b6b'});}
+ else if(t<K.m30){cap('месяц копим…',300,K.start+0.3,t,{size:56});}
+ if(t>=K.m30&&t<K.year){T.sticker('30 дней = 46 500 ₸',540,360,64,K.m30,t,{color:'#3fe07a',rot:-0.04});}
+ if(t>=K.year&&t<K.y365){cap('А за ГОД? 🤔',330,K.year,t,{size:80,color:'#ffd23f'});}
+ if(t>=K.y365&&t<K.but){T.sticker('6 679 500 ₸ 🤑',540,350,78,K.y365,t,{color:'#3fe07a',rot:-0.03});T.confetti(t,K.y365,7,90);}
+ if(t>=K.but&&t<K.cta){T.sticker('НО…',540,250,110,K.but,t,{color:'#ff3b6b',rot:-0.05});
+  if(t>=K.twist){T.sticker('в 365-й день надо',540,390,48,K.twist,t,{});T.sticker('отложить 36 500 ₸ 😅',540,470,56,K.twist+0.25,t,{color:'#ffd23f'});}}
+ if(t>=K.cta){x.save();x.globalAlpha=ease((t-K.cta)/0.3)*0.55;x.fillStyle='#3b0a24';x.fillRect(0,0,1080,1920);x.restore();const sc=0.85+0.15*back((t-K.cta)/0.4,2);x.save();x.translate(540,620);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-450,-200,900,400,56);x.fill();x.stroke();
+  T.text('Сколько дней',0,-110,{size:64,color:'#1b1030'});T.text('ты продержишься?',0,-30,{size:60,color:'#e8346f'});T.text('пиши число в комментах 👇',0,90,{size:38,font:'M',weight:800,color:'#444'});x.restore();}
+ T.vignette(0.2);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789+=₸…'),document.fonts.load('800 40px M','0123456789+₸: '),document.fonts.load(`40px ${T.EMO}`,'🐷👀🤔🤑😅👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
