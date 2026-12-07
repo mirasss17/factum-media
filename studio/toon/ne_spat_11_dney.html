@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;
+const K={b2:S[1],b3:S[2],day4:P.day4,b4:S[3],slow:P.slow,b5:S[4],b6:S[5],sleep:P.sleep,cta:P.cta};
+window.EV=Object.entries(K).map(([k,t])=>({t,k}));
+const seg=t=>{let i=0;for(let j=0;j<S.length;j++)if(t>=S[j]-0.12)i=j;return i;};
+function sky(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||56,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:t0<0.05});}
+// day progress: day 1 at S1 → day 11 at S5
+function dayAt(t){if(t<S[1])return 0;return Math.min(11,1+Math.floor(10*cl((t-S[1])/(S[5]-S[1]))));}
+function tired(t){return cl((t-S[1])/(S[5]-S[1]));}
+function teen(t,X,Y,s,o={}){const k=tired(t);return T.blobChar(Object.assign({x:X,y:Y,s,col:'#7fd6ff',w:110,h:125,mood:k>0.55?'sleepy':'happy',blink:T.blink(t,2),eye:32,arms:[2.4,0.7],armLen:80,handCol:'#fff',
+ acc:(cy,W,H)=>{ // hair + eye bags
+  x.fillStyle='#3b2a1a';x.beginPath();x.ellipse(0,cy-H*0.85,W*0.8,H*0.3,0,Math.PI,0);x.fill();
+  if(k>0.1){x.save();x.globalAlpha=Math.min(0.85,k*1.2);x.strokeStyle='#4b3a8a';x.lineWidth=7;const fy=cy-H*0.15+32*0.95;for(const d of[-1,1]){x.beginPath();x.arc(d*32*0.95,fy,24,0.25*Math.PI,0.75*Math.PI);x.stroke();}x.restore();}
+  if(o.helmet){x.fillStyle='#d62e3a';x.beginPath();x.ellipse(0,cy-H*0.55,W*0.98,H*0.62,0,Math.PI*0.98,Math.PI*2.02);x.fill();x.strokeStyle='#fff';x.lineWidth=10;x.beginPath();x.moveTo(0,cy-H*1.17);x.lineTo(0,cy-H*0.6);x.stroke();}
+ }},o));}
+function dayBadge(t){const d=dayAt(t);if(!d)return;x.save();x.fillStyle='rgba(10,10,30,.75)';T.rr(760,40,280,130,34);x.fill();x.restore();T.text('ДЕНЬ',900,78,{size:30,font:'M',weight:800,color:'#ffd23f'});T.text(String(d),900,128,{size:64,color:'#fff'});
+ const h=Math.round(tired(t)*264);T.text(h+' ч без сна',900,200,{size:30,font:'M',weight:800,color:'#fff'});}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const i=seg(t);
+ x.save();T.camera(t,[[0.3,0.08],[K.b2,0.05],[K.day4,0.08],[K.b5,0.1],[K.sleep,0.06]],[[K.day4,0.4,8]]);
+ if(i===0){sky('#17123a','#2c1d5e');T.sparkles(t,24,5,'rgba(255,255,255,.7)',[0,150,1080,1000]);
+  // big clock
+  x.save();x.translate(540,1060);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=16;x.beginPath();x.arc(0,0,300,0,7);x.fill();x.stroke();for(let k=0;k<12;k++){x.save();x.rotate(k*Math.PI/6);x.fillStyle='#1b1030';x.fillRect(-6,-280,12,36);x.restore();}
+  x.lineCap='round';x.strokeStyle='#1b1030';x.lineWidth=18;x.save();x.rotate(t*6);x.beginPath();x.moveTo(0,0);x.lineTo(0,-220);x.stroke();x.restore();x.lineWidth=24;x.save();x.rotate(t*0.6);x.beginPath();x.moveTo(0,0);x.lineTo(0,-150);x.stroke();x.restore();x.fillStyle='#e3263b';x.beginPath();x.arc(0,0,22,0,7);x.fill();x.restore();
+  // eyes over clock
+  T.eyes(0,0,0,{});
+  const n=Math.min(264,Math.round(264*ease(cl((t-0.4)/3))));x.save();x.fillStyle='rgba(0,0,0,.55)';T.rr(190,1480,700,160,44);x.fill();x.restore();T.text(n+' часов',540,1560,{size:84,color:'#ffd23f'});
+  cap('11 дней без сна',260,0,t,{size:76});cap('что будет с мозгом? 🧠',370,0,t,{size:52,color:'#ff9ad5'});}
+ else if(i===1){sky('#ffb36b','#ff7aa8');
+  x.fillStyle='#ffe08a';x.beginPath();x.arc(540,760,200,0,7);x.fill();
+  for(const px of[130,950]){x.save();x.translate(px,1500);x.strokeStyle='#6b3f1d';x.lineWidth=34;x.lineCap='round';x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(25,-280,0,-520);x.stroke();x.fillStyle='#1f8a50';for(let k=0;k<5;k++){x.save();x.translate(0,-520);x.rotate(-1.4+k*0.7+Math.sin(t+k)*0.05);x.beginPath();x.ellipse(110,0,125,30,0,0,7);x.fill();x.restore();}x.restore();}
+  x.fillStyle='#3a2350';x.fillRect(0,1500,1080,420);
+  teen(t,540,1560,1.35,{mood:'happy',arms:[3.4,-0.4]});
+  cap('Сан-Диего, 1963 🌴',250,S[1],t,{size:60});if(t>=P.age)T.sticker('17 лет',250,1050,64,P.age,t,{color:'#fff',rot:-0.08});if(t>=P.rec)T.sticker('цель: рекорд 🏆',810,1050,50,P.rec,t,{color:'#ffd23f',rot:0.06});}
+ else if(i===2){const d4=t>=K.day4;sky('#2b3a67','#141b36');
+  x.fillStyle='#2a2a35';x.fillRect(0,1500,1080,420);x.fillStyle='#ffd23f';for(let k=0;k<6;k++)x.fillRect(k*200+((t*80)%200)-100,1690,110,18);
+  if(!d4){x.save();x.globalAlpha=0.45;teen(t,520+Math.sin(t*3)*14,1560,1.3,{look:[0.3,0]});x.restore();teen(t,560,1560,1.3,{look:[-0.3,0],mood:'neutral'});cap('день 2: всё двоится 😵‍💫',260,S[2],t,{size:54});}
+  else{teen(t,330,1560,1.1,{mood:'shock',look:[0.9,-0.3],arms:[2.2,1.0]});
+   // road sign that looks like a person
+   x.save();x.translate(790,1500);x.fillStyle='#777';x.fillRect(-12,-520,24,520);x.translate(0,-620);x.rotate(Math.sin(t*2)*0.04);x.fillStyle='#ffd23f';x.strokeStyle='#1b1030';x.lineWidth=10;x.beginPath();x.moveTo(0,-140);x.lineTo(140,0);x.lineTo(0,140);x.lineTo(-140,0);x.closePath();x.fill();x.stroke();
+   const m=cl((t-K.day4)/0.8);x.globalAlpha=m;T.eyes(0,-20,30,{look:[-0.6,0],blink:T.blink(t,4),mood:'happy'});T.mouth(0,30,30,{mood:'happy'});x.restore();
+   T.bubble(['…это человек?'],330,820,330,1180,t,K.day4+0.4,99,{size:50});
+   cap('день 4: знак = человек 🚸',260,K.day4,t,{size:54});}}
+ else if(i===3){sky('#1d5c2c','#0f3418');
+  x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=8;for(let k=0;k<5;k++){x.beginPath();x.moveTo(0,1100+k*180);x.lineTo(1080,1100+k*180);x.stroke();}
+  teen(t,540,1600,1.3,{helmet:true,mood:'smug',arms:[3.6,-0.5]});
+  T.bubble(['я звезда футбола 🏈'],540,700,560,1020,t,S[3]+0.2,K.slow-0.1,{size:52});
+  if(t>=K.slow){T.bubble(['я… з в е з д а…'],540,700,560,1020,t,K.slow,99,{size:46});
+   x.save();x.fillStyle='rgba(0,0,0,.45)';T.rr(140,1700,800,70,35);x.fill();const v=1-0.85*cl((t-K.slow)/2.5);x.fillStyle=v>0.4?'#ffd23f':'#ff5d73';T.rr(140,1700,800*v,70,35);x.fill();x.restore();T.text('🧠 память',540,1820,{size:40,font:'M',weight:800,color:'#fff'});}
+  cap('потом — бред',260,S[3],t,{size:60});}
+ else if(i===4){sky('#120c30','#25124a');
+  // microsleep flashes: black frames
+  const ph=(t-S[4])%1.6;const black=ph>1.15&&ph<1.4;
+  teen(t,540,1450,1.5,{mood:black?'sleepy':'shock',look:[0,0],blink:black?1:0});
+  // brain icon with zZ
+  x.save();x.translate(540,760);x.fillStyle='#ff9ad5';x.strokeStyle='#1b1030';x.lineWidth=10;x.beginPath();x.ellipse(-70,0,130,110,0,0,7);x.ellipse(70,0,130,110,0,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(0,-100);x.lineTo(0,100);x.stroke();x.restore();
+  for(let k=0;k<3;k++){const a=((t*0.8+k/3)%1);T.text('z',700+a*160,620-a*240,{size:40+a*50,color:'rgba(255,255,255,'+(1-a)+')'});}
+  if(black){x.save();x.fillStyle='rgba(0,0,0,.92)';x.fillRect(0,0,1080,1920);x.restore();T.text('микросон · 2 сек',540,960,{size:56,color:'#666'});}
+  cap('мозг спит сам 😳',260,S[4],t,{size:62,color:'#ffd23f'});cap('с открытыми глазами',360,S[4]+0.5,t,{size:46});}
+ else{sky('#0b1640','#1c2f74');
+  // bed
+  x.fillStyle='#8a5a2b';T.rr(140,1300,800,80,20);x.fill();x.fillStyle='#fff';T.rr(160,1170,240,110,40);x.fill();x.fillStyle='#4f7cff';T.rr(330,1150,600,170,50);x.fill();
+  x.save();x.translate(300,1180);x.rotate(-1.4);teen(t,0,0,0.75,{mood:'sleepy',blink:1,legs:false,arms:[2.6,0.4]});x.restore();
+  for(let k=0;k<3;k++){const a=((t*0.7+k/3)%1);T.text('Z',380+a*140,1000-a*220,{size:46+a*50,color:'rgba(255,255,255,'+(1-a)+')'});}
+  if(t>=K.sleep){x.save();x.fillStyle='rgba(0,0,0,.5)';T.rr(240,1500,600,160,44);x.fill();x.restore();T.text('14 ч 40 мин',540,1580,{size:72,color:'#3fe07a'});}
+  cap('после 11 дней —',250,S[5],t,{size:56});if(t>=K.sleep)cap('всего 14 часов сна',350,K.sleep,t,{size:56,color:'#ffd23f'});
+  if(t>=K.cta){x.save();x.globalAlpha=ease(cl((t-K.cta)/0.3))*0.7;x.fillStyle='#050a20';x.fillRect(0,0,1080,1920);x.restore();const sc=0.85+0.15*back((t-K.cta)/0.4,2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-210,940,420,56);x.fill();x.stroke();
+   T.text('А ты сколько',0,-110,{size:66,color:'#1b1030'});T.text('продержался без сна? 😴',0,-15,{size:50,color:'#2f5fc4'});T.text('пиши в комментариях 👇',0,95,{size:40,font:'M',weight:800,color:'#444'});x.restore();}}
+ if(i>0&&!(t>=K.cta))dayBadge(t);
+ x.restore();T.vignette(0.3);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789·…?— '),document.fonts.load('800 40px M','0123456789: '),document.fonts.load(`40px ${T.EMO}`,'🧠🌴🏆😵‍💫🚸🏈😳😴👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
