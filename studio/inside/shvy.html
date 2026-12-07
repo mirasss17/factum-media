@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;
+const K={b2:S[1],b3:S[2],pull:P.pull,b4:S[3],clot:P.clot,b5:S[4],cut:P.cut,dis:P.dis,b6:S[5]};
+window.EV=Object.entries(K).map(([k,t])=>({t,k}));
+const seg=t=>{let i=0;for(let j=0;j<S.length;j++)if(t>=S[j]-0.12)i=j;return i;};
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||56,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:t0<0.05});}
+function bg(){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1a0f2e');g.addColorStop(1,'#2d1240');x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+// skin cross-section block; gap = half-width of wound at surface (px); heal 0..1 fills
+const TOP=720,L1=820,L2=1080,BOT=1500;
+function side(dir,gap,depthGap){ // dir -1 left block, +1 right
+ const xin=540+dir*gap, xbot=540+dir*depthGap, xout=dir<0?60:1020;
+ const layers=[[TOP,L1,'#f2b7a0','#e39a82'],[L1,L2,'#e98a8a','#d46f72'],[L2,BOT,'#ffd77a','#f3c45c']];
+ for(const [y0,y1,c1,c2] of layers){const f=(y)=>xin+(xbot-xin)*(y-TOP)/(BOT-TOP);const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.beginPath();x.moveTo(xout,y0);x.lineTo(f(y0),y0);x.lineTo(f(y1),y1);x.lineTo(xout,y1);x.closePath();x.fill();}
+ // fat globules
+ x.fillStyle='rgba(255,240,180,.6)';for(let k=0;k<6;k++){const X=dir<0?120+k*70:960-k*70;const lim=xbot;if((dir<0&&X>lim-40)||(dir>0&&X<lim+40))continue;x.beginPath();x.arc(X,1300+(k%2)*80,30,0,7);x.fill();}
+ // vessels
+ x.strokeStyle='#b8323f';x.lineWidth=10;x.beginPath();const vx=dir<0?80:1000;x.moveTo(vx,950);x.bezierCurveTo(vx+dir*-150,900,vx+dir*-250,1010,(xin+xbot)/2-dir*30,960);x.stroke();
+ x.strokeStyle='rgba(60,20,40,.5)';x.lineWidth=6;x.beginPath();x.moveTo(xout,TOP);x.lineTo(xin,TOP);x.lineTo(xbot,BOT);x.stroke();
+}
+function skin(gap,depthGap,fill=0,blood=0){
+ // wound cavity
+ x.fillStyle='#3a0f1f';x.beginPath();x.moveTo(540-gap,TOP);x.lineTo(540+gap,TOP);x.lineTo(540+depthGap,BOT);x.lineTo(540-depthGap,BOT);x.closePath();x.fill();
+ if(blood>0){x.save();x.globalAlpha=blood;x.fillStyle='#c0182d';x.beginPath();x.moveTo(540-gap,TOP+10);x.lineTo(540+gap,TOP+10);x.lineTo(540+depthGap,BOT);x.lineTo(540-depthGap,BOT);x.closePath();x.fill();x.restore();}
+ side(-1,gap,depthGap);side(1,gap,depthGap);
+ if(fill>0){x.save();x.globalAlpha=fill;x.fillStyle='#f0a0a0';x.beginPath();x.moveTo(540-gap-2,TOP);x.lineTo(540+gap+2,TOP);x.lineTo(540+depthGap+2,BOT);x.lineTo(540-depthGap-2,BOT);x.closePath();x.fill();x.restore();}
+ x.save();x.strokeStyle='#1b1030';x.lineWidth=10;x.strokeRect(60,TOP,960,BOT-TOP);x.restore();
+ T.text('кожа',170,TOP+50,{size:30,font:'M',weight:800,color:'#5a2a2a'});T.text('дерма',170,L1+60,{size:30,font:'M',weight:800,color:'#5a1a20'});T.text('жир',150,L2+60,{size:30,font:'M',weight:800,color:'#7a5a10'});
+}
+function stitch(gap,depthGap,k,alpha=1,col='#2f6bff'){ // thread loop through both edges at depth fraction
+ x.save();x.globalAlpha=alpha;x.strokeStyle=col;x.lineWidth=12;x.lineCap='round';const yIn=TOP+70,yDeep=L1+120;
+ x.beginPath();x.moveTo(540-gap-110,TOP-4);x.quadraticCurveTo(540-gap-80,yDeep,540,yDeep+30);x.quadraticCurveTo(540+gap+80,yDeep,540+gap+110,TOP-4);x.stroke();
+ if(k>0){x.beginPath();x.moveTo(540-gap-110,TOP-4);x.quadraticCurveTo(540,TOP-60-30*(1-k),540+gap+110,TOP-4);x.stroke();}
+ x.restore();}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const i=seg(t);bg();
+ x.save();T.camera(t,[[0.3,0.06],[K.b2,0.05],[K.pull,0.08],[K.clot,0.05],[K.cut,0.06]],[[K.pull,0.3,6]]);
+ const open=170,deep=60;
+ if(i===0){// hand with cut + zoom
+  const z=ease(cl((t-1.2)/2.4));
+  if(z<0.98){x.save();x.globalAlpha=1-z;x.fillStyle='#f2b7a0';x.strokeStyle='#1b1030';x.lineWidth=12;T.rr(240,620,600,820,200);x.fill();x.stroke();for(let k=0;k<4;k++){T.rr(260+k*140,360,120,330,60);x.fill();x.stroke();}
+   x.strokeStyle='#c0182d';x.lineWidth=18;x.lineCap='round';x.beginPath();x.moveTo(380,1000);x.lineTo(700,920);x.stroke();
+   x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(540,960,110+z*600,0,7);x.lineWidth=10;x.strokeStyle='#fff';x.stroke();x.restore();}
+  if(z>0){x.save();x.globalAlpha=z;skin(open,deep,0,0.4);x.restore();}
+  cap('Что под кожей,',260,0,t,{size:70});cap('когда зашивают? 🪡',370,0,t,{size:62,color:'#ff9ad5'});}
+ else if(i===1){skin(open,deep,0,0.5+0.2*Math.sin(t*4));
+  // slow creeping cells
+  for(let k=0;k<8;k++){const a=((t*0.15+k/8)%1);x.fillStyle='#ff6b8a';x.beginPath();x.arc(540-open+20+a*40,TOP+80+k*80,12,0,7);x.fill();}
+  x.save();x.strokeStyle='#ffd23f';x.lineWidth=8;x.setLineDash([16,14]);x.beginPath();x.moveTo(540-open,TOP-60);x.lineTo(540+open,TOP-60);x.stroke();x.restore();T.text('щель — клеткам далеко',540,TOP-110,{size:40,font:'M',weight:800,color:'#ffd23f'});
+  cap('сами срастаются долго',260,S[1],t,{size:56});if(t>=P.scar)cap('→ широкий шрам',360,P.scar,t,{size:56,color:'#ff6b7a'});}
+ else if(i===2){const p=ease(cl((t-K.pull)/1.0));const g=open*(1-p)+4*p,d=deep*(1-p)+2*p;skin(g,d,0,0.4*(1-p));
+  // needle arc travelling
+  const a=cl((t-S[2])/Math.max(0.5,K.pull-S[2]));if(t<K.pull){x.save();x.translate(540,TOP+40);x.rotate(-Math.PI+a*Math.PI);x.strokeStyle='#d9dde6';x.lineWidth=14;x.lineCap='round';x.beginPath();x.arc(0,0,280,-0.5,0.5);x.stroke();x.fillStyle='#d9dde6';x.beginPath();x.arc(280*Math.cos(0.5),280*Math.sin(0.5),10,0,7);x.fill();x.restore();
+   x.save();x.strokeStyle='#2f6bff';x.lineWidth=10;x.beginPath();x.arc(540,TOP+40,280,Math.PI,Math.PI+a*Math.PI,false);x.stroke();x.restore();}
+  else stitch(g,d,p);
+  cap('изогнутая игла',260,S[2],t,{size:56});if(t>=K.pull)cap('стянуть края 🤝',360,K.pull,t,{size:56,color:'#3fe07a'});}
+ else if(i===3){const g=4,d=2;const h=cl((t-K.clot)/3);skin(g,d,h*0.9,0);stitch(g,d,1);
+  // zoom inset: cells crossing
+  x.save();x.fillStyle='rgba(10,5,25,.85)';x.strokeStyle='#fff';x.lineWidth=8;x.beginPath();x.arc(540,1700,170,0,7);x.fill();x.stroke();x.clip();
+  for(let k=0;k<14;k++){const a=((t*0.5+k/14)%1);x.fillStyle=k%3?'#ff6b8a':'#ffd23f';x.beginPath();x.arc(400+a*280,1580+(k*37)%240,14,0,7);x.fill();}x.restore();
+  T.text('доли мм',540,1920-60,{size:38,font:'M',weight:800,color:'#fff'});
+  if(t>=K.clot){for(let k=0;k<10;k++){x.fillStyle='rgba(192,24,45,'+(0.7*(1-h))+')';x.beginPath();x.arc(540+Math.sin(k*3)*10,TOP+40+k*70,16,0,7);x.fill();}}
+  cap('клеткам — доли миллиметра',260,S[3],t,{size:50});if(t>=K.clot)cap('рана сшивается изнутри ✨',360,K.clot,t,{size:52,color:'#ffd23f'});}
+ else if(i===4){skin(2,1,1,0);
+  const cutp=cl((t-K.cut)/0.6);if(t<K.dis){stitch(2,1,1,1-cutp*0.85);if(t>=K.cut){x.save();x.translate(540+cutp*300,TOP-80-cutp*200);x.rotate(cutp*2);T.text('✂️',0,0,{size:110});x.restore();}}
+  if(t>=K.dis){const f=cl((t-K.dis)/2);stitch(2,1,1,1-f,'#b388ff');for(let k=0;k<12;k++){x.fillStyle='rgba(179,136,255,'+(0.8*(1-f))+')';x.beginPath();x.arc(450+k*16,L1+120+Math.sin(k+t*3)*30+f*80,8,0,7);x.fill();}}
+  T.text('7–14 дней',540,1700,{size:80,color:'#3fe07a',sticker:true});
+  cap(t>=K.dis?'а эти нити растворяются 😯':'нитки снимают',260,t>=K.dis?K.dis:S[4],t,{size:52,color:t>=K.dis?'#c9a0ff':'#fff'});}
+ else{skin(2,1,1,0);x.save();x.globalAlpha=ease((t-S[5])/0.3)*0.7;x.fillStyle='#050a20';x.fillRect(0,0,1080,1920);x.restore();const sc=0.85+0.15*back((t-S[5])/0.4,2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-200,940,400,56);x.fill();x.stroke();
+  T.text('Отправь тому,',0,-80,{size:68,color:'#1b1030'});T.text('кто боится швов 🪡',0,20,{size:58,color:'#d6336c'});T.text('а ты зашивался? пиши 👇',0,120,{size:38,font:'M',weight:800,color:'#444'});x.restore();}
+ x.restore();T.vignette(0.3);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789–→ '),document.fonts.load('800 40px M','0123456789 '),document.fonts.load(`40px ${T.EMO}`,'🪡🤝✨✂️😯👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
