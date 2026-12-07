@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl,eio}=T;
+window.DUR=66.4;
+const K={b1:0.4,b1c:3.51,b2:6.74,cap:9.89,prize:12.4,b3:14.36,b4:17.93,num:23.0,b5:24.5,two:25.86,b6:28.68,k800:31.6,b7:35.34,cold:39.65,nocode:40.86,b8:44.34,riot:45.78,dead:47.1,b9:48.56,spend:51.0,b10:55.7,echo:58.24,cta:60.55};
+const SEG=[0,K.b2,K.b3,K.b4,K.b5,K.b6,K.b7,K.b8,K.b9,K.b10];
+const NARR=[[0.4,5.9],[6.74,13.9],[14.36,17.4],[17.93,24.2],[24.5,28.2],[28.68,34.6],[35.34,43.8],[44.34,48.0],[48.56,55.0],[55.7,63.6]];
+window.EV=Object.entries(K).map(([k,t])=>({t,k}));
+const seg=t=>{let i=0;for(let j=0;j<SEG.length;j++)if(t>=SEG[j]-0.05)i=j;return i;};
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function sky(top,bot){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,top);g.addColorStop(1,bot);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function capDraw(X,Y,r,num,o={}){x.save();x.translate(X,Y);x.rotate(o.rot||0);x.scale(o.sx||1,1);
+ x.fillStyle=o.col||'#1f5fd6';x.strokeStyle='#0d1a40';x.lineWidth=r*0.06;x.beginPath();const n=21;for(let i=0;i<=n*2;i++){const a=i/(n*2)*Math.PI*2,rr=i%2?r:r*0.92;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}x.closePath();x.fill();x.stroke();
+ const g=x.createRadialGradient(-r*0.3,-r*0.3,r*0.1,0,0,r*0.8);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#d9e4f5');x.fillStyle=g;x.beginPath();x.arc(0,0,r*0.72,0,7);x.fill();
+ if(num)T.text(num,0,r*0.05,{size:r*0.55,color:o.numCol||'#e3263b'});x.restore();}
+function person(t,X,Y,s,col,o={}){return T.blobChar({x:X,y:Y,s,col,w:o.w||95,h:o.h||110,mood:o.mood||'happy',look:o.look||[0,0],blink:T.blink(t,(X*0.013)%3),eye:o.eye||26,faceY:0,arms:o.arms||[2.4,0.7],armLen:o.armLen||70,handCol:'#fff',legPhase:o.lp||0,tilt:o.tilt||0,squash:o.sq||0,extra:o.extra});}
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||56,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:t0<0.05});}
+function bar(X,Y,W,H,v,col,lab,val){x.save();x.fillStyle='rgba(0,0,0,.35)';T.rr(X,Y-H,W,H,18);x.fill();x.fillStyle=col;T.rr(X,Y-H*v,W,H*v,18);x.fill();x.restore();T.text(lab,X+W/2,Y+50,{size:36,font:'M',weight:800,color:'#fff'});if(v>0.05)T.text(val,X+W/2,Y-H*v-45,{size:50,color:'#fff',sticker:true});}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const i=seg(t);
+ x.save();T.camera(t,[[K.b1c,0.08],[K.cap,0.05],[K.prize,0.06],[K.num,0.12],[K.two,0.06],[K.k800,0.1],[K.cold,0.08],[K.dead,0.0],[K.spend,0.06],[K.echo,0.1]],[[K.num,0.4,10],[K.k800,0.5,12],[K.riot,0.6,8]]);
+ if(i===0){sky('#0b1640','#1c2f74');T.sparkles(t,20,3,'rgba(255,255,255,.7)',[0,200,1080,1700]);
+  capDraw(540,1050,330,'349',{rot:Math.sin(t*1.2)*0.15,sx:Math.cos(t*0.9)*0.25+0.75});
+  const v=32e9*ease(cl((t-0.6)/2.6));x.save();x.fillStyle='rgba(0,0,0,.55)';T.rr(90,1520,900,150,40);x.fill();x.restore();T.text('$ '+fmt(v),540,1597,{size:70,color:'#3fe07a'});
+  cap('1 цифра на крышке',290,0,t,{size:62});cap('чуть не стоила Pepsi',385,0,t,{size:52,color:'#ffd23f'});}
+ else if(i===1){sky('#4fc3ff','#ffe39a');x.fillStyle='#ffd23f';x.beginPath();x.arc(850,330,110,0,7);x.fill();
+  for(const px of[120,960]){x.save();x.translate(px,1600);x.rotate(Math.sin(t*1.5+px)*0.04);x.strokeStyle='#8a5a2b';x.lineWidth=36;x.lineCap='round';x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(30,-300,0,-560);x.stroke();x.fillStyle='#2fae5b';for(let k=0;k<5;k++){x.save();x.translate(0,-560);x.rotate(-1.4+k*0.7);x.beginPath();x.ellipse(110,0,130,34,0,0,7);x.fill();x.restore();}x.restore();}
+  x.fillStyle='#e9c37a';x.fillRect(0,1600,1080,320);
+  // bottle
+  x.save();x.translate(540,1250);const g=x.createLinearGradient(-110,0,110,0);g.addColorStop(0,'#14306e');g.addColorStop(0.5,'#2f5fc4');g.addColorStop(1,'#14306e');x.fillStyle=g;x.strokeStyle='#0d1a40';x.lineWidth=10;
+  x.beginPath();x.moveTo(-40,-420);x.lineTo(40,-420);x.lineTo(45,-300);x.quadraticCurveTo(120,-230,120,-120);x.lineTo(120,330);x.quadraticCurveTo(120,370,80,370);x.lineTo(-80,370);x.quadraticCurveTo(-120,370,-120,330);x.lineTo(-120,-120);x.quadraticCurveTo(-120,-230,-45,-300);x.closePath();x.fill();x.stroke();
+  x.fillStyle='#fff';x.fillRect(-120,-20,240,140);x.strokeRect(-120,-20,240,140);T.text('COLA',0,52,{size:56,color:'#e3263b'});x.restore();
+  const pk=t<K.cap?0:ease(cl((t-K.cap)/0.6));capDraw(540+pk*240,830-pk*130,70+pk*90,pk>0.6?'349':'',{rot:pk*6});
+  cap('Филиппины, 1992 🇵🇭',290,K.b2,t,{size:60});if(t>=K.prize)T.sticker('🏆 1 000 000 песо',540,1760,64,K.prize,t,{color:'#ffd23f'});}
+ else if(i===2){sky('#ffb07a','#ff7fa0');
+  person(t,330,1500,1.2,'#ffb347',{mood:'happy',look:[0.4,-0.6],arms:[2.8,0.6]});person(t,560,1530,0.85,'#7fd6ff',{mood:'happy',look:[0.2,-0.7],arms:[3.4,-0.3]});person(t,770,1500,1.15,'#ff8fbf',{mood:'happy',look:[-0.4,-0.6],arms:[2.4,0.2]});
+  T.bubble(['🏠 🚗 🎓'],540,620,540,900,t,K.b3+0.2,K.b4,{size:90});
+  cap('деньги на всю жизнь',290,K.b3,t,{size:58});}
+ else if(i===3){sky('#2b1e57','#120c30');
+  // TV
+  x.save();x.translate(540,860);x.fillStyle='#3a2a1a';x.strokeStyle='#1b1030';x.lineWidth=12;T.rr(-420,-300,840,600,50);x.fill();x.stroke();x.fillStyle=t>=K.num?'#1d2d6b':'#2a4a9a';T.rr(-370,-250,740,500,30);x.fill();x.restore();
+  if(t<K.num){person(t,540,1080,1.15,'#c9a0ff',{mood:'happy',look:[0,0],arms:[2.4,0.4],extra:(cy,W,H)=>{x.fillStyle='#e3263b';x.beginPath();x.moveTo(0,cy+H*0.7);x.lineTo(-24,cy+H*1.05);x.lineTo(24,cy+H*1.05);x.closePath();x.fill();}});x.save();x.fillStyle='#ccc';x.fillRect(600,850,14,140);x.fillStyle='#333';x.beginPath();x.arc(607,840,26,0,7);x.fill();x.restore();}
+  else{T.text('349',540,870,{size:300,color:'#ffd23f',sticker:true});T.confetti(t,K.num,3,70);}
+  person(t,330,1720,0.95,'#ffb347',{mood:t>=K.num?'shock':'happy',look:[0.3,-0.8],arms:t>=K.num?[3.6,-0.5]:[2.4,0.7],sq:t>=K.num?0.06*Math.sin(t*14):0});person(t,750,1720,0.95,'#ff8fbf',{mood:t>=K.num?'shock':'happy',look:[-0.3,-0.8],arms:t>=K.num?[3.6,-0.5]:[2.4,0.7],sq:t>=K.num?0.06*Math.sin(t*14+1):0});
+  cap('25 мая 1992 📺',250,K.b4,t,{size:58});}
+ else if(i===4){sky('#090a1a','#141a3a');for(const [X,d] of [[360,0],[720,0.3]]){x.save();x.globalAlpha=.35;const rg=x.createRadialGradient(X,1050,20,X,1050,300);rg.addColorStop(0,'#fff6b0');rg.addColorStop(1,'rgba(255,246,176,0)');x.fillStyle=rg;x.beginPath();x.arc(X,1050,300,0,7);x.fill();x.restore();capDraw(X,1050,190*back(cl((t-K.b5-d)/0.4),2),'349',{rot:Math.sin(t+d)*0.1});}
+  cap('выигрышных крышек:',300,K.b5,t,{size:56});if(t>=K.two)T.sticker('ВСЕГО 2',540,420,100,K.two,t,{color:'#ffd23f',rot:-0.04});}
+ else if(i===5){sky('#2a2a35','#14141c');
+  // machine
+  x.save();x.translate(540,700);x.fillStyle='#596273';x.strokeStyle='#1b1030';x.lineWidth=12;T.rr(-360,-220,720,380,40);x.fill();x.stroke();for(let k=0;k<3;k++){x.save();x.translate(-220+k*220,-60);x.rotate(t*4*(k%2?1:-1));x.fillStyle='#9aa3b5';for(let a=0;a<8;a++){x.rotate(Math.PI/4);x.fillRect(-14,-80,28,30);}x.beginPath();x.arc(0,0,60,0,7);x.fill();x.stroke();x.restore();}
+  x.fillStyle='#e3263b';T.rr(-120,110,240,60,20);x.fill();T.text('ОШИБКА',0,142,{size:36,color:'#fff'});x.restore();
+  const rate=t<K.k800-1?6:30;for(let k=0;k<rate;k++){const ph=((t*1.3+k/rate)%1);capDraw(540+Math.sin(k*7.1)*380*ph,880+ph*1000,46,'349',{rot:k+t*3});}
+  const v=t<K.k800-1.2?2:2+(800000-2)*ease(cl((t-(K.k800-1.2))/1.4));x.save();x.fillStyle='rgba(0,0,0,.7)';T.rr(140,1560,800,170,40);x.fill();x.restore();T.text(fmt(v),540,1630,{size:100,color:'#ffd23f'});T.text('крышек с «349»',540,1700,{size:34,font:'M',weight:800,color:'#fff'});
+  cap('ошибка при печати 🖨️',300,K.b6,t,{size:56});}
+ else if(i===6){const cold=t>=K.cold;sky(cold?'#5b6a8a':'#7fd3ff',cold?'#2b3350':'#c9f0ff');
+  // factory + gate
+  x.fillStyle='#8b93a6';x.fillRect(640,700,440,700);x.fillStyle='#1b1030';for(let k=0;k<3;k++)x.fillRect(700+k*120,780,70,90);x.fillStyle='#6d7488';x.fillRect(900,520,70,200);
+  x.strokeStyle='#2a2a35';x.lineWidth=10;for(let k=0;k<7;k++){x.beginPath();x.moveTo(640+k*30,1150);x.lineTo(640+k*30,1500);x.stroke();}x.beginPath();x.moveTo(630,1150);x.lineTo(840,1150);x.stroke();
+  x.fillStyle='#e8c88a';x.fillRect(0,1500,1080,420);
+  const run=cold?0:(t-K.b7);for(let k=0;k<7;k++){const X=(k*140-300+run*120)%700-40,Y=1560+(k%3)*80,col=['#ffb347','#7fd6ff','#ff8fbf','#9be37f','#c9a0ff','#ffd23f','#ff9a6b'][k];
+   person(t,Math.min(X,560),Y,0.7,col,{mood:cold?(t>=K.nocode?'shock':'neutral'):'happy',look:[0.8,-0.2],arms:[3.3,-0.6],lp:cold?0:t*10+k,tilt:cold?0:0.1});capDraw(Math.min(X,560)+70,Y-300,28,'349',{});}
+  if(cold){person(t,880,1500,1.0,'#9aa3b5',{mood:'neutral',look:[-0.8,0],arms:[2.2,1.2],extra:(cy,W,H)=>{x.fillStyle='#1b1030';x.fillRect(-W,cy+H*0.35,W*2,H*0.7);x.fillStyle='#e3263b';x.beginPath();x.moveTo(0,cy+H*0.35);x.lineTo(-16,cy+H*0.75);x.lineTo(16,cy+H*0.75);x.closePath();x.fill();}});
+   if(t>=K.nocode){T.sticker('❌ нет защитного кода',540,520,50,K.nocode,t,{color:'#ff6b7a'});T.sticker('приз не положен',540,610,56,K.nocode+0.6,t,{color:'#fff'});}}
+  cap(cold?'а Pepsi ответила:':'толпы «миллионеров» 🤑',300,cold?K.cold:K.b7,t,{size:56});}
+ else if(i===7){const dk=t>=K.dead;sky(dk?'#05060c':'#4a2340',dk?'#0c0d18':'#1a0f22');
+  if(!dk){for(let k=0;k<6;k++){const X=140+k*160;person(t,X,1600,0.95,['#ffb347','#7fd6ff','#ff8fbf','#9be37f','#c9a0ff','#ff9a6b'][k],{mood:'angry',look:[0,-0.3],arms:[3.4,-0.4],sq:0.04*Math.sin(t*10+k)});x.save();x.translate(X,1220+Math.sin(t*6+k)*15);x.fillStyle='#f4ecd8';x.strokeStyle='#1b1030';x.lineWidth=6;x.fillRect(-70,-50,140,100);x.strokeRect(-70,-50,140,100);T.text('349!',0,4,{size:40,color:'#e3263b'});x.restore();}
+   if(t>=K.riot){x.save();for(let k=0;k<8;k++){x.globalAlpha=.35;x.fillStyle='#555';x.beginPath();x.arc(200+k*100+Math.sin(t+k)*30,900-((t*60+k*40)%400),70,0,7);x.fill();}x.restore();}
+   cap('протесты → беспорядки',300,K.b8,t,{size:56});}
+  else{const a=cl((t-K.dead)/0.6);x.save();x.globalAlpha=a;const rg=x.createRadialGradient(540,1050,10,540,1050,420);rg.addColorStop(0,'rgba(255,200,120,.45)');rg.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=rg;x.fillRect(0,500,1080,1100);
+   x.fillStyle='#efe6d2';T.rr(500,1060,80,220,14);x.fill();x.fillStyle='#ffd27a';x.beginPath();x.ellipse(540,1030+Math.sin(t*9)*3,22,40,0,0,7);x.fill();x.restore();
+   T.text('погибли люди',540,1450,{size:58,color:'rgba(255,255,255,'+(0.9*a)+')'});}}
+ else if(i===8){sky('#0f3a2a','#0a1f18');
+  bar(220,1500,240,700,0.22*ease(cl((t-K.b9)/0.6)),'#9aa3b5','бюджет','$2 млн');bar(620,1500,240,700,t<K.spend?0.05:0.99*ease(cl((t-K.spend)/1.5)),'#3fe07a','потрачено',t<K.spend?'':'$8,9 млн');
+  cap('500 песо за крышку',300,K.b9,t,{size:58,color:'#ffd23f'});if(t>=K.spend+1.6)cap('486 170 человек взяли',1700,K.spend+1.6,t,{size:44});}
+ else{sky('#0b1640','#1c2f74');capDraw(540,1000,300,'349',{rot:Math.sin(t*1.2)*0.12});
+  cap('всё из-за одного числа',300,K.b10,t,{size:52});
+  if(t>=K.cta){x.save();x.globalAlpha=ease((t-K.cta)/0.3)*0.7;x.fillStyle='#050a20';x.fillRect(0,0,1080,1920);x.restore();const sc=0.85+0.15*back((t-K.cta)/0.4,2);x.save();x.translate(540,860);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-460,-200,920,400,56);x.fill();x.stroke();
+   T.text('Кто виноват?',0,-100,{size:72,color:'#1b1030'});T.text('Pepsi 🥤 или люди 👥',0,-5,{size:54,color:'#2f5fc4'});T.text('пиши в комментариях 👇',0,100,{size:38,font:'M',weight:800,color:'#444'});x.restore();}}
+ x.restore();T.vignette(0.3);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789$,!?«»→ '),document.fonts.load('800 40px M','0123456789$,'),document.fonts.load(`40px ${T.EMO}`,'🇵🇭🏆🏠🚗🎓📺🖨️🤑❌🥤👥👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
