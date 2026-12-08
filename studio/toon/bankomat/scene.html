@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;
+const K={ins:0.6,b2:S[1],b3:S[2],uv:P.uv,b4:S[3],mag:P.mag,thick:P.thick,b5:S[4],twist:P.twist,b6:S[5]};
+window.EV=Object.entries(K).map(([k,t])=>({t,k}));
+const seg=t=>{let i=0;for(let j=0;j<S.length;j++)if(t>=S[j]-0.12)i=j;return i;};
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||56,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:t0<0.05});}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+// stylized banknote (not a replica): w=520 h=250
+function note(X,Y,s,o={}){x.save();x.translate(X,Y);x.rotate(o.rot||0);x.scale(s,s);const W=520,H=250;
+ const g=x.createLinearGradient(-W/2,0,W/2,0);g.addColorStop(0,o.c1||'#7fc8a9');g.addColorStop(1,o.c2||'#c9e8a0');x.fillStyle=g;x.strokeStyle='#1b1030';x.lineWidth=8;T.rr(-W/2,-H/2,W,H,18);x.fill();x.stroke();
+ x.strokeStyle='rgba(27,16,48,.25)';x.lineWidth=3;for(let k=0;k<7;k++){x.beginPath();x.ellipse(-120,0,40+k*14,30+k*10,0,0,7);x.stroke();}
+ x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(150,0,70,0,7);x.fill();
+ T.text(o.val||'5000',150,0,{size:56,color:'#1b1030'});T.text('₸',-200,-80,{size:44,color:'#1b1030'});
+ if(o.uv){x.globalAlpha=o.uv;x.fillStyle='#000';x.fillRect(-W/2,-H/2,W,H);x.fillStyle='#7dfcff';for(let k=0;k<30;k++){x.fillRect(-W/2+((k*97)%W),-H/2+((k*53)%H),18,3);}x.fillStyle='#e8ff5a';x.beginPath();x.arc(-120,0,70,0,7);x.fill();T.text('5000',150,0,{size:56,color:'#ff9ad5'});}
+ if(o.fake){x.globalAlpha=1;x.strokeStyle='#e3263b';x.lineWidth=20;x.beginPath();x.moveTo(-180,-90);x.lineTo(180,90);x.moveTo(180,-90);x.lineTo(-180,90);x.stroke();}
+ x.restore();}
+function atm(X,Y,s){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle='#3a4a6b';x.strokeStyle='#1b1030';x.lineWidth=12;T.rr(-300,-500,600,1000,50);x.fill();x.stroke();
+ x.fillStyle='#14203a';T.rr(-220,-420,440,300,24);x.fill();x.fillStyle='#5ff0c0';T.text('ВНЕСИТЕ',0,-300,{size:44,color:'#5ff0c0'});T.text('НАЛИЧНЫЕ',0,-240,{size:44,color:'#5ff0c0'});
+ x.fillStyle='#1b1030';T.rr(-200,-40,400,40,20);x.fill();for(let r=0;r<3;r++)for(let k=0;k<3;k++){x.fillStyle='#cfd6e6';T.rr(-120+k*90,60+r*80,70,60,12);x.fill();}x.restore();}
+function sensorGate(X,label,col,on){x.save();x.fillStyle='#2a3350';x.strokeStyle='#1b1030';x.lineWidth=8;T.rr(X-60,760,120,120,20);x.fill();x.stroke();T.rr(X-60,1120,120,120,20);x.fill();x.stroke();
+ if(on){x.globalAlpha=0.35;x.fillStyle=col;x.fillRect(X-40,880,80,240);}x.restore();T.text(label,X,700,{size:34,font:'M',weight:800,color:col});}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const i=seg(t);
+ x.save();T.camera(t,[[K.ins,0.06],[K.b2,0.06],[K.uv,0.08],[K.mag,0.05],[K.b5,0.08],[K.twist,0.08]],[[K.b5,0.35,10]]);
+ if(i===0){bg('#1d2b55','#0d1430');atm(540,1150,1.0);
+  const p=ease(cl((t-K.ins)/1.8));if(p<0.98){x.save();x.beginPath();x.rect(0,1110,1080,900);x.clip();note(540,1560-p*420,0.7,{rot:0});x.restore();}
+  x.fillStyle='#000';T.rr(340,1100,400,20,10);x.fill();
+  if(t>2.4){T.text('?',540,560,{size:200,color:'#ffd23f',sticker:true});}
+  cap('Банкомат знает,',250,0,t,{size:70});cap('что купюра фальшивая? 🤔',360,0,t,{size:56,color:'#ffd23f'});}
+ else if(i===1){bg('#121a33','#070b18');
+  // inside path
+  x.fillStyle='#3a4560';x.fillRect(0,980,1080,40);for(let k=0;k<10;k++){x.save();x.translate(60+k*110,1000);x.rotate(t*8);x.fillStyle='#8a94ab';x.beginPath();x.arc(0,0,26,0,7);x.fill();x.fillStyle='#3a4560';x.fillRect(-4,-26,8,52);x.restore();}
+  const gates=[[200,'камера','#4fd8ff'],[420,'УФ','#b388ff'],[640,'ИК','#ff6b6b'],[860,'магнит','#ffd23f']];
+  const nx=-300+((t-S[1])*900)%1700;
+  for(const [X,l,cc] of gates)sensorGate(X,l,cc,Math.abs(nx-X)<300);
+  note(nx,1000,0.55,{});
+  T.text('ВАЛИДАТОР',540,520,{size:72,color:'#fff',sticker:true});
+  cap('доля секунды ⚡',1450,S[1]+0.6,t,{size:64,color:'#ffd23f'});}
+ else if(i===2){const uv=t>=K.uv;bg(uv?'#1a0b3a':'#0f2238',uv?'#0a0420':'#081420');
+  note(540,1000,1.6,{uv:uv?ease(cl((t-K.uv)/0.5)):0});
+  if(!uv){const sy=760+((t-S[2])*500)%480;x.strokeStyle='#4fd8ff';x.lineWidth=8;x.beginPath();x.moveTo(100,sy);x.lineTo(980,sy);x.stroke();x.save();x.globalAlpha=.15;x.fillStyle='#4fd8ff';x.fillRect(100,760,880,sy-760);x.restore();
+   const marks=['рисунок ✓','размер ✓','микротекст ✓'];marks.forEach((m,k)=>{const tk=S[2]+0.7+k*0.9;if(t>=tk)T.sticker(m,540,1400+k*95,48,tk,t,{color:'#3fe07a'});});
+   cap('📷 сравнение с эталоном',260,S[2],t,{size:52});}
+  else{for(let k=0;k<12;k++){x.save();x.globalAlpha=0.5+0.5*Math.sin(t*6+k);x.fillStyle='#b388ff';x.beginPath();x.arc(80+k*85,600,10,0,7);x.fill();x.restore();}cap('🟣 ультрафиолет',260,K.uv,t,{size:56,color:'#d9b8ff'});cap('скрытые метки светятся',1450,K.uv+0.5,t,{size:48});}}
+ else if(i===3){const ph=t<K.mag?0:t<K.thick?1:2;bg(['#3a0b12','#16261a','#1d2238'][ph],'#07080f');
+  if(ph===0){note(540,1000,1.4,{});x.save();x.globalAlpha=0.55;x.fillStyle='#ff2a2a';x.fillRect(0,0,1080,1920);x.restore();x.save();x.globalCompositeOperation='source-over';x.fillStyle='rgba(0,0,0,.65)';x.fillRect(180,830,360,340);x.restore();T.text('часть краски «исчезает» в ИК',540,1350,{size:40,font:'M',weight:800,color:'#fff'});cap('🔴 инфракрасный',260,S[3],t,{size:56});}
+  else if(ph===1){note(540,900,1.2,{});x.strokeStyle='#ffd23f';x.lineWidth=8;x.beginPath();for(let X=100;X<=980;X+=6){const v=Math.sin(X*0.05+t*8)*Math.exp(-Math.pow((X-540)/200,2))*120;X===100?x.moveTo(X,1350-v):x.lineTo(X,1350-v);}x.stroke();cap('🧲 магнитные чернила',260,K.mag,t,{size:54,color:'#ffd23f'});}
+  else{// thickness calipers
+   x.fillStyle='#c9d1e3';x.strokeStyle='#1b1030';x.lineWidth=10;const gap=40+20*Math.sin(t*3)*0+0;x.save();x.translate(540,980);T.rr(-360,-200,90,400,20);x.fill();x.stroke();T.rr(270,-200,90,400,20);x.fill();x.stroke();x.fillRect(-300,-230,600,50);x.strokeRect(-300,-230,600,50);
+   x.fillStyle='#9fd3b5';x.fillRect(-270,-10,540,20);x.restore();T.text('≈ 0,1 мм',540,1320,{size:110,color:'#3fe07a',sticker:true});cap('📏 толщина',260,K.thick,t,{size:60});}}
+ else if(i===4){const tw=t>=K.twist;
+  if(!tw){bg('#3a0b12','#120306');atm(540,1150,1.0);const p=ease(cl((t-S[4]-0.3)/1.0));note(540,1100+p*420,0.85,{fake:t>S[4]+0.2});T.text('ВОЗВРАТ ↩',540,640,{size:80,color:'#ff6b7a',sticker:true});cap('не совпало — купюра назад',260,S[4],t,{size:52});}
+  else{bg('#0e2a3a','#06121a');
+   // bank: sorting machine with stacks
+   x.fillStyle='#596273';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(200,900,680,360,40);x.fill();x.stroke();T.text('БАНК: сортировка',540,1000,{size:44,color:'#fff'});
+   for(let k=0;k<5;k++){const a=((t*1.5+k/5)%1);note(300+a*480,1180,0.28,{});}
+   for(let k=0;k<4;k++){for(let j=0;j<6;j++){note(220+k*210,1500-j*14,0.3,{});}}
+   T.text('✓',880,1400,{size:120,color:'#3fe07a',sticker:true});
+   cap('а банкомат-выдача',260,K.twist,t,{size:56});cap('подлинность НЕ проверяет 😯',360,K.twist+0.4,t,{size:50,color:'#ffd23f'});cap('проверяют в банке, до загрузки',1700,K.twist+1.2,t,{size:42});}}
+ else{bg('#1d2b55','#0d1430');note(540,1000,1.2,{});x.save();x.globalAlpha=ease(cl((t-S[5])/0.3))*0.7;x.fillStyle='#050a20';x.fillRect(0,0,1080,1920);x.restore();const sc=0.85+0.15*back((t-S[5])/0.4,2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-200,940,400,56);x.fill();x.stroke();
+  T.text('Отправь тому, кто',0,-80,{size:60,color:'#1b1030'});T.text('проверяет купюры на свет 💡',0,20,{size:46,color:'#2f5fc4'});T.text('а тебе попадалась фальшивка? 👇',0,120,{size:36,font:'M',weight:800,color:'#444'});x.restore();}
+ x.restore();T.vignette(0.3);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789₸≈,↩✓?'),document.fonts.load('800 40px M','0123456789 '),document.fonts.load(`40px ${T.EMO}`,'🤔⚡📷🟣🔴🧲📏😯💡👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
