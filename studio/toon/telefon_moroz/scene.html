@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;
+const K={off:1.4,b2:S[1],ions:P.ions,slow:P.slow,b3:S[2],drop:P.drop,fake:P.fake,b4:S[3],pocket:P.pocket,cta:P.cta};
+window.EV=Object.entries(K).map(([k,t])=>({t,k}));
+const seg=t=>{let i=0;for(let j=0;j<S.length;j++)if(t>=S[j]-0.12)i=j;return i;};
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||56,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:t0<0.05});}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function snow(t){x.save();x.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<40;i++){const X=(i*197+Math.sin(t+i)*30)%1080,Y=(i*311+t*90)%1920;x.beginPath();x.arc(X,Y,3+(i%4),0,7);x.fill();}x.restore();}
+function phone(t,X,Y,s,o){x.save();x.translate(X,Y);x.scale(s,s);x.rotate(o.rot||0);
+ x.fillStyle='#1b1030';T.rr(-190,-340,380,680,60);x.fill();const on=o.on!==false;x.fillStyle=on?(o.scr||'#2f9bff'):'#0a0a12';T.rr(-165,-305,330,610,40);x.fill();
+ if(on){// face
+  const bl=T.blink(t,o.seed||1);x.fillStyle='#fff';for(const ex of [-70,70]){x.beginPath();x.ellipse(ex,-90,40,bl?5:48,0,0,7);x.fill();if(!bl){x.fillStyle='#1b1030';x.beginPath();x.arc(ex+6,-82,18,0,7);x.fill();x.fillStyle='#fff';}}
+  x.strokeStyle='#1b1030';x.lineWidth=10;x.beginPath();if(o.mood==='happy')x.arc(0,10,60,0.2,Math.PI-0.2);else if(o.mood==='cold'){for(let k=0;k<6;k++){x.lineTo(-60+k*24,40+(k%2?12:-12)+Math.sin(t*40)*3);}}else x.arc(0,70,50,Math.PI+0.3,-0.3);x.stroke();
+  // battery
+  const p=o.pct;x.strokeStyle='#fff';x.lineWidth=8;T.rr(-80,150,150,70,14);x.stroke();x.fillStyle='#fff';x.fillRect(72,170,14,30);x.fillStyle=p<=15?'#ff4d6d':(p<=40?'#ffd23f':'#3fe07a');x.fillRect(-72,158,134*cl(p/100),54);
+  T.text(Math.round(p)+'%',0,270,{size:54,color:'#fff'});}
+ if(o.frost){x.save();x.globalAlpha=o.frost;x.strokeStyle='#e8f6ff';x.lineWidth=6;for(let k=0;k<8;k++){const a=k*0.8;x.beginPath();x.moveTo(Math.cos(a)*150,Math.sin(a)*290);x.lineTo(Math.cos(a)*100,Math.sin(a)*220);x.stroke();}x.restore();}
+ x.restore();}
+function thermo(X,Y,v){x.save();x.fillStyle='rgba(0,0,0,.45)';T.rr(X-120,Y-60,240,120,40);x.fill();T.text(v,X,Y,{size:60,color:'#7fd6ff'});x.restore();}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const i=seg(t);
+ x.save();T.camera(t,[[K.off,0.1],[K.b2,0.05],[K.slow,0.06],[K.drop,0.1],[K.b4,0.06],[K.pocket,0.06]],[[K.off,0.35,10],[K.drop,0.35,8]]);
+ if(i===0){bg('#6fa8dc','#dff0ff');snow(t);thermo(820,560,'−25°C');
+  const off=t>=K.off;phone(t,540,1050,1.0,{on:!off,pct:40,mood:'cold',frost:0.8});if(off)T.text('💤',700,760,{size:90});
+  cap('Телефон выключился',250,0,t,{size:58});cap('на 40%? 🥶',350,0,t,{size:72,color:'#ffd23f'});
+  x.save();x.fillStyle='rgba(0,0,0,.55)';T.rr(90,1520,900,230,40);x.fill();x.restore();T.text('Почему?',540,1580,{size:52,color:'#fff'});T.text('А) сломан  Б) холод  В) баг',540,1680,{size:44,color:'#7fd6ff'});}
+ else if(i===1){bg('#0f1b3a','#060c1e');
+  // battery inside with ions
+  x.fillStyle='#1d2b55';x.strokeStyle='#7fd6ff';x.lineWidth=10;T.rr(140,650,800,620,50);x.fill();x.stroke();x.fillStyle='#ff6b8a';x.fillRect(160,670,90,580);x.fillStyle='#8a94ab';x.fillRect(830,670,90,580);
+  T.text('−',205,620,{size:70,color:'#ff6b8a'});T.text('+',875,620,{size:70,color:'#8a94ab'});
+  const cold=t>=K.slow;const sp=cold?0.25:1.6;for(let k=0;k<14;k++){if(t<K.ions)break;const ph=((t-K.ions)*sp*0.35+((k*0.618)%1))%1;const X=270+ph*540,Y=720+(k*137)%500+Math.sin(t*3+k)*8;x.fillStyle=cold?'#9fd8ff':'#ffd23f';x.beginPath();x.arc(X,Y,20,0,7);x.fill();x.fillStyle='#1b1030';x.font='900 22px U9';x.textAlign='center';x.textBaseline='middle';x.fillText('Li',X,Y+1);}
+  if(cold){x.save();x.globalAlpha=0.35*ease(cl((t-K.slow)/0.6));x.fillStyle='#bfe6ff';T.rr(140,650,800,620,50);x.fill();x.restore();T.text('🐢 медленно',540,1400,{size:56,color:'#9fd8ff',sticker:true});}
+  else if(t>=K.ions)T.text('⚡ ионы лития',540,1400,{size:56,color:'#ffd23f',sticker:true});
+  cap('заряд никуда не делся ✅',250,S[1],t,{size:54,color:'#3fe07a'});if(cold)cap('на холоде ❄️',360,K.slow,t,{size:60,color:'#7fd6ff'});}
+ else if(i===2){bg('#0f1b3a','#060c1e');
+  // voltage gauge
+  const v=t<K.drop?3.8:3.8-0.7*ease(cl((t-K.drop)/0.8));const a=Math.PI*(1+ (v-3.0)/1.2);x.save();x.translate(540,1050);x.lineWidth=40;x.strokeStyle='#ff4d6d';x.beginPath();x.arc(0,0,330,Math.PI,Math.PI*1.3);x.stroke();x.strokeStyle='#ffd23f';x.beginPath();x.arc(0,0,330,Math.PI*1.3,Math.PI*1.55);x.stroke();x.strokeStyle='#3fe07a';x.beginPath();x.arc(0,0,330,Math.PI*1.55,Math.PI*2);x.stroke();
+  x.strokeStyle='#fff';x.lineWidth=16;x.lineCap='round';x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a)*280,Math.sin(a)*280);x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(0,0,30,0,7);x.fill();x.restore();
+  T.text('напряжение',540,1150,{size:50,color:'#fff'});T.text(v.toFixed(1).replace('.',',')+' В',540,1240,{size:66,color:v<3.4?'#ff4d6d':'#3fe07a'});
+  if(t>=K.fake){phone(t,540,1620,0.42,{on:true,pct:0,mood:'sad',scr:'#5a1a2a'});T.text('«я разряжен» 🤥',540,1380,{size:50,color:'#ffd23f',sticker:true});}
+  cap('ток не успевает ⚡',250,S[2],t,{size:58});if(t>=K.drop)cap('напряжение ↓',360,K.drop,t,{size:60,color:'#ff6b8a'});}
+ else{const ct=t>=K.cta;bg('#ffcf8a','#ff9a6b');
+  // jacket pocket
+  x.fillStyle='#2f5fc4';x.fillRect(0,900,1080,1020);x.strokeStyle='#1b1030';x.lineWidth=10;x.strokeRect(-10,900,1100,1100);
+  const inP=t>=K.pocket;const py=inP?1250+60*ease(cl((t-K.pocket)/0.6)):1050;const pct=40*ease(cl((t-S[3]-0.4)/1.4));phone(t,540,py,0.85,{on:true,pct,mood:'happy'});
+  x.fillStyle='#244fa8';x.strokeStyle='#1b1030';T.rr(260,1300,560,520,40);x.fill();x.stroke();x.strokeStyle='#ffd23f';x.setLineDash([18,14]);x.lineWidth=6;T.rr(285,1325,510,470,30);x.stroke();x.setLineDash([]);
+  cap('согрелся → 40% вернулись 🔋',250,S[3],t,{size:48,color:'#fff'});if(inP)cap('держи во внутреннем кармане 🧥',360,K.pocket,t,{size:44,color:'#fff'});
+  if(ct){x.save();x.globalAlpha=ease(cl((t-K.cta)/0.3))*0.7;x.fillStyle='#050a20';x.fillRect(0,0,1080,1920);x.restore();const sc=0.85+0.15*back((t-K.cta)/0.4,2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-200,940,400,56);x.fill();x.stroke();
+   T.text('Отправь тому, кто',0,-80,{size:60,color:'#1b1030'});T.text('вечно с телефоном на морозе 📱',0,20,{size:40,color:'#2f5fc4'});T.text('ты угадал? А, Б или В 👇',0,120,{size:38,font:'M',weight:800,color:'#444'});x.restore();}}
+ x.restore();T.vignette(0.25);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−+%°,!?→↓ Li'),document.fonts.load('800 40px M','0123456789 '),document.fonts.load(`40px ${T.EMO}`,'🥶💤✅❄️🐢⚡🤥🔋🧥📱👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
