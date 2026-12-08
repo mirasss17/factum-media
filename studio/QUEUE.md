@@ -2,7 +2,7 @@
 | Слот (Алматы) | Файл | Статус |
 |---|---|---|
 | 08.12 14:47 история | reels/2026-12-08/lustig_eiffel.mp4 | ОПУБЛИКОВАН DgruAI_hk_g |
-| 08.12 15:50 доп. | reels/2026-12-08/pryzhok_8_mlrd.mp4 | готов |
+| 08.12 15:50 доп. | reels/2026-12-08/pryzhok_8_mlrd.mp4 | ОПУБЛИКОВАН Dgr3m5zNPju |
 | 08.12 17:13 | reels/2026-12-08/kreditka_minimum.mp4 | готов |
 | 08.12 19:50 доп. | reels/2026-12-08/yazyk_k_zhelezu.mp4 | готов |
 | 08.12 21:13 | reels/2026-12-08/alma_banan_3.mp4 | готов |
