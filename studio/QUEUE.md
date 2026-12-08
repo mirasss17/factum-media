@@ -5,6 +5,6 @@
 | 08.12 15:50 доп. | reels/2026-12-08/pryzhok_8_mlrd.mp4 | ОПУБЛИКОВАН Dgr3m5zNPju |
 | 08.12 17:13 | reels/2026-12-08/kreditka_minimum.mp4 | ОПУБЛИКОВАН Dgr_BtFTYLm |
 | 08.12 19:50 доп. | reels/2026-12-08/yazyk_k_zhelezu.mp4 | ОПУБЛИКОВАН DgsST6QORoA |
-| 08.12 21:13 | reels/2026-12-08/alma_banan_3.mp4 | готов |
+| 08.12 21:13 | reels/2026-12-08/alma_banan_3.mp4 | ОПУБЛИКОВАН Dgsb01ci5cq |
 | 09.12 12:13 | reels/2026-12-09/telefon_moroz.mp4 | готов (голос lite, проверен ASR) |
 | 09.12 14:47+ | по PLAN_2026-12-09.md | после сброса квоты 13:00 |

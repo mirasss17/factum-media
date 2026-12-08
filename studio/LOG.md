@@ -41,3 +41,4 @@
 | 2026-12-08 15:52 | toon what-if + quiz | 8 млрд людей прыгнут разом | Что будет, если все 8 млрд прыгнут? ДА/НЕТ | 39s | https://www.instagram.com/reel/Dgr3m5zNPju/ |
 | 2026-12-08 17:14 | money calc + quiz | Кредитка: платить только минимум | Платишь минимум — сколько лет отдавать? А/Б/В | 39s | https://www.instagram.com/reel/Dgr_BtFTYLm/ |
 | 2026-12-08 19:51 | toon explainer (winter) | Язык прилипает к железу на морозе | Почему язык прилипает к железу на морозе? | 36s | https://www.instagram.com/reel/DgsST6QORoA/ |
+| 2026-12-08 21:14 | toon fruit drama ep3 (KZ, Google TTS 4 voices) | Алма vs Банан 3-бөлім: немересі | «Кімді таңдайды?» + клиффхэнгер «Әже не дейді?!» | 19s | https://www.instagram.com/reel/Dgsb01ci5cq/ |
