@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;
+const K={b2:S[1],b3:S[2],reveal:P.reveal,b4:S[3],b5:S[4],b6:S[5],b7:S[6]};
+window.EV=Object.entries(K).map(([k,t])=>({t,k}));
+const seg=t=>{let i=0;for(let j=0;j<S.length;j++)if(t>=S[j]-0.12)i=j;return i;};
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||56,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:t0<0.05});}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function card(t,X,Y,s,mood='happy',o={}){x.save();x.translate(X,Y);x.scale(s,s);x.rotate(o.rot||0);
+ const g=x.createLinearGradient(-260,-160,260,160);g.addColorStop(0,'#7b5cff');g.addColorStop(1,'#2f9bff');x.fillStyle=g;x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-260,-165,520,330,40);x.fill();x.stroke();
+ x.fillStyle='#ffd23f';T.rr(-200,-90,90,66,12);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.85)';x.font='900 34px U9';x.textAlign='left';x.fillText('•••• 4271',-200,110);
+ // face
+ const bl=T.blink(t,o.seed||1);x.fillStyle='#fff';for(const ex of [40,150]){x.beginPath();x.ellipse(ex,-40,34,bl?4:40,0,0,7);x.fill();x.stroke();if(!bl){x.fillStyle='#1b1030';x.beginPath();x.arc(ex+6,-34,15,0,7);x.fill();x.fillStyle='#fff';}}
+ x.strokeStyle='#1b1030';x.lineWidth=9;x.beginPath();if(mood==='happy')x.arc(95,30,45,0.2,Math.PI-0.2);else if(mood==='shock'){x.ellipse(95,50,26,34,0,0,7);x.fillStyle='#3a1030';x.fill();}else x.arc(95,75,40,Math.PI+0.3,-0.3);x.stroke();
+ if(mood==='sad'){x.fillStyle='#7fd6ff';x.beginPath();x.arc(170,20+((t*60)%60),10,0,7);x.fill();}
+ x.restore();}
+function coins(t,X,Y,n,col='#ffd23f'){for(let k=0;k<n;k++){x.fillStyle=col;x.strokeStyle='#1b1030';x.lineWidth=6;x.beginPath();x.ellipse(X,Y-k*22,80,26,0,0,7);x.fill();x.stroke();}}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const i=seg(t);
+ x.save();T.camera(t,[[K.b2,0.05],[K.reveal,0.14],[K.b4,0.08],[K.b6,0.08],[K.b7,0.05]],[[K.reveal,0.4,12]]);
+ if(i===0){bg('#14103a','#2a1a5e');T.sparkles(t,30,4,'rgba(255,210,63,.6)',[0,0,1080,1920]);card(t,540,880,1.25,'happy');
+  T.text('долг 500 000 ₸',540,1210,{size:70,color:'#ff6b8a',sticker:true});
+  cap('Платишь только',230,0,t,{size:62});cap('МИНИМУМ 💳',340,0,t,{size:80,color:'#ffd23f'});
+  x.save();x.fillStyle='rgba(0,0,0,.55)';T.rr(90,1420,900,330,40);x.fill();x.restore();T.text('Сколько лет отдавать?',540,1490,{size:50,color:'#fff'});
+  T.text('А) 2 года   Б) 5 лет   В) 10+',540,1620,{size:44,color:'#7fd6ff'});}
+ else if(i===1){bg('#14103a','#2a1a5e');card(t,540,800,0.9,'happy');
+  T.text('30%',300,1200,{size:150,color:'#ff6b8a',sticker:true});T.text('годовых',300,1330,{size:44,color:'#fff'});
+  if(t>S[1]+1.4){T.text('5%',780,1200,{size:150,color:'#3fe07a',sticker:true});T.text('мин. платёж',780,1330,{size:44,color:'#fff'});}
+  cap('пример расчёта 🧮',260,S[1],t,{size:54,color:'#ffd23f'});}
+ else if(i===2){const rv=t>=K.reveal;bg(rv?'#3a0a1a':'#14103a',rv?'#1a0510':'#2a1a5e');
+  const yrs=rv?Math.min(10.25,2+8.25*ease(cl((t-K.reveal)/0.8))):2*ease(cl((t-S[2])/0.8));
+  // calendar
+  x.save();x.translate(540,980);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=12;T.rr(-300,-300,600,600,50);x.fill();x.stroke();x.fillStyle='#e3263b';T.rr(-300,-300,600,140,50);x.fill();x.fillRect(-300,-210,600,50);x.restore();
+  T.text(yrs.toFixed(yrs>=10?0:1).replace('.',','),540,1010,{size:230,color:'#1b1030'});T.text(rv&&yrs>=10?'лет+':'года?',540,1200,{size:60,color:'#e3263b'});
+  cap(rv?'123 месяца 😱':'кажется, пара лет…',300,rv?K.reveal:S[2],t,{size:rv?70:56,color:rv?'#ff6b8a':'#fff'});
+  if(rv)card(t,880,1600,0.5,'shock',{rot:-0.15});}
+ else if(i===3){bg('#3a0a1a','#1a0510');
+  const p=ease(cl((t-S[3]-0.6)/1.4));coins(t,330,1550,14,'#7fd6ff');coins(t,750,1550,Math.round(13*p),'#ff6b8a');
+  T.text('долг',330,1680,{size:48,color:'#7fd6ff'});T.text('500 000',330,1760,{size:46,color:'#fff'});
+  T.text('переплата',750,1680,{size:48,color:'#ff6b8a'});T.text('+'+fmt(454000*p),750,1760,{size:46,color:'#fff'});
+  cap('сверху банку 🏦',260,S[3],t,{size:60});cap('почти второй долг',370,S[3]+1.6,t,{size:58,color:'#ff6b8a'});}
+ else if(i===4){bg('#14103a','#2a1a5e');
+  // bars: monthly payment shrinking, red interest part
+  const n=12;const p=cl((t-S[4])/2.5);for(let k=0;k<n;k++){if(k/n>p)break;const pay=25000*Math.pow(0.93,k*3)+2000;const h=pay/25000*700;const ip=0.5;const X=110+k*74,Y=1550;x.fillStyle='#3fe07a';x.fillRect(X,Y-h,56,h);x.fillStyle='#ff4d6d';x.fillRect(X,Y-h,56,h*ip);x.strokeStyle='#1b1030';x.lineWidth=5;x.strokeRect(X,Y-h,56,h);}
+  T.text('■ проценты',300,1660,{size:40,color:'#ff4d6d'});T.text('■ сам долг',780,1660,{size:40,color:'#3fe07a'});
+  cap('платёж ↓ вместе с долгом',260,S[4],t,{size:50});cap('½ платежа — проценты',370,S[4]+1.5,t,{size:54,color:'#ff6b8a'});}
+ else if(i===5){bg('#0f3a2a','#06231a');
+  const p=ease(cl((t-S[5]-0.4)/1.2));x.fillStyle='rgba(255,255,255,.08)';T.rr(80,700,920,520,40);x.fill();
+  x.fillStyle='#ff4d6d';T.rr(140,780,800*p,110,30);x.fill();T.text('минимум: 123 мес · +454 000',540,835,{size:36,color:'#fff'});
+  x.fillStyle='#3fe07a';T.rr(140,1000,800*0.236*p,110,30);x.fill();T.text('по 25 000: 29 мес · +202 000',540,1160,{size:36,color:'#3fe07a'});
+  card(t,540,1520,0.75,'happy');cap('платить фиксировано 💪',260,S[5],t,{size:58,color:'#3fe07a'});cap('< 2,5 года',370,S[5]+1.2,t,{size:66,color:'#ffd23f'});}
+ else{bg('#14103a','#2a1a5e');card(t,540,1500,0.7,'happy');const sc=0.85+0.15*back((t-S[6])/0.4,2);x.save();x.translate(540,850);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-200,940,400,56);x.fill();x.stroke();
+  T.text('Отправь тому, кто',0,-80,{size:60,color:'#1b1030'});T.text('платит только минимум 💳',0,20,{size:48,color:'#2f5fc4'});T.text('а ты угадал? А, Б или В 👇',0,120,{size:38,font:'M',weight:800,color:'#444'});x.restore();}
+ x.restore();T.vignette(0.3);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789₸%+•■<↓?,'),document.fonts.load('800 40px M','0123456789 '),document.fonts.load(`40px ${T.EMO}`,'💳🧮😱🏦💪👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
