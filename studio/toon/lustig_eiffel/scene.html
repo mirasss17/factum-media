@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;
+const K={sold1:0.5,sold2:P.twice,b2:S[1],b3:S[2],b4:S[3],tons:P.tons,b5:S[4],train:P.train,b6:S[5],b7:S[6],police:P.police,b8:S[7],cta:P.cta};
+window.EV=Object.entries(K).map(([k,t])=>({t,k}));
+const SO=[S[0],S[1],S[2],S[3],P.tons-1.2,S[4],S[5],S[6],S[6],S[7]];
+const MAP=[0,1,2,3,5,6,7,9];
+const seg0=t=>{let i=0;for(let j=0;j<S.length;j++)if(t>=S[j]-0.12)i=j;return i;};
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||56,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:t0<0.05});}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function tower(X,Y,s,col='#7a5a3a'){x.save();x.translate(X,Y);x.scale(s,s);x.strokeStyle=col;x.fillStyle=col;x.lineWidth=14;x.lineJoin='round';
+ x.beginPath();x.moveTo(-260,0);x.quadraticCurveTo(-120,-300,-60,-620);x.lineTo(-20,-1000);x.lineTo(20,-1000);x.lineTo(60,-620);x.quadraticCurveTo(120,-300,260,0);x.stroke();
+ x.beginPath();x.moveTo(-160,0);x.quadraticCurveTo(0,-200,160,0);x.stroke();
+ x.fillRect(-200,-330,400,26);x.fillRect(-90,-640,180,22);x.fillRect(-14,-1080,28,90);
+ for(let k=0;k<9;k++){const y=-40-k*65;const w=230-k*20;x.lineWidth=5;x.beginPath();x.moveTo(-w,y);x.lineTo(w*0.8,y-60);x.moveTo(w,y);x.lineTo(-w*0.8,y-60);x.stroke();}
+ x.restore();}
+function stamp(s,X,Y,t0,t,rot){if(t<t0)return;const p=back(cl((t-t0)/0.3),2.5);x.save();x.translate(X,Y);x.rotate(rot);x.scale(2-p,2-p);x.globalAlpha=cl((t-t0)/0.15);x.strokeStyle='#e3263b';x.lineWidth=14;T.rr(-300,-80,600,160,20);x.stroke();T.text(s,0,4,{size:86,color:'#e3263b'});x.restore();}
+function lustig(t,X,Y,s,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col:'#c9a0ff',w:100,h:125,mood:'smug',blink:T.blink(t,3),eye:28,arms:[2.4,0.7],armLen:80,handCol:'#fff',
+ acc:(cy,W,H)=>{x.fillStyle='#1b1030';x.fillRect(-W*0.75,cy-H*1.02,W*1.5,22);x.fillRect(-W*0.48,cy-H*1.55,W*0.96,H*0.55);x.fillStyle='#e3263b';x.fillRect(-W*0.48,cy-H*1.1,W*0.96,12);
+  const fy=cy-H*0.15+28*1.55;x.strokeStyle='#1b1030';x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(-34,fy-6);x.quadraticCurveTo(-14,fy+8,0,fy-2);x.quadraticCurveTo(14,fy+8,34,fy-6);x.stroke();}},o));}
+function dealer(t,X,Y,s,col,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col,w:105,h:115,mood:'happy',blink:T.blink(t,X*0.01),eye:26,arms:[2.4,0.7],armLen:70,handCol:'#fff',
+ acc:(cy,W,H)=>{x.fillStyle='#5a3a1a';x.beginPath();x.ellipse(0,cy-H*0.92,W*0.85,H*0.18,0,0,7);x.fill();x.fillRect(-W*0.5,cy-H*1.3,W,H*0.4);}},o));}
+function paper(X,Y,s,lines,rot=0){x.save();x.translate(X,Y);x.rotate(rot);x.scale(s,s);x.fillStyle='#f4ecd8';x.strokeStyle='#1b1030';x.lineWidth=8;x.fillRect(-300,-380,600,760);x.strokeRect(-300,-380,600,760);lines.forEach((l,k)=>T.text(l,0,-300+k*90,{size:k?40:58,font:k?'M':'U9',weight:k?800:900,color:'#1b1030'}));for(let k=0;k<5;k++){x.fillStyle='rgba(27,16,48,.25)';x.fillRect(-240,60+k*50,480,16);}x.restore();}
+function money(X,Y,s){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle='#d9b45a';x.strokeStyle='#1b1030';x.lineWidth=8;x.beginPath();x.ellipse(0,40,130,120,0,0,7);x.fill();x.stroke();x.fillRect(-40,-90,80,50);x.strokeRect(-40,-90,80,50);T.text('₣',0,50,{size:110,color:'#1b1030'});x.restore();}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);let i=MAP[seg0(t)];if(i===3&&t>=P.tons-1.2)i=4;
+ x.save();T.camera(t,[[K.sold1,0.08],[K.sold2,0.1],[K.b2,0.05],[K.tons,0.08],[K.train,0.06],[K.police,0.08],[K.b8,0.06]],[[K.sold2,0.4,10],[K.police,0.5,8]]);
+ if(i===0){bg('#ff9a6b','#ffd6a0');x.fillStyle='#e9b57a';x.fillRect(0,1560,1080,360);tower(540,1560,1.0,'#6b4a2a');
+  stamp('ПРОДАНО',540,820,K.sold1,t,-0.12);stamp('ПРОДАНО ×2',540,1080,K.sold2,t,0.1);
+  cap('Он продал',250,0,t,{size:80});cap('Эйфелеву башню 🗼',370,0,t,{size:62,color:'#ffd23f'});}
+ else if(i===1){bg('#9aa7b8','#d9d0c0');x.fillStyle='#b8a890';x.fillRect(0,1560,1080,360);tower(540,1560,1.0,'#8a4a2a');
+  for(let k=0;k<14;k++){x.fillStyle='rgba(160,70,30,.7)';x.beginPath();x.arc(420+((k*67)%220),700+k*55,10+(k%3)*5,0,7);x.fill();}
+  if(t>=P.paper)paper(540,1150,0.7+0.05*ease(cl((t-P.paper)/0.4)),['ГАЗЕТА','Башню — разобрать?','ремонт слишком дорог'],-0.05);
+  cap('Париж, 1925',250,SO[1],t,{size:66});}
+ else if(i===2){bg('#3a2a50','#1b1030');x.fillStyle='#4a3a2a';x.fillRect(0,1400,1080,520);
+  lustig(t,330,1420,1.3,{look:[0.6,0],arms:[1.2,0.4]});
+  // printing letterheads
+  for(let k=0;k<4;k++){const a=cl((t-SO[2]-0.8-k*0.4)/0.5);if(a<=0)continue;x.save();x.translate(760+k*20,1150-k*30);x.rotate(0.05*k);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=6;x.fillRect(-150,-200,300,400);x.strokeRect(-150,-200,300,400);T.text('МИНИСТЕРСТВО',0,-150,{size:26,color:'#1b3a8a'});x.fillStyle='#e3263b';x.beginPath();x.arc(80,130,40,0,7);x.fill();x.restore();}
+  cap('аферист Виктор Люстиг',250,SO[2],t,{size:54});cap('фальшивые бланки 📄',350,SO[2]+0.8,t,{size:50,color:'#ffd23f'});}
+ else if(i===3){bg('#5a1a2a','#2a0a14');
+  // chandelier
+  x.save();x.translate(540,520);x.strokeStyle='#ffd23f';x.lineWidth=8;x.beginPath();x.moveTo(0,-200);x.lineTo(0,0);x.stroke();for(let k=-2;k<=2;k++){x.fillStyle='#ffe58a';x.beginPath();x.arc(k*90,40,22+4*Math.sin(t*5+k),0,7);x.fill();}x.restore();
+  x.fillStyle='#6b2a1a';T.rr(120,1300,840,60,20);x.fill();
+  const cols=['#ffb347','#7fd6ff','#9be37f','#ff8fbf','#ffd23f'];cols.forEach((cc,k)=>dealer(t,190+k*175,1300,0.85,cc,{look:[0,-0.3]}));
+  lustig(t,540,1780,1.0,{arms:[3.3,-0.2]});
+  cap('роскошный отель 🏨',250,SO[3],t,{size:58});cap('секретная встреча',350,SO[3]+0.6,t,{size:50,color:'#ffd23f'});}
+ else if(i===4){bg('#2a2a35','#14141c');tower(540,1500,0.75,'#7a7a8a');
+  const tn=t<K.tons?0:Math.round(7000*ease(cl((t-K.tons)/1.0)));if(t>=K.tons){x.save();x.fillStyle='rgba(0,0,0,.6)';T.rr(190,1560,700,170,44);x.fill();x.restore();T.text(tn.toLocaleString('ru-RU')+' тонн',540,1645,{size:76,color:'#ffd23f'});}
+  lustig(t,880,1050,0.9,{look:[-0.8,0],arms:[3.6,0.6]});T.bubble(['🤫 только тихо'],760,640,860,900,t,P.quiet,99,{size:48});
+  cap('«государство продаёт',250,SO[4],t,{size:52});cap('башню на металл»',345,SO[4]+0.3,t,{size:52});}
+ else if(i===5){const tr=t>=K.train;bg(tr?'#8fc7ff':'#5a1a2a',tr?'#e0f2ff':'#2a0a14');
+  if(!tr){dealer(t,320,1500,1.3,'#ffb347',{mood:'happy',arms:[1.0,0.7]});money(600,1300+Math.sin(t*4)*10,1.0);lustig(t,830,1500,1.2,{look:[-0.6,0],arms:[2.4,2.4]});cap('Андре Пуассон платит 💰',250,SO[5],t,{size:54});}
+  else{x.fillStyle='#6a6a7a';x.fillRect(0,1480,1080,30);const X=1300-((t-K.train)*500);x.save();x.translate(X,1380);x.fillStyle='#2f5fc4';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-260,-160,520,220,30);x.fill();x.stroke();T.rr(260,-120,360,180,20);x.fill();x.stroke();x.fillStyle='#fff';x.fillRect(-200,-120,120,90);x.restore();
+   x.save();x.translate(X-140,1300);lustig(t,0,0,0.55,{arms:[3.6,-0.4]});x.restore();for(let k=0;k<4;k++){x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(X+500+k*60,1180-k*40,40+k*10,0,7);x.fill();}
+   cap('в тот же день — из страны 🚂',250,K.train,t,{size:50});}}
+ else if(i===6){bg('#ffb3c1','#ff8fa3');dealer(t,540,1550,1.6,'#ffb347',{mood:'sad',look:[0,0.5],blushA:0.9,arms:[3.9,-0.8]});
+  x.save();x.globalAlpha=0.8;x.strokeStyle='#e3263b';x.lineWidth=16;x.beginPath();x.arc(540,800,120,0,7);x.stroke();x.beginPath();x.moveTo(455,715);x.lineTo(625,885);x.stroke();x.restore();T.text('👮',540,800,{size:120});
+  cap('так стыдно, что',250,SO[6],t,{size:58});cap('в полицию не пошёл',350,SO[6]+0.4,t,{size:58,color:'#ffd23f'});}
+ else if(i===7){const pol=t>=K.police;bg(pol?'#1a1030':'#5a1a2a',pol?'#0a0618':'#2a0a14');
+  if(pol){const fl=Math.floor(t*6)%2;x.save();x.globalAlpha=0.25;x.fillStyle=fl?'#ff2a2a':'#2a5aff';x.fillRect(0,0,1080,1920);x.restore();const run=(t-K.police);lustig(t,640-run*110,1500,1.1,{mood:'shock',look:[-0.9,0],arms:[3.4,-0.6],legPhase:t*14,tilt:-0.12});T.text('🚨',820,1000,{size:140});cap('покупатель пошёл в полицию',250,K.police,t,{size:48,color:'#ff9ad5'});}
+  else{tower(540,1500,0.6,'#7a5a3a');stamp('ПРОДАНО ×2',540,800,SO[7]+0.3,t,0.08);cap('попытка №2',250,SO[7],t,{size:62});}}
+ else if(i===8){bg('#6a6a80','#2a2a35');
+  // capone silhouette (generic gangster) and bars
+  x.fillStyle='#1b1030';x.beginPath();x.ellipse(300,1250,170,230,0,0,7);x.fill();x.fillRect(150,960,300,40);x.fillRect(200,880,200,90);
+  lustig(t,760,1450,1.1,{mood:'smug',look:[-0.6,0]});
+  const b=cl((t-P.jail)/0.6);if(b>0){x.save();x.strokeStyle='#8a94ab';x.lineWidth=26;for(let k=0;k<8;k++){x.beginPath();x.moveTo(90+k*130,-200+b*900);x.lineTo(90+k*130,1920);x.stroke();}x.restore();}
+  cap('обманул даже Аль Капоне',250,SO[8],t,{size:52});if(t>=P.jail)cap('финал — тюрьма ⛓️',350,P.jail,t,{size:56,color:'#ffd23f'});}
+ else{bg('#ff9a6b','#ffd6a0');x.fillStyle='#e9b57a';x.fillRect(0,1560,1080,360);tower(540,1560,1.0,'#6b4a2a');cap('башня до сих пор стоит 🗼',250,SO[9],t,{size:54,color:'#fff'});
+  if(t>=K.cta){x.save();x.globalAlpha=ease(cl((t-K.cta)/0.3))*0.7;x.fillStyle='#050a20';x.fillRect(0,0,1080,1920);x.restore();const sc=0.85+0.15*back((t-K.cta)/0.4,2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-210,940,420,56);x.fill();x.stroke();
+   T.text('А ты бы поверил',0,-110,{size:62,color:'#1b1030'});T.text('«чиновнику» с бланками?',0,-15,{size:50,color:'#2f5fc4'});T.text('пиши в комментариях 👇',0,95,{size:40,font:'M',weight:800,color:'#444'});x.restore();}}
+ x.restore();T.vignette(0.3);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789×₣«»—, '),document.fonts.load('800 40px M','0123456789 '),document.fonts.load(`40px ${T.EMO}`,'🗼📄🏨🤫💰🚂👮🚨⛓️👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
