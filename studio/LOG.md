@@ -43,3 +43,4 @@
 | 2026-12-08 19:51 | toon explainer (winter) | Язык прилипает к железу на морозе | Почему язык прилипает к железу на морозе? | 36s | https://www.instagram.com/reel/DgsST6QORoA/ |
 | 2026-12-08 21:14 | toon fruit drama ep3 (KZ, Google TTS 4 voices) | Алма vs Банан 3-бөлім: немересі | «Кімді таңдайды?» + клиффхэнгер «Әже не дейді?!» | 19s | https://www.instagram.com/reel/Dgsb01ci5cq/ |
 | 2026-12-09 12:13 | — | слот пропущен | — | — | по просьбе Мираса первой выходит «Вода — тарифы» (после голоса и его «да»); telefon_moroz перенесён на 14:47 |
+| 2026-12-09 ~13:20 | blender+lemo+remotion+huashu explainer | Вода — тарифы | «Вода — очень дешёвая»? | 73s | https://www.instagram.com/reel/DguPxXSOV7V/ |
