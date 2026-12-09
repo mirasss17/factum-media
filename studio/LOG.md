@@ -45,3 +45,4 @@
 | 2026-12-09 12:13 | — | слот пропущен | — | — | по просьбе Мираса первой выходит «Вода — тарифы» (после голоса и его «да»); telefon_moroz перенесён на 14:47 |
 | 2026-12-09 ~13:20 | blender+lemo+remotion+huashu explainer | Вода — тарифы | «Вода — очень дешёвая»? | 73s | https://www.instagram.com/reel/DguPxXSOV7V/ |
 | 2026-12-09 14:47 | toon explainer (winter, перенесён с 12:13) | Телефон выключается на морозе | Телефон выключился, хотя было 40%? | 30s | https://www.instagram.com/reel/DguTVQMuhS0/ |
+| 2026-12-09 17:2x | huashu+lemo+remotion quiz (voiced, Google 3.8 Puck) | Спорт: 32 года между зимними золотами | Сколько лет ждали 2-е зимнее золото? А/Б/В | 42.5s | https://www.instagram.com/reel/Dgujyy2SrrT/ |
