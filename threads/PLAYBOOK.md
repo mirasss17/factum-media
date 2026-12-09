@@ -1,7 +1,7 @@
 # Threads @factum.today — PLAYBOOK
 
 Аккаунт: Threads @factum.today, подключён к vidIQ (platformAccountId 29348467858136649, canPublish true).
-Публикация: vidiq_social_post_draft_create (THREADS, publishAt) → показать Мирасу → после его «да» vidiq_social_post_publish. Пачками.
+Публикация: АВТОМАТ. 09.12 Мирас дал постоянное согласие публиковать без согласования. Ежедневная задача trig_014xebn7pdhCzPDqepEqncvu (11:17 Алматы) смотрит аналитику, заполняет пустые слоты остатка дня и следующего дня (draft_create → сразу publish), сохраняет threads/YYYY-MM-DD_auto.md.
 Частота: каждые 40 минут, окно 09:00–00:00 по Алматы (UTC+5). Ночью не постить.
 
 ## Стиль (одобрен Мирасом 09.12)
