@@ -24,7 +24,7 @@ Owner Miras approved: 3 Reels a day, fully automatic, no approval needed. Vary f
 A. **metaphor_dark** — `studio/neuron/dark_stairs.html`. Black void, glossy white capsule figures, one red accent. A vs B, visible progress, moral line at ~55%, fade to black. 11–14 s, no voice.
 B. **metaphor_bright** — `studio/neuron/bright_books.html`, `bright_coins.html`. Saturated gradient, colourful props, crimson counter badge, confetti. 11–14 s.
 C. **transformation** — `studio/neuron/room_build.html` (room that builds itself). Use for "что будет, если…", "до/после", "комната/город/тело через N лет". 12–20 s.
-D. **kinetic quiz / countdown** — new HTML+canvas each time (example: `studio/quiz/doubling_choice.html`): big type, 3 fast beats, answer reveal, "напиши ответ в комментариях". 8–15 s. Strong comment bait.
+D. ~~**kinetic quiz / countdown**~~ RETIRED 09.12 by owner (no answer options) — new HTML+canvas each time (example: `studio/quiz/doubling_choice.html`): big type, 3 fast beats, answer reveal, "напиши ответ в комментариях". 8–15 s. Strong comment bait.
 E. **relatable split-screen** — "Ты в понедельник vs ты в пятницу", "Ожидание vs реальность": top/bottom halves with stickmen. 8–12 s.
 F. **story** — `studio/story2d/` (2D stickman canvas engine; examples: desert survival, night-phone mystery). 30–60 s. NO AI voiceover (see Voice rule) — large on-screen captions + music + SFX.
 Invent new formats too; when one works, add it here.
@@ -104,14 +104,20 @@ What we do now:
 7. Each run takes its slot from `studio/PLAN_<date>.md`; log the foreign analog in the LOG row.
 8. Measure: views at 24 h per reel → keep formats that beat the median ×3, drop the rest. vidIQ analytics costs 5 credits/call (balance 2, refills 08.12) — use when available.
 
+## ⛔ OWNER RULE 09.12 (Мирас): «Делай нормальные темы с хуками, а не вопросы с вариантами ответов»
+- NO quizzes / polls / «А, Б или В» / «ТОЙ или НЕТ» chips on frame 0 or anywhere. Format D (kinetic quiz) is RETIRED.
+- Frame 0 = a hook STATEMENT that hits: shock number, bold claim, conflict, secret, open loop («Казахстан ждал этого 32 года», «20 зарплат за один вечер», «В Германии платят в 5 раз больше — но есть подвох»).
+- Pick real, current, discussable topics (money, life in KZ, news people argue about) — not «who pays / what would you choose» debates.
+- CTA at the end may ask for an opinion in the comments, but never as a list of lettered options.
+
 ## Hooks (rotate types)
-Conflict on frame 0 (A vs B labels visible) · shocking number · direct question to "ты" · "Это одна и та же…" · countdown "3 секунды" · forbidden/secret ("никто не говорит…") · POV · open loop ("в конце поймёшь").
+Shocking number · bold claim · conflict on frame 0 · "Это одна и та же…" · countdown "3 секунды" · forbidden/secret ("никто не говорит…") · POV · open loop ("в конце поймёшь").
 
 ## Topics (Russian-speaking audience, Kazakhstan)
 Money and habits, discipline, phone/scrolling, sleep, procrastination, relationships (light), work vs boss, students and exams, survival stories (real, verified), mysteries, "А что, если…" science, history curiosities, psychology tricks, self-improvement, KZ everyday life (prices in ₸, Astana/Almaty winters) — keep it light.
 
 ## Caption
-Line 1 = hook/aphorism. 2–4 short lines. CTA that triggers comments (answer ДА/НЕТ, pick A or B, tag a friend). 5 hashtags incl. #factum.
+Line 1 = hook/aphorism. 2–4 short lines. CTA that triggers comments (opinion, own experience, tag a friend — NO lettered options). 5 hashtags incl. #factum.
 
 ## Quality gate (all must pass)
 - Frame 0 tells the conflict with sound off in 1 second; nothing important cut by frame edges; safe zone y 220–1500 for text.
