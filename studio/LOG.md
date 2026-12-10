@@ -48,3 +48,4 @@
 | 2026-12-09 17:2x | huashu+lemo+remotion quiz (voiced, Google 3.8 Puck) | Спорт: 32 года между зимними золотами | Сколько лет ждали 2-е зимнее золото? А/Б/В | 42.5s | https://www.instagram.com/reel/Dgujyy2SrrT/ |
 | 2026-12-09 21:13 | — | слот пропущен | — | — | квота Google TTS на сегодня исчерпана (3.8/2.5 = 0, 3.1 = 2); «Той» (переделан без вариантов ответа) и «Свидание» (снят: квиз А/Б/В) ждут решения Мираса; «Куда уехать» — хук переписан на утверждение, голос завтра после 13:00 |
 | 2026-12-09 ~21:50 | lemo+remotion+huashu explainer (Google 2.5 Kore) | Той за 7–10 млн ₸ | 20 зарплат за один вечер | 60s | https://www.instagram.com/reel/DgvCOV9BeJT/ |
+| 2026-12-10 ~13:10 | lemo+remotion+huashu explainer (Google 2.5 Kore) | Тигры снова в Казахстане | «В Казахстане снова бродят тигры. Впервые за ~70 лет» | 42s | https://www.instagram.com/reel/DgwsiGBRjso/ |
