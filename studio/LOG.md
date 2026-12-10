@@ -50,3 +50,4 @@
 | 2026-12-09 ~21:50 | lemo+remotion+huashu explainer (Google 2.5 Kore) | Той за 7–10 млн ₸ | 20 зарплат за один вечер | 60s | https://www.instagram.com/reel/DgvCOV9BeJT/ |
 | 2026-12-10 ~13:10 | lemo+remotion+huashu explainer (Google 2.5 Kore) | Тигры снова в Казахстане | «В Казахстане снова бродят тигры. Впервые за ~70 лет» | 42s | https://www.instagram.com/reel/DgwsiGBRjso/ |
 | 2026-12-10 ~15:15 | story (long) — lemo+remotion+huashu (Google 2.5 Kore) | Пожарный Даурен Тунгатов, Астана 4.12 | «На нём горела форма. А он продолжал тушить» | 54s | https://www.instagram.com/reel/Dgw6bKPMKEa/ |
+| 2026-12-10 17:14 | lemo+remotion+huashu explainer (Google 3.8 Charon) | Футбол: деньги, кланы, инфраструктура | «Деньги на еду футболистов похищали. Это не слухи — это Генпрокуратура» | 61s | https://www.instagram.com/reel/DgxIOwazR0L/ (в опубликованной подписи источник матчей ошибочно назван «ЧМ-2026 отбор» — в репо исправлено) |
