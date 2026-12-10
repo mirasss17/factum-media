@@ -31,6 +31,11 @@ Invent new formats too; when one works, add it here.
 
 Mechanics you can change inside templates: labels, moral line, colours, props (books/coins/blocks), counters, camera path, confetti, durations. The A-vs-B climb is only one mechanic — also try: pushing a boulder, filling a jar, a crowd walking one way, a bar chart growing, two paths splitting, a timer race.
 
+## Market research (10.12.2026, web data)
+- December: year-in-review / "итоги года", holiday edits, light shareable content; people scroll relaxed → saves/shares on "plan your 2027" content (выходные 2027, события 2027 — в тему).
+- 2026 formats rising: dramatic reveal transitions (replays), multi-character debate, "Netflix documentary" interview style, sketch→reality transitions, "real or AI?" checks (наш тигр-ролик: ИИ-фейки про тигров — ровно этот концепт, пересобран под KZ).
+- Hook in first 2 s still decisive; lo-fi/raw > overproduced. Sources: later.com reels trends (Oct 2026), vaizle, blog.mean.ceo (Dec 2026), vc.ru.
+
 ## Market research (05.12.2026, web data)
 - Most-viewed Reels: short, faceless-friendly, list-based or "wait for it", under 15 s, built for rewatches. Before/after under 20 s also strong.
 - Faceless performs on par with face-on-camera on Instagram; breakouts most often in MONEY, fitness, lifestyle. Best hook type: shock statement.
