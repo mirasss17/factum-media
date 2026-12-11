@@ -56,3 +56,4 @@
 | 2026-12-11 ~13:35 | lemo+remotion+huashu explainer (Google 3.1 Kore) | Два МРП с 2027 | «Штрафы вырастут, а детские пособия — нет» | 52s | https://www.instagram.com/reel/DgzQ55RADI_/ |
 | 2026-12-11 ~15:00 | story (long) — lemo+remotion+huashu (Google 2.5 Kore) | Starlink в степи: спасение в Акмолинской обл. | «В степи — ни одной палки связи. Но людей нашли» | 51s | https://www.instagram.com/reel/DgzqoXhgrgT/ (публикация задержалась из‑за перезапуска воркера) |
 | 2026-12-11 ~17:45 | lemo+remotion+huashu explainer (Google 3.8 Charon) | Куда уехать: зарплаты vs расходы | «Платят в 5 раз больше. Но…» | 82s | https://www.instagram.com/reel/DgztUn9TTqP/ |
+| 2026-12-11 19:52 | lemo+remotion+huashu explainer (Google 3.1 Puck) | LRT в Алматы: маршрут, скорость, деньги, сроки | «По Толе би поедет поезд — мимо пробок» | 47s | https://www.instagram.com/reel/Dgz_ak4BalJ/ |
