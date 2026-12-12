@@ -1,0 +1,141 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Стефан Мандел: 14 джекпотов по математике. Shots keyed to SH (sentence starts).
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;
+const B=SH;
+// shot list: [start time, id]
+const SHOTS=[[0,'machine'],[B.b1[1],'legal'],[B.b2[0],'desk'],[B.b2[0]+3.6,'grid'],[B.b2[1],'scale'],[B.b3[0],'romania'],[B.b3[1],'australia'],
+ [B.b4[0],'virginia'],[B.b4[1],'combos'],[B.b4[2],'jackpot'],[B.b5[0],'crowd'],[B.b5[1],'run'],[B.b5[2],'progress'],[B.b5[3],'freeze'],
+ [B.b6[0],'draw'],[B.b6[1],'win'],[B.b6[2],'fbi'],[B.b6[3],'rules'],[B.b7[0],'island'],[B.b7[1],'math'],[B.b7[2],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0],i=0;for(let j=0;j<SHOTS.length;j++)if(t>=SHOTS[j][0]-0.05){s=SHOTS[j];i=j;}return [s[1],t-s[0],i];}
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||58,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:o.static});}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function floor(col,Y=1560){x.fillStyle=col;x.fillRect(0,Y,1080,1920-Y);}
+function mandel(t,X,Y,s,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col:'#5fd1b8',w:105,h:120,mood:'happy',blink:T.blink(t,2),eye:28,arms:[2.4,0.7],armLen:80,handCol:'#fff',
+ acc:(cy,W,H)=>{const fy=cy-H*0.15;x.strokeStyle='#1b1030';x.lineWidth=7;for(const d of[-1,1]){x.beginPath();x.arc(d*27,fy,25,0,7);x.stroke();}x.beginPath();x.moveTo(-3,fy);x.lineTo(3,fy);x.stroke();
+  x.fillStyle='#e3263b';x.beginPath();x.moveTo(0,cy+H*0.45);x.lineTo(-16,cy+H*0.62);x.lineTo(0,cy+H*0.95);x.lineTo(16,cy+H*0.62);x.closePath();x.fill();x.stroke();}},o));}
+function person(t,X,Y,s,col,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col,w:90,h:100,mood:'happy',blink:T.blink(t,X*0.013),eye:24,arms:[2.4,0.7],armLen:65,handCol:'#fff'},o));}
+function ticket(X,Y,s,rot=0,col='#fff7d6'){x.save();x.translate(X,Y);x.rotate(rot);x.scale(s,s);x.fillStyle=col;x.strokeStyle='#1b1030';x.lineWidth=6;T.rr(-90,-55,180,110,14);x.fill();x.stroke();
+ x.fillStyle='#e3263b';x.fillRect(-90,-55,40,110);for(let r=0;r<2;r++)for(let k=0;k<3;k++){x.fillStyle='#1b1030';x.beginPath();x.arc(-10+k*36,-18+r*36,9,0,7);x.fill();}x.restore();}
+function ball(X,Y,r,col,lab){x.save();x.beginPath();x.arc(X,Y,r,0,7);T.shade(X,Y,r,col);x.fillStyle='#fff';x.beginPath();x.arc(X,Y,r*0.55,0,7);x.fill();if(lab)T.text(lab,X,Y+2,{size:r*0.6,color:'#1b1030',font:'U9'});x.restore();}
+function bag(X,Y,s,lab){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle='#7dd36b';x.strokeStyle='#1b1030';x.lineWidth=8;x.beginPath();x.ellipse(0,40,150,140,0,0,7);x.fill();x.stroke();x.fillRect(-45,-110,90,60);x.strokeRect(-45,-110,90,60);
+ x.beginPath();x.moveTo(-60,-110);x.lineTo(60,-110);x.stroke();T.text(lab||'$',0,55,{size:120,color:'#1b1030'});x.restore();}
+function clock(X,Y,r,frac){x.save();x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.stroke();x.fillStyle='#ff4d6d';x.beginPath();x.moveTo(X,Y);x.arc(X,Y,r*0.85,-Math.PI/2,-Math.PI/2+frac*Math.PI*2);x.closePath();x.fill();
+ x.strokeStyle='#1b1030';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(X,Y);const a=-Math.PI/2+frac*Math.PI*2;x.lineTo(X+Math.cos(a)*r*0.7,Y+Math.sin(a)*r*0.7);x.stroke();x.restore();}
+function stamp(s,X,Y,t0,t,rot,col='#e3263b',sz=86){if(t<t0)return;const p=back(cl((t-t0)/0.3),2.5);x.save();x.translate(X,Y);x.rotate(rot);x.scale(2-p,2-p);x.globalAlpha=cl((t-t0)/0.15);x.strokeStyle=col;x.lineWidth=14;
+ x.font=`900 ${sz}px U9`;const w=x.measureText(s).width+80;T.rr(-w/2,-80,w,160,20);x.stroke();T.text(s,0,4,{size:sz,color:col});x.restore();}
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ');
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt,si]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.05]),[[B.b5[3],0.4,10],[B.b6[1],0.5,12]]);
+ if(id==='machine'){bg('#3b1d7a','#14082e');floor('#2a1450');
+  // glass drum with bouncing balls
+  x.save();x.fillStyle='rgba(255,255,255,.12)';x.strokeStyle='#cfe3ff';x.lineWidth=10;x.beginPath();x.arc(540,980,300,0,7);x.fill();x.stroke();x.clip();
+  const cols=['#ff4d6d','#ffd23f','#3ff0a0','#4fd8ff','#b388ff','#ff9f43'];for(let k=0;k<14;k++){const r=T.rnd(k+1);const ph=r()*6;ball(540+Math.sin(t*3+ph)*220*r(),980+Math.cos(t*2.3+ph*2)*220*r(),46,cols[k%6],'');}x.restore();
+  x.fillStyle='#ffd23f';x.fillRect(470,1280,140,280);x.strokeStyle='#1b1030';x.lineWidth=8;x.strokeRect(470,1280,140,280);
+  mandel(t,860,1620,1.0,{arms:[3.8,-0.6],look:[-0.6,-0.4],talk:T.talk(t,[[0.4,3.2]])*0.3});
+  cap('Он выиграл в лотерею',250,0,t,{size:62,static:true});
+  T.sticker('14 раз',540,380,120,0,t,{color:'#ffd23f',static:true});}
+ else if(id==='legal'){bg('#1d5c4a','#0b2a22');floor('#123d30');
+  // law book
+  x.save();x.translate(540,980);x.rotate(-0.06);x.fillStyle='#7a3b1d';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-260,-330,520,660,26);x.fill();x.stroke();x.fillStyle='#f4ecd8';x.fillRect(-230,-300,40,600);
+  T.text('ЗАКОН',30,-120,{size:90,color:'#ffd23f'});T.text('§',30,60,{size:200,color:'#ffd23f'});x.restore();
+  stamp('ЗАКОННО ✓',540,1420,0.35,lt,-0.1,'#3ff0a0',80);
+  cap('и всё — по закону',300,0,lt,{size:66,static:true});}
+ else if(id==='desk'){bg('#ffb36b','#ffe0b0');floor('#c98a4a',1450);
+  x.fillStyle='#8a5a2a';x.fillRect(120,1380,840,70);x.strokeStyle='#1b1030';x.lineWidth=8;x.strokeRect(120,1380,840,70);
+  mandel(t,540,1380,1.5,{arms:[1.0,2.2],look:[0.3,0.4],talk:T.talk(lt,[[0,3.5]]),mood:'happy'});
+  // notebook with formulas
+  x.save();x.translate(780,1300);x.rotate(0.1);x.fillStyle='#fff';x.strokeRect(-130,-80,260,160);x.fillRect(-130,-80,260,160);x.strokeRect(-130,-80,260,160);T.text('C(n,k)',0,0,{size:40,color:'#1b3a8a',font:'M',weight:800});x.restore();
+  cap('Стефан Мандел',250,0,lt,{size:70});cap('экономист из Румынии',345,0.3,lt,{size:52,color:'#fff'});}
+ else if(id==='grid'){bg('#203a8a','#0c1640');
+  const N=Math.floor(ease(cl(lt/3.2))*48);for(let k=0;k<48;k++){const r=Math.floor(k/6),q=k%6;if(k>=N)continue;ticket(170+q*148,560+r*120,0.72,0,k===N-1?'#ffd23f':'#fff7d6');}
+  cap('комбинаций —',250,0,lt,{size:66});cap('конечное число',350,0.25,lt,{size:66,color:'#ffd23f'});}
+ else if(id==='scale'){bg('#4a1d6a','#1d0b33');
+  const tilt=-0.22*ease(cl((lt-0.8)/1.2));x.save();x.translate(540,900);x.fillStyle='#ffd23f';x.fillRect(-14,0,28,620);x.strokeStyle='#1b1030';x.lineWidth=6;x.strokeRect(-14,0,28,620);x.rotate(tilt);x.fillRect(-400,-14,800,28);x.strokeRect(-400,-14,800,28);x.restore();
+  const yl=900+Math.sin(tilt)*-380,yr=900+Math.sin(tilt)*380;
+  for(let k=0;k<6;k++)ticket(160+(k%3)*80,yl+80-Math.floor(k/3)*60,0.55,0.1*k);bag(920,yr-30,0.85,'$$$');
+  T.text('все билеты',230,yl+220,{size:40,sticker:true,color:'#fff'});T.text('джекпот',920,yr+170,{size:40,sticker:true,color:'#7dd36b'});
+  cap('джекпот больше,',250,0,lt,{size:60});cap('чем стоят все билеты?',345,0.3,lt,{size:52,color:'#ffd23f'});
+  if(lt>2.4)stamp('КУПИ ВСЕ',540,1650,2.4,lt,0.06,'#ffd23f',90);}
+ else if(id==='romania'){bg('#2b5fc4','#f2d14a');floor('#c7384a',1640);
+  mandel(t,380+lt*40,1640,1.15,{arms:[3.6,0.9],mood:'happy',legPhase:t*8});
+  // suitcase
+  x.save();x.translate(560+lt*40,1600);x.fillStyle='#8a5a2a';x.strokeStyle='#1b1030';x.lineWidth=8;T.rr(-80,-110,160,110,16);x.fill();x.stroke();x.restore();
+  T.text('✈️',-150+lt*380,620-lt*60,{size:200});ball(820,1050,90,'#ffd23f','1');cap('первый джекпот — в Румынии',260,0,lt,{size:48});cap('и уехал ✈️',350,0.4,lt,{size:58,color:'#fff'});}
+ else if(id==='australia'){bg('#ff8a3d','#ffd27a');floor('#c45a1a',1600);x.fillStyle='#fff3a0';x.beginPath();x.arc(840,520,110,0,7);x.fill();
+  const cols=['#ff9fd1','#9fd3ff','#b6f09a','#ffd23f','#c3a6ff'];for(let k=0;k<5;k++)person(t,150+k*90,1600-(k%2)*30,0.65,cols[k],{look:[0.6,0]});
+  mandel(t,780,1600,1.1,{arms:[3.9,-0.8],mood:'happy'});
+  const n=Math.min(13,2+Math.floor(lt*3));for(let k=0;k<n-1;k++){const a=k/12*Math.PI*1.2+Math.PI*1.4;ball(780+Math.cos(a)*300,1180+Math.sin(a)*260,38,['#ff4d6d','#3ff0a0','#4fd8ff'][k%3],'★');}
+  cap('Австралия: инвесторы',250,0,lt,{size:56});T.sticker('джекпот №'+n,540,360,66,0,lt,{color:'#ffd23f',static:true});}
+ else if(id==='virginia'){bg('#1b2a6b','#0a1230');floor('#2a3a7a',1580);
+  x.save();x.translate(540,900);x.rotate(-0.04);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-400,-230,800,460,40);x.fill();x.stroke();x.fillStyle='#e3263b';T.rr(-400,-230,800,120,40);x.fill();x.fillRect(-400,-150,800,40);
+  T.text('VIRGINIA LOTTO',0,-170,{size:58,color:'#fff'});T.text('6 из 44',0,30,{size:140,color:'#1b2a6b'});T.text('США · 1992',0,160,{size:44,color:'#555',font:'M',weight:800});x.restore();
+  mandel(t,860,1580,0.9,{look:[-0.7,-0.6],mood:'smug',arms:[3.9,0.6]});
+  cap('идеальная цель',300,0,lt,{size:70,color:'#ffd23f'});}
+ else if(id==='combos'){bg('#0c3b5a','#06182a');
+  const v=7059052*ease(cl(lt/1.8));x.fillStyle='rgba(255,255,255,.08)';for(let k=0;k<160;k++){const r=T.rnd(k);ticket(r()*1080,(r()*1920+lt*80*(1+r()))%1920,0.4,r());}
+  x.save();x.fillStyle='rgba(6,24,42,.85)';T.rr(90,780,900,330,50);x.fill();x.restore();
+  T.text(fmt(v),540,900,{size:120,color:'#4fd8ff',sticker:true});T.text('комбинаций',540,1030,{size:60,color:'#fff',sticker:true});
+  cap('всего',300,0,lt,{size:72});}
+ else if(id==='jackpot'){bg('#1d6a3a','#0a2a16');
+  for(let k=0;k<40;k++){const r=T.rnd(k+50);const y=((r()*1920)+lt*(400+r()*400))%1920;x.save();x.translate(r()*1080,y);x.rotate(lt*3+k);x.fillStyle='#9be37f';x.strokeStyle='#1b1030';x.lineWidth=4;x.fillRect(-50,-24,100,48);x.strokeRect(-50,-24,100,48);T.text('$',0,2,{size:30,color:'#1b1030'});x.restore();}
+  bag(540,1100,1.4+0.05*Math.sin(t*6),'$');
+  T.text('$'+fmt(27000000*ease(cl(lt/1.6))),540,620,{size:110,color:'#ffd23f',sticker:true});
+  cap('а джекпот',300,0,lt,{size:66});}
+ else if(id==='crowd'){bg('#5a2a8a','#24104a');floor('#3a1a5a',1500);
+  const cols=['#ff9fd1','#9fd3ff','#b6f09a','#ffd23f','#c3a6ff','#ffb36b'];for(let r=0;r<3;r++)for(let k=0;k<7;k++)person(t,90+k*150+(r%2)*60,1150+r*170,0.55+r*0.12,cols[(k+r)%6],{look:[0,-0.3],talk:0});
+  T.text(fmt(2500*ease(cl(lt/1.2))),540,640,{size:150,color:'#ffd23f',sticker:true});cap('инвесторов',780,0.2,lt,{size:70});}
+ else if(id==='run'){bg('#ff6b6b','#ffb36b');floor('#c84a3a',1600);
+  for(let k=0;k<4;k++){const X=((lt*420+k*300)%1500)-200;person(t,X,1600-(k%2)*40,0.8,['#9fd3ff','#ffd23f','#b6f09a','#c3a6ff'][k],{legPhase:t*14+k,arms:[3.6,-0.3],mood:'shock'});for(let q=0;q<3;q++)ticket(X+60,1350-(k%2)*40-q*28,0.35,0.2);}
+  clock(860,620,140,cl(lt/3));cap('сутками скупали билеты',300,0,lt,{size:54});}
+ else if(id==='progress'){bg('#2a1050','#12062a');
+  const p=ease(cl(lt/3.2))*0.78;x.fillStyle='rgba(255,255,255,.15)';T.rr(110,920,860,120,60);x.fill();x.fillStyle=p>0.7?'#ffd23f':'#3ff0a0';T.rr(110,920,Math.max(120,860*p),120,60);x.fill();
+  x.strokeStyle='#fff';x.lineWidth=8;x.setLineDash([16,14]);x.beginPath();x.moveTo(970,880);x.lineTo(970,1080);x.stroke();x.setLineDash([]);
+  T.text(fmt(7059052*p)+' / 7 059 052',540,1140,{size:46,color:'#fff',font:'M',weight:800});T.text('100%',940,840,{size:36,color:'#fff',font:'M',weight:800});
+  clock(540,560,150,0.7+0.3*cl(lt/3.2));if(lt>3.0)stamp('ВРЕМЯ ВЫШЛО',540,1450,3.0,lt,-0.08,'#ff4d6d',70);
+  cap('успели чуть больше 5 млн',300,0,lt,{size:50});}
+ else if(id==='freeze'){bg('#0a0618','#000');T.vignette(0.6);
+  ball(540,880,200,'#ffd23f','?');T.text('Хватит ли?',540,1300,{size:110,color:'#fff',sticker:true});}
+ else if(id==='draw'){bg('#3b1d7a','#14082e');x.save();x.fillStyle='rgba(255,255,255,.12)';x.strokeStyle='#cfe3ff';x.lineWidth=10;x.beginPath();x.arc(540,760,260,0,7);x.fill();x.stroke();x.clip();for(let k=0;k<12;k++){const r=T.rnd(k+20);ball(540+Math.sin(t*4+k)*190*r(),760+Math.cos(t*3+k*2)*190*r(),44,['#ff4d6d','#ffd23f','#3ff0a0','#4fd8ff'][k%4],'');}x.restore();
+  for(let k=0;k<6;k++){const a=cl((lt-k*0.14)/0.3);if(a<=0)continue;ball(140+k*160,1300-60*Math.sin(a*Math.PI),66,['#ff4d6d','#ffd23f','#3ff0a0','#4fd8ff','#b388ff','#ff9f43'][k],'★');}
+  cap('розыгрыш',300,0,lt,{size:70});}
+ else if(id==='win'){bg('#ffd23f','#ff9f43');
+  ticket(540,860,3.2,-0.06,'#fff7d6');stamp('ДЖЕКПОТ!',540,1280,0.15,lt,0.08,'#e3263b',100);
+  mandel(t,540,1800,1.1,{mood:'happy',arms:[3.9,-0.8],talk:0.6});T.confetti(t,B.b6[1],7,120);
+  cap('Хватило!',300,0,lt,{size:90,color:'#fff'});}
+ else if(id==='fbi'){bg('#1d2a3a','#0a1018');floor('#2a3a4a',1550);
+  mandel(t,540,1550,1.3,{mood:'smug',look:[0.4,-0.3]});
+  const mx=540+Math.sin(lt*1.6)*220;x.save();x.strokeStyle='#1b1030';x.lineWidth=26;x.lineCap='round';x.beginPath();x.moveTo(mx+120,900);x.lineTo(mx+220,1000);x.stroke();x.fillStyle='rgba(180,220,255,.3)';x.strokeStyle='#8a94ab';x.lineWidth=18;x.beginPath();x.arc(mx,780,160,0,7);x.fill();x.stroke();x.restore();
+  T.text('ФБР',540,520,{size:110,color:'#4fd8ff',sticker:true});if(lt>1.4)stamp('НАРУШЕНИЙ НЕТ',540,1720,1.4,lt,-0.05,'#3ff0a0',64);}
+ else if(id==='rules'){bg('#6a1d2a','#2a0a10');
+  x.save();x.translate(540,960);x.rotate(0.04);x.fillStyle='#f4ecd8';x.strokeStyle='#1b1030';x.lineWidth=10;x.fillRect(-320,-420,640,840);x.strokeRect(-320,-420,640,840);
+  T.text('ПРАВИЛА',0,-330,{size:70,color:'#1b1030'});for(let k=0;k<6;k++){x.fillStyle='rgba(27,16,48,.3)';x.fillRect(-250,-220+k*90,500,22);}
+  const w=ease(cl((lt-0.4)/0.8));x.strokeStyle='#e3263b';x.lineWidth=16;x.beginPath();x.moveTo(-260,-130);x.lineTo(-260+520*w,-130);x.stroke();x.beginPath();x.moveTo(-260,50);x.lineTo(-260+520*w,50);x.stroke();x.restore();
+  stamp('НОВЫЕ',700,1480,1.3,lt,0.15,'#e3263b',80);cap('Вирджиния',250,0,lt,{size:64});cap('поменяла правила',345,0.2,lt,{size:60,color:'#ffd23f'});}
+ else if(id==='island'){bg('#3fc7ff','#bff0ff');x.fillStyle='#1e8fd0';x.fillRect(0,1350,1080,570);
+  x.fillStyle='#ffe08a';x.beginPath();x.ellipse(540,1420,420,110,0,0,7);x.fill();
+  x.strokeStyle='#8a5a2a';x.lineWidth=26;x.beginPath();x.moveTo(260,1400);x.quadraticCurveTo(230,1100,300,900);x.stroke();
+  for(let k=0;k<5;k++){x.save();x.translate(300,900);x.rotate(-2.6+k*0.6+Math.sin(t*1.5+k)*0.05);x.fillStyle='#3fae4a';x.beginPath();x.ellipse(110,0,120,30,0,0,7);x.fill();x.restore();}
+  mandel(t,640,1420,1.0,{mood:'sleepy',arms:[3.6,-0.4],look:[0,0]});
+  cap('14 джекпотов —',260,0,lt,{size:66});cap('и ни капли удачи',360,0.3,lt,{size:62,color:'#ffd23f'});}
+ else if(id==='math'){bg('#1d0b3d','#0a0418');
+  const syms=['+','−','×','÷','=','∑','%','7','4','6'];for(let k=0;k<26;k++){const r=T.rnd(k+3);T.text(syms[k%10],r()*1080,(r()*1920+lt*120)%1920,{size:60+r()*80,color:'rgba(255,255,255,.18)'});}
+  T.text('только',540,820,{size:90,color:'#fff',sticker:true});T.text('математика',540,960,{size:110,color:'#ffd23f',sticker:true});}
+ else {bg('#3b1d7a','#14082e');T.sparkles(t,30,4,'#ffd23f');
+  const sc=0.85+0.15*back(lt/0.4,2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-230,940,460,56);x.fill();x.stroke();
+  T.text('А ты бы вложился',0,-120,{size:62,color:'#1b1030'});T.text('в такую схему?',0,-20,{size:62,color:'#5a2ad0'});T.text('пиши в комментариях 👇',0,100,{size:42,font:'M',weight:800,color:'#444'});x.restore();
+  mandel(t,540,1700,0.9,{mood:'happy',arms:[3.9,0.4]});}
+ x.restore();T.vignette(0.28);T.grain(t,0.03);
+};
+function mono_sm(s,Y){T.text(s,540,Y,{size:30,font:'M',weight:800,color:'rgba(255,255,255,.75)'});}
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789×$«»—, ?!№✓'),document.fonts.load('800 40px M','0123456789 '),document.fonts.load(`40px ${T.EMO}`,'✈️👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
