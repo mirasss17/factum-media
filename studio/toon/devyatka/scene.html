@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+
+// Почему цены заканчиваются на 9 — toon explainer
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;const B=SH;
+const SHOTS=[[0,'hook'],[B.b1[1],'brain'],[B.b2[0],'read'],[B.b2[1],'first'],[B.b3[0],'feel'],[B.b3[1],'almost'],[B.b3[2],'term'],
+ [B.b4[0],'lab'],[B.b4[1],'sales'],[B.b5[0],'sale'],[B.b5[1],'nosale'],[B.b6[0],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.05)s=q;return [s[1],t-s[0]];}
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||60,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:o.static});}
+function mono(s,Y,col='#fff'){T.text(s,540,Y,{size:34,font:'M',weight:800,color:col});}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function shop(t){bg('#ff7a59','#ffb36b');x.save();x.globalAlpha=0.35;for(let r=0;r<4;r++){x.fillStyle='#7a2a1a';x.fillRect(0,520+r*300,1080,22);
+ for(let k=0;k<7;k++){const q=T.rnd(r*10+k+1);const cols=['#ffd23f','#4fd8ff','#7be07b','#ff4f8b','#fff'];x.fillStyle=cols[Math.floor(q()*5)];T.rr(30+k*150,520+r*300-90-q()*60,110,90+q()*60,16);x.fill();}}x.restore();
+ x.fillStyle='#5a2418';x.fillRect(0,1700,1080,220);}
+function tag(X,Y,s,txt,rot=0,o={}){x.save();x.translate(X,Y);x.rotate(rot);x.scale(s,s);x.fillStyle=o.col||'#fff3c4';x.strokeStyle='#1b1030';x.lineWidth=10;
+ x.beginPath();x.moveTo(-300,-130);x.lineTo(240,-130);x.lineTo(330,0);x.lineTo(240,130);x.lineTo(-300,130);x.closePath();x.fill();x.stroke();
+ x.fillStyle='#1b1030';x.beginPath();x.arc(250,0,20,0,7);x.fill();x.restore();
+ x.save();x.translate(X,Y);x.rotate(rot);x.scale(s,s);
+ if(o.split){const p=o.split;x.font='900 110px U9';const w=x.measureText(txt).width;let xx=-60-w/2;for(let i=0;i<txt.length;i++){const ch=txt[i],cw=x.measureText(ch).width;
+   const a=i===0?1:(1-p*0.8);x.globalAlpha=a;T.text(ch,xx+cw/2,10,{size:110,color:i===0?'#e3263b':'#1b1030'});xx+=cw;}x.globalAlpha=1;}
+ else T.text(txt,-60,10,{size:o.size||110,color:o.tcol||'#1b1030'});
+ x.restore();}
+function guy(t,X,Y,s,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col:'#6bc4ff',w:100,h:115,mood:'happy',blink:T.blink(t,1),eye:28,arms:[2.4,0.7],armLen:85,handCol:'#2a4ab0',
+ acc:(cy,W,H)=>{x.fillStyle='#ffd23f';x.strokeStyle='#1b1030';x.lineWidth=7;x.beginPath();x.moveTo(-W*0.7,cy+H*0.2);x.lineTo(W*0.7,cy+H*0.2);x.lineTo(W*0.55,cy+H*0.75);x.lineTo(-W*0.55,cy+H*0.75);x.closePath();x.fill();x.stroke();}},o));}
+function brain(t,X,Y,s,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col:'#ff9ec7',w:130,h:105,mood:'smug',blink:T.blink(t,2),eye:26,arms:[2.6,0.6],armLen:70,handCol:'#d65c94',
+ acc:(cy,W,H)=>{x.strokeStyle='#d65c94';x.lineWidth=7;x.lineCap='round';for(let k=0;k<5;k++){x.beginPath();x.arc(-W*0.6+k*W*0.3,cy-H*0.55,W*0.16,Math.PI,Math.PI*1.9);x.stroke();}}},o));}
+function prof(t,X,Y,s,col,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col,w:95,h:110,mood:'happy',blink:T.blink(t,3),eye:24,arms:[2.2,0.9],armLen:80,handCol:'#333',
+ acc:(cy,W,H)=>{x.strokeStyle='#1b1030';x.lineWidth=6;for(const e of[-1,1]){x.beginPath();x.arc(e*W*0.32,cy-H*0.25,W*0.24,0,7);x.stroke();}x.beginPath();x.moveTo(-W*0.08,cy-H*0.25);x.lineTo(W*0.08,cy-H*0.25);x.stroke();}},o));}
+function stamp(s,X,Y,t0,t,rot,col='#e3263b',sz=80){if(t<t0)return;const p=back(cl((t-t0)/0.3),2.5);x.save();x.translate(X,Y);x.rotate(rot);x.scale(2-p,2-p);x.globalAlpha=cl((t-t0)/0.15);x.strokeStyle=col;x.lineWidth=14;x.font=`900 ${sz}px U9`;const w=x.measureText(s).width+80;T.rr(-w/2,-75,w,150,20);x.fillStyle='rgba(255,255,255,.9)';x.fill();x.stroke();T.text(s,0,4,{size:sz,color:col});x.restore();}
+function bubble(X,Y,w,h,txt,sz,col='#1b1030'){x.save();x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=8;T.rr(X-w/2,Y-h/2,w,h,50);x.fill();x.stroke();
+ for(const [dx,dy,r] of[[ -w*0.25,h*0.62,26],[-w*0.33,h*0.85,16]]){x.beginPath();x.arc(X+dx,Y+dy,r,0,7);x.fill();x.stroke();}T.text(txt,X,Y+6,{size:sz,color:col});x.restore();}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.05]),[[B.b3[2],0.4,10],[B.b5[1],0.4,8]]);
+ if(id==='hook'){shop(t);const sw=Math.sin(t*2.2)*0.06;tag(540,1000,1.25,'9 990 ₸',sw);
+  guy(t,320,1620,1.5,{mood:'shock',look:[0.6,-0.8],arms:[3.6,-0.3]});T.text('🤔',820,1450,{size:150});
+  cap('Почему все цены',230,0,t,{size:68,static:true});cap('заканчиваются',330,0,t,{size:68,static:true});cap('на 9?',470,0,t,{size:130,static:true,color:'#ffd23f'});}
+ else if(id==='brain'){bg('#3b1d6e','#1b0d3a');T.sparkles(t,24,3,'#ff9ec7',[100,500,880,900]);brain(t,540,1350,2.0,{mood:lt<1.2?'happy':'smug',look:[Math.sin(t*2)*0.5,0]});
+  cap('Это не случайность',260,0,lt,{size:70});cap('это работает на твой мозг 🧠',380,B.b1[2]-B.b1[1],lt,{size:52,color:'#ff9ec7'});}
+ else if(id==='read'){bg('#14324f','#0a1a2c');const s='9 990';const p=cl(lt/2.4);x.font='900 220px U9';const w=x.measureText(s).width;let xx=540-w/2;
+  for(let i=0;i<s.length;i++){const cw=x.measureText(s[i]).width;const on=p*s.length>i;x.globalAlpha=on?1:0.15;T.text(s[i],xx+cw/2,1000,{size:220,color:'#fff'});xx+=cw;}x.globalAlpha=1;
+  const ex=540-w/2+p*w;T.text('👁',ex,760,{size:120});x.strokeStyle='#ffd23f';x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(540-w/2,1150);x.lineTo(ex,1150);x.stroke();
+  x.fillStyle='#ffd23f';x.beginPath();x.moveTo(ex+30,1150);x.lineTo(ex-10,1125);x.lineTo(ex-10,1175);x.fill();
+  cap('Читаем слева направо',260,0,lt,{size:66});cap('→ → →',1350,0.4,lt,{size:80,color:'#ffd23f'});}
+ else if(id==='first'){shop(t);tag(540,1000,1.25,'9 990',0,{split:ease(cl(lt/0.8))});brain(t,240,1600,0.9,{mood:'smug',look:[0.6,-0.6]});
+  cap('Мозг смотрит',260,0,lt,{size:70});cap('на ПЕРВУЮ цифру',380,0.2,lt,{size:70,color:'#e3263b'});cap('⚡ ещё не дочитав',1320,0.8,lt,{size:54,color:'#fff'});}
+ else if(id==='feel'){shop(t);tag(380,760,0.75,'9 990 ₸',-0.05);brain(t,560,1560,1.4,{mood:'happy',look:[-0.3,-0.8]});
+  if(lt>0.5)bubble(620,1080,560,200,'«9 с чем-то»',64,'#2f5fc4');cap('кажется дешевле',260,0,lt,{size:70,color:'#fff'});}
+ else if(id==='almost'){bg('#1f3a2a','#0d1d14');const g=ease(cl(lt/0.9));
+  for(const [i,lab,v,col] of[[0,'9 990',0.999,'#7be07b'],[1,'10 000',1,'#ffd23f']]){const X=330+i*420,H=900*v*g;x.fillStyle=col;x.strokeStyle='#1b1030';x.lineWidth=8;T.rr(X-130,1600-H,260,H,24);x.fill();x.stroke();T.text(lab,X,1680,{size:62,color:'#fff',sticker:true});}
+  cap('А на деле — почти',260,0,lt,{size:66});cap('10 000',380,0.2,lt,{size:96,color:'#ffd23f'});if(lt>1.0)T.text('разница 10 ₸',540,560,{size:56,color:'#fff',sticker:true});}
+ else if(id==='term'){bg('#ffd23f','#ff9f1c');T.sparkles(t,30,3,'#fff',[100,300,880,1300]);T.text('9',540,1150,{size:620,color:'#e3263b',sticker:true});
+  stamp('ЭФФЕКТ ЛЕВОЙ ЦИФРЫ',540,560,0.1,lt,-0.06,'#1b1030',58);mono('Thomas & Morwitz, 2005',1640,'#1b1030');}
+ else if(id==='lab'){bg('#e8f2ff','#bcd6f0');prof(t,280,1500,1.2,'#ffb36b',{look:[0.5,0]});prof(t,800,1500,1.2,'#a98bff',{look:[-0.5,0],mood:'smug'});
+  for(let k=0;k<3;k++){const p=back(cl((lt-0.4-k*0.35)/0.4),2);if(p<=0)continue;x.save();x.translate(540+(k-1)*250,850);x.scale(p,p);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=8;T.rr(-100,-140,200,280,20);x.fill();x.stroke();
+   T.text(String(k+1),0,-40,{size:90,color:'#2f5fc4'});T.text('🛍',0,70,{size:70});x.restore();}
+  cap('3 эксперимента',260,0,lt,{size:76,color:'#2f5fc4'});cap('на реальных покупателях',370,0.2,lt,{size:52,color:'#ff7a59'});mono('Anderson & Simester, 2003',1760,'#1b1030');}
+ else if(id==='sales'){bg('#e8f2ff','#bcd6f0');const g=ease(cl(lt/1.0));
+  for(let k=0;k<3;k++){const X=210+k*330;x.fillStyle='#9aa7b8';x.strokeStyle='#1b1030';x.lineWidth=6;T.rr(X-110,1500-380*g,90,380*g,14);x.fill();x.stroke();
+   x.fillStyle='#e3263b';T.rr(X+10,1500-560*g,90,560*g,14);x.fill();x.stroke();T.text('…0',X-65,1560,{size:40,color:'#555',sticker:true});T.text('…9',X+55,1560,{size:40,color:'#e3263b',sticker:true});
+   if(lt>1.0+k*0.3)T.text('✅',X,820,{size:90});}
+  cap('Во всех трёх',260,0,lt,{size:76});cap('девятка продала больше',370,0.2,lt,{size:56,color:'#e3263b'});mono('Anderson & Simester, 2003',1760,'#1b1030');}
+ else if(id==='sale'){shop(t);const p=ease(cl(lt/0.6));tag(540,1000,1.2,'4 999 ₸',Math.sin(t*2)*0.04);
+  if(lt>0.6){x.save();x.translate(800,720);x.rotate(0.2);x.scale(back(cl((lt-0.6)/0.3),2),back(cl((lt-0.6)/0.3),2));x.fillStyle='#e3263b';x.strokeStyle='#1b1030';x.lineWidth=8;
+   x.beginPath();for(let k=0;k<24;k++){const a=k/24*Math.PI*2,r=k%2?110:150;x.lineTo(Math.cos(a)*r,Math.sin(a)*r);}x.closePath();x.fill();x.stroke();T.text('%',0,10,{size:120,color:'#fff'});x.restore();}
+  guy(t,300,1640,1.1,{mood:'happy',look:[0.6,-0.8],arms:[3.4,-0.4]});cap('9 на конце =',260,0,lt,{size:70});cap('«СКИДКА!»',380,0.2,lt,{size:90,color:'#ffd23f'});}
+ else if(id==='nosale'){shop(t);tag(540,1000,1.2,'4 999 ₸',0);stamp('СКИДКИ НЕТ',540,1000,0.3,lt,-0.12,'#e3263b',90);
+  guy(t,300,1640,1.1,{mood:'sad',look:[0.6,-0.8],arms:[2.6,0.4]});T.sweat(380,1440,t);cap('даже когда',260,0,lt,{size:70});}
+ else {shop(t);
+  const sc=0.85+0.15*back(lt/0.4,2);x.save();x.translate(540,1000);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-230,940,460,56);x.fill();x.stroke();
+  T.text('А ты покупал',0,-120,{size:64,color:'#1b1030'});T.text('из-за девятки?',0,-20,{size:64,color:'#e3263b'});T.text('пиши в комментариях 👇',0,100,{size:42,font:'M',weight:800,color:'#444'});x.restore();
+  guy(t,780,1620,1.0,{mood:'smug',arms:[2.4,0.7]});}
+ x.restore();T.vignette(0.28);T.grain(t,0.03);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−₸%…?!'),document.fonts.load('800 40px M','0123456789 &'),document.fonts.load(`40px ${T.EMO}`,'🤔🧠👁⚡🛍✅👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
