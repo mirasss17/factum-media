@@ -60,3 +60,4 @@
 | 2026-12-11 21:15 | lemo+remotion+huashu explainer (Google 2.5 Puck) | Дофаминовая ёлка — тренд Нового года | «Ёлка «как у бабушки» снова в моде» | 46s | https://www.instagram.com/reel/Dg0IfpWBqc_/ |
 | 2026-12-12 ~12:45 | wrapped-recap (lemo+remotion+huashu, Google 3.1 Kore) | Твой 2026 в деньгах: доллар, инфляция, коммуналка, ставка | «Доллар подешевел, а коммуналка — нет» | 58s | https://www.instagram.com/reel/Dg1xl2LhDo4/ |
 | 2026-12-12 ~17:20 | story (long) — toon.js (Google 3.8 Charon, 7 строк с ремарками) | Стефан Мандел: 14 джекпотов, Вирджиния 1992 | «Он выиграл в лотерею 14 раз. И всё — по закону» | 67s | https://www.instagram.com/reel/Dg2RXKNhC0P/ (публикация задержалась ~2 ч из‑за перезапуска воркера) |
+| 2026-12-12 ~18:00 | toon what-if (Google 3.1 Puck, 6 строк с ремарками) | Кипяток на морозе −30: облако и подвох с ожогами | «Что будет, если выплеснуть кипяток на морозе −30?» | 49s | https://www.instagram.com/reel/Dg2WqL6IEml/ |
