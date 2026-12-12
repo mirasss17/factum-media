@@ -58,3 +58,4 @@
 | 2026-12-11 ~17:45 | lemo+remotion+huashu explainer (Google 3.8 Charon) | Куда уехать: зарплаты vs расходы | «Платят в 5 раз больше. Но…» | 82s | https://www.instagram.com/reel/DgztUn9TTqP/ |
 | 2026-12-11 19:52 | lemo+remotion+huashu explainer (Google 3.1 Puck) | LRT в Алматы: маршрут, скорость, деньги, сроки | «По Толе би поедет поезд — мимо пробок» | 47s | https://www.instagram.com/reel/Dgz_ak4BalJ/ |
 | 2026-12-11 21:15 | lemo+remotion+huashu explainer (Google 2.5 Puck) | Дофаминовая ёлка — тренд Нового года | «Ёлка «как у бабушки» снова в моде» | 46s | https://www.instagram.com/reel/Dg0IfpWBqc_/ |
+| 2026-12-12 ~12:45 | wrapped-recap (lemo+remotion+huashu, Google 3.1 Kore) | Твой 2026 в деньгах: доллар, инфляция, коммуналка, ставка | «Доллар подешевел, а коммуналка — нет» | 58s | https://www.instagram.com/reel/Dg1xl2LhDo4/ |
