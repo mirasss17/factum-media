@@ -1,0 +1,118 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+
+
+// Каспий мелеет — broadcast infographic
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;const [A,Bq,C,D,F]=[SH.b1,SH.b2,SH.b3,SH.b4,SH.b5];
+const SHOTS=[[0,'hook'],[A[1],'level'],[A[2],'record'],[Bq[0],'chart'],[Bq[1],'area'],[Bq[2],'rate'],[C[0],'shelf'],[C[1],'cm2m'],[C[2],'aktau'],[C[2]+5.6,'ne'],
+ [D[0],'why'],[D[1],'evap'],[D[2],'third'],[D[3],'volga'],[F[0],'threats'],[F[1],'aral'],[F[2],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.05)s=q;return [s[1],t-s[0]];}
+const GOLD='#f5c542',RED='#ff3b4f',UZC='#1eb53a',KZC='#00afca',INK='#0a0f1c',MUTE='#8fa3c4';
+const P=(lt,d=0.4,dl=0)=>ease(cl((lt-dl)/d));
+function txt(s,X,Y,o={}){const p=o.p===undefined?1:o.p;if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*40);T.text(s,X,Y,{size:o.size||60,color:o.color||'#fff',font:o.font,weight:o.weight,align:o.align});x.restore();}
+function panel(X,Y,w,h,p=1,col='rgba(255,255,255,.07)',edge='rgba(255,255,255,.18)'){if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*60);x.fillStyle=col;x.strokeStyle=edge;x.lineWidth=3;T.rr(X,Y,w,h,28);x.fill();x.stroke();x.restore();}
+function medal(X,Y,r,col=GOLD,p=1){if(p<=0)return;x.save();x.translate(X,Y);x.scale(p,p);x.fillStyle=RED;x.beginPath();x.moveTo(-r*0.5,-r*2.0);x.lineTo(-r*0.15,-r*0.8);x.lineTo(r*0.15,-r*0.8);x.lineTo(r*0.5,-r*2.0);x.fill();
+ const g=x.createRadialGradient(-r*0.3,-r*0.3,r*0.1,0,0,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=r*0.1;x.stroke();x.restore();}
+const SIL='#c9d3e3',BRZ='#cd7f32';
+function frame(t,tag='ЭКОЛОГИЯ'){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#0d1730');g.addColorStop(1,'#05080f');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.save();x.strokeStyle='rgba(120,160,255,.06)';x.lineWidth=2;for(let k=-20;k<30;k++){x.beginPath();x.moveTo(k*90+(t*20)%90,0);x.lineTo(k*90-600+(t*20)%90,1920);x.stroke();}x.restore();
+ const sw=((t*0.25)%1)*1800-400;const lg=x.createLinearGradient(sw,0,sw+400,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(0.5,'rgba(255,255,255,.04)');lg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=lg;x.fillRect(0,0,1080,1920);
+ x.fillStyle=RED;T.rr(60,70,250,64,12);x.fill();T.text('FACTUM',185,103,{size:34,color:'#fff'});x.fillStyle='rgba(255,255,255,.1)';T.rr(320,70,260,64,12);x.fill();T.text(tag,450,103,{size:30,font:'M',weight:800,color:'#fff'});
+ x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,1800,1080,70);x.fillStyle=RED;x.fillRect(0,1800,12,70);
+ const tk='КАСПИЙ  ·  УРОВЕНЬ МОРЯ ≈ −29 м  ·  РЕКОРДНЫЙ МИНИМУМ  ·  АКТАУ  ·  ДАННЫЕ НАБЛЮДЕНИЙ  ·  ';x.save();x.beginPath();x.rect(12,1800,1068,70);x.clip();x.font='800 32px M, '+T.EMO;const tw=x.measureText(tk).width;const off=(t*120)%tw;for(let k=0;k<3;k++)T.text(tk,40-off+k*tw,1836,{size:32,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.restore();}
+function src(s){T.text(s,540,1750,{size:28,font:'M',weight:800,color:MUTE});}
+function row(Y,flag,name,cols,p,hi){panel(70,Y-70,940,140,p,hi?'rgba(245,197,66,.14)':'rgba(255,255,255,.07)');if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(flag,140,Y,{size:70});T.text(name,210,Y,{size:38,align:'left'});cols.forEach((v,i)=>{T.text(String(v[0]),v[1],Y,{size:v[2]||64,color:v[3]||'#fff'});});x.restore();}
+function vsRow(Y,label,uz,kz,lt,dl){const p=P(lt,0.4,dl);panel(70,Y-110,940,220,p);if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(label,540,Y-60,{size:34,font:'M',weight:800,color:MUTE});T.text('🇰🇿',170,Y+30,{size:76});T.text(String(kz),330,Y+30,{size:96,color:KZC});
+ T.text('🇺🇿',910,Y+30,{size:76});T.text(String(uz),750,Y+30,{size:96,color:UZC});T.text('🥇',540,Y+30,{size:70});x.restore();}
+function bigNum(s,Y,col,lt,dl=0,size=360){const p=back(cl((lt-dl)/0.35),2);if(p<=0)return;x.save();x.translate(540,Y);x.scale(p,p);T.text(s,0,0,{size,color:col});x.restore();}
+function stampT(s,Y,lt,dl,col=RED,size=70){if(lt<dl)return;const p=back(cl((lt-dl)/0.3),2.5);x.save();x.translate(540,Y);x.rotate(-0.04);x.scale(2-p,2-p);x.globalAlpha=cl((lt-dl)/0.15);
+ x.font=`900 ${size}px U9`;const w=x.measureText(s).width+90;x.strokeStyle=col;x.lineWidth=12;T.rr(-w/2,-size*0.95,w,size*1.9,18);x.stroke();T.text(s,0,4,{size,color:col});x.restore();}
+function head(s,Y,lt,col='#fff',size=78,dl=0){txt(s,540,Y,{size,color:col,p:P(lt,0.35,dl)});}
+
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/[ ,]/g,' ');
+function donut(X,Y,R,parts,p,lw=90){let a=-Math.PI/2;for(const [v,col] of parts){const b=a+v*2*Math.PI*p;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.arc(X,Y,R,a,b);x.stroke();a=b;}}
+function coin(X,Y,r,sym='₸'){x.save();const g=x.createRadialGradient(X-r*0.3,Y-r*0.3,r*0.1,X,Y,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,GOLD);x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=r*0.1;x.stroke();T.text(sym,X,Y+2,{size:r*1.1,color:'#7a5a00'});x.restore();}
+
+
+const SEA='#1f7fd6',SEA2='#0b3d7a',LAND='#2a2416';
+const CAS=[[380,520],[560,470],[720,520],[770,600],[700,690],[640,770],[660,880],[700,1000],[690,1120],[720,1250],[700,1380],[600,1440],[500,1420],[470,1300],[500,1180],[470,1060],[430,960],[450,860],[400,760],[330,680],[320,590]];
+function poly(pts,dx=0,dy=0,s=1){x.beginPath();pts.forEach((p,i)=>{const X=540+(p[0]-540)*s+dx,Y=960+(p[1]-960)*s+dy;i?x.lineTo(X,Y):x.moveTo(X,Y);});x.closePath();}
+function caspian(s=1,dy=0,shrink=0){x.save();poly(CAS,0,dy,s);x.fillStyle=SEA2;x.fill();x.strokeStyle='rgba(120,190,255,.8)';x.lineWidth=5;x.stroke();
+ if(shrink>0){const pn=CAS.map(([X,Y])=>Y<760?[X+(560-X)*0.35*shrink,Y+(640-Y)*0.35*shrink]:[X,Y]);x.setLineDash([14,12]);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=3;poly(CAS,0,dy,s);x.stroke();x.setLineDash([]);poly(pn,0,dy,s);x.fillStyle=SEA;x.fill();}
+ else{poly(CAS,0,dy,s);x.fillStyle=SEA;x.globalAlpha=.6;x.fill();}x.restore();}
+function waves(Y,t,col='rgba(90,170,255,.9)',amp=10){x.fillStyle=col;x.beginPath();x.moveTo(0,1790);for(let X=0;X<=1080;X+=20)x.lineTo(X,Y+Math.sin(X*0.02+t*3)*amp);x.lineTo(1080,1790);x.closePath();x.fill();}
+function sun(X,Y,r,t){x.save();x.translate(X,Y);x.rotate(t*0.4);x.strokeStyle=GOLD;x.lineWidth=12;for(let k=0;k<12;k++){x.rotate(Math.PI/6);x.beginPath();x.moveTo(r+20,0);x.lineTo(r+70,0);x.stroke();}x.fillStyle=GOLD;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.restore();}
+function bars(items,p){const mx=Math.max(...items.map(i=>i[1]));items.forEach(([lab,v,col,txtv],i)=>{const Y=820+i*260;const w=780*v/mx*ease(cl(p-i*0.25));
+ T.text(lab,110,Y-60,{size:40,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.fillStyle=col;T.rr(110,Y-20,Math.max(w,4),110,16);x.fill();if(p>0.5+i*0.25)T.text(txtv,110+w-20,Y+35,{size:50,color:'#fff',align:'right'});});}
+
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.04]),[[A[2],0.4,12],[D[0],0.3,8],[F[1],0.5,14]]);
+ if(id==='hook'){frame(t);const lv=ease(cl(t/3.5));waves(1250+lv*220,t);
+  T.text('КАСПИЙ',540,300,{size:110,color:'#fff'});T.text('МЕЛЕЕТ',540,430,{size:110,color:GOLD});
+  T.text('−29 м',540,800,{size:230,color:'#fff'});panel(120,980,840,130,1,'rgba(255,59,79,.2)',RED);T.text('РЕКОРДНЫЙ МИНИМУМ',540,1047,{size:56,color:RED});
+  txt('уровень моря · за всю историю наблюдений',540,1190,{size:36,font:'M',weight:800,color:'#dfe7f5',p:1});src('ТАСС · report.az');}
+ else if(id==='level'){frame(t,'ДАННЫЕ');panel(140,330,800,1300,1);x.fillStyle='#0b1a33';T.rr(420,420,240,1080,24);x.fill();
+  const p=ease(cl(lt/2.2));const wl=470+p*717;x.fillStyle=SEA;T.rr(420,wl,240,1500-wl,24);x.fill();
+  for(let k=0;k<=6;k++){const Y=470+k*170;x.fillStyle='rgba(255,255,255,.4)';x.fillRect(660,Y,40,4);if(k<6)T.text((-27-k*0.5).toFixed(1).replace('.',','),790,Y+2,{size:34,font:'M',weight:800,color:MUTE});}
+  T.text('9 января 2026',540,260,{size:56,color:'#fff'});x.strokeStyle=GOLD;x.lineWidth=4;x.setLineDash([14,10]);x.beginPath();x.moveTo(380,1150);x.lineTo(720,1150);x.stroke();x.setLineDash([]);txt('рекорд 1977',290,1150,{size:30,font:'M',weight:800,color:GOLD,p:P(lt,0.3,1.0)});x.fillStyle=RED;x.fillRect(380,wl-3,330,6);txt('−29,11 м',540,1580,{size:90,color:RED,p:P(lt,0.3,1.6)});src('report.az · Нацгидромет Азербайджана');}
+ else if(id==='record'){frame(t,'РЕКОРД');T.text('1977–1978',540,520,{size:90,color:MUTE});T.text('прошлый рекорд минимума',540,630,{size:42,font:'M',weight:800,color:MUTE});
+  T.text('≈ −29,0 м',540,780,{size:110,color:'#fff'});stampT('ПОБИТ',1080,lt,0.3,RED,120);txt('ниже, чем когда-либо за время измерений',540,1400,{size:40,font:'M',weight:800,p:P(lt,0.4,0.8)});src('ТАСС · report.az');}
+ else if(id==='chart'){frame(t,'ДАННЫЕ');T.text('УРОВЕНЬ КАСПИЯ',540,260,{size:70,color:'#fff'});txt('схема по ключевым точкам',540,340,{size:34,font:'M',weight:800,color:MUTE,p:1});
+  panel(70,420,940,1000,1);const pts=[[180,1240,'1978','рекорд'],[520,700,'1995','пик'],[900,1260,'2026','−29,11']];const p=cl(lt/3);
+  x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2;for(let k=0;k<5;k++){x.beginPath();x.moveTo(110,560+k*170);x.lineTo(970,560+k*170);x.stroke();}
+  x.strokeStyle=GOLD;x.lineWidth=10;x.setLineDash([24,14]);x.beginPath();x.moveTo(...pts[0]);const seg=p*2;
+  for(let i=1;i<3;i++){const a=pts[i-1],b=pts[i];const q=cl(seg-(i-1));if(q<=0)break;x.lineTo(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q);}x.stroke();x.setLineDash([]);
+  pts.forEach((q,i)=>{if(seg<i-0.05)return;x.fillStyle=i==2?RED:GOLD;x.beginPath();x.arc(q[0],q[1],18,0,7);x.fill();T.text(q[2],q[0],1370,{size:40,color:'#fff'});T.text(q[3],q[0],q[1]-60,{size:40,font:'M',weight:800,color:i==2?RED:GOLD});});
+  if(lt>2.4){panel(190,1470,700,170,P(lt,0.3,2.4),'rgba(255,59,79,.2)',RED);txt('−2,3 м за 30 лет',540,1555,{size:56,color:'#fff',p:P(lt,0.3,2.4)});}src('naked-science.ru · ТАСС');}
+ else if(id==='area'){frame(t,'ПЛОЩАДЬ');T.text('МОРЕ ПОТЕРЯЛО',540,280,{size:66,color:'#fff'});const n=24000*ease(cl(lt/1.4));T.text(fmt(n),540,470,{size:150,color:GOLD});T.text('км²',540,590,{size:60,color:GOLD});
+  bars([['Потеря площади Каспия, 1995–2025',24000,RED,'24 000'],['Озеро Балхаш целиком',16400,KZC,'≈16 400']],cl((lt-0.8)/1.5)*1.6);
+  txt('БОЛЬШЕ, ЧЕМ ВЕСЬ БАЛХАШ',540,1440,{size:48,color:'#fff',p:P(lt,0.4,2.0)});src('naked-science.ru · энциклопедии (Балхаш)');}
+ else if(id==='rate'){frame(t,'СКОРОСТЬ');T.text('В ПОСЛЕДНИЕ ГОДЫ',540,320,{size:60,color:'#fff'});const n=Math.round(20+10*ease(cl(lt/1.5)));
+  T.text('20–'+n,540,700,{size:230,color:GOLD});T.text('см в год',540,900,{size:80,color:'#fff'});
+  x.fillStyle='#0b1a33';T.rr(240,1050,600,560,24);x.fill();const lv=ease(cl(lt/3));x.fillStyle=SEA;T.rr(240,1150+lv*200,600,460-lv*200,24);x.fill();
+  x.strokeStyle='#fff';x.setLineDash([12,10]);x.lineWidth=4;x.beginPath();x.moveTo(220,1150);x.lineTo(860,1150);x.stroke();x.setLineDash([]);txt('год назад',960,1150,{size:28,font:'M',weight:800,color:MUTE,p:1});src('ТАСС · ridus.ru');}
+ else if(id==='shelf'||id==='cm2m'){frame(t,'ПОЧЕМУ БЕРЕГ');T.text(id==='shelf'?'СЕВЕРНЫЙ КАСПИЙ 🇰🇿':'САНТИМЕТРЫ → МЕТРЫ',540,280,{size:id==='shelf'?62:66,color:id==='shelf'?'#fff':GOLD});
+  txt(id==='shelf'?'очень мелкий — пологое дно':'уровень чуть ниже — берег далеко отступает',540,370,{size:38,font:'M',weight:800,color:MUTE,p:1});
+  const drop=id==='cm2m'?ease(cl(lt/2)):0;const Y0=900+drop*60;x.fillStyle=LAND;x.beginPath();x.moveTo(60,1500);x.lineTo(60,1300);x.lineTo(1020,820);x.lineTo(1020,1500);x.closePath();x.fill();
+  const shoreX=60+(1300-Y0)/(480/960);x.fillStyle=SEA;x.beginPath();x.moveTo(60,Y0);x.lineTo(Math.min(shoreX,1020),Y0);x.lineTo(60,1300);x.closePath();x.fill();
+  if(id==='cm2m'){const s0=860;x.strokeStyle='#fff';x.lineWidth=4;x.setLineDash([14,10]);x.beginPath();x.moveTo(60,900);x.lineTo(s0,900);x.stroke();x.setLineDash([]);
+   x.strokeStyle=GOLD;x.lineWidth=10;x.beginPath();x.moveTo(shoreX,800);x.lineTo(s0,800);x.stroke();x.fillStyle=GOLD;x.beginPath();x.moveTo(shoreX-30,800);x.lineTo(shoreX+10,775);x.lineTo(shoreX+10,825);x.fill();
+   T.text('↓ уровень: см',120,Y0+70,{size:44,color:'#fff',align:'left'});txt('берег: метры',(shoreX+s0)/2,730,{size:48,color:GOLD,p:P(lt,0.3,0.6)});}
+  src('Communications Earth & Environment, 2025');}
+ else if(id==='aktau'){frame(t,'АКТАУ');T.text('АКТАУ',540,280,{size:110,color:'#fff'});const n=Math.round(28*ease(cl(lt/1.5)));T.text(n+' м',540,620,{size:260,color:GOLD});
+  T.text('в год — средний отход берега',540,800,{size:46,font:'M',weight:800,color:'#fff'});
+  x.fillStyle=LAND;x.fillRect(0,1000,1080,600);const s=ease(cl(lt/4));x.fillStyle=SEA;x.fillRect(0,1000,520-s*240,600);
+  for(let k=0;k<3;k++){x.fillStyle=k==2?RED:'rgba(255,255,255,.5)';x.fillRect(520-k*120,980,6,640);}T.text('⚓',820,1300,{size:120});txt('порт',820,1450,{size:40,font:'M',weight:800,p:1});src('Lada.kz · Communications Earth & Environment');}
+ else if(id==='ne'){frame(t,'СЕВЕРО-ВОСТОК');caspian(1,40,ease(cl(lt/3)));T.text('🇰🇿',900,760,{size:70});
+  T.text('> 50 км',540,260,{size:130,color:GOLD});T.text('отступил берег местами · 2001–2024',540,380,{size:38,font:'M',weight:800,color:'#fff'});
+  txt('пунктир — береговая линия 2001',540,1620,{size:34,font:'M',weight:800,color:MUTE,p:1});src('Communications Earth & Environment, 2025');}
+ else if(id==='why'){frame(t,'ПРИЧИНЫ');T.text('ПОЧЕМУ?',540,880,{size:130,color:GOLD});}
+ else if(id==='evap'){frame(t,'ПРИЧИНЫ');sun(540,700,150,t);waves(1300,t);for(let k=0;k<10;k++){const r=T.rnd(k+5);const y=1280-((t*120+r()*400)%420);x.fillStyle='rgba(200,230,255,.5)';x.beginPath();x.arc(150+r()*780,y,8+r()*10,0,7);x.fill();}
+  T.text('ЖАРА И ИСПАРЕНИЕ',540,300,{size:64,color:'#fff'});txt('долго считались главной причиной',540,390,{size:40,font:'M',weight:800,color:MUTE,p:1});}
+ else if(id==='third'){frame(t,'СПУТНИКИ');T.text('ИСПАРЕНИЕ',540,280,{size:76,color:'#fff'});txt('доля в потерях воды',540,370,{size:40,font:'M',weight:800,color:MUTE,p:1});
+  const p=ease(cl(lt/1.5));donut(540,900,300,[[0.37,GOLD],[0.63,'rgba(255,255,255,.12)']],p,110);T.text(Math.round(37*p)+'%',540,910,{size:150,color:GOLD});
+  txt('≈ только треть',540,1340,{size:72,color:'#fff',p:P(lt,0.4,1.2)});txt('остальное — сток рек',540,1450,{size:50,color:KZC,p:P(lt,0.4,2.6)});src('azattyq-ruhy.kz · naked-science.ru');}
+ else if(id==='volga'){frame(t,'ВОЛГА');T.text('ГЛАВНОЕ — ВОЛГА',540,280,{size:76,color:GOLD});const p=ease(cl(lt/1.5));
+  donut(540,780,260,[[0.9,SEA],[0.1,'rgba(255,255,255,.15)']],p,100);T.text('до '+Math.round(90*p)+'%',540,790,{size:110,color:'#fff'});txt('притока воды в Каспий',540,1130,{size:44,font:'M',weight:800,p:1});
+  panel(110,1230,860,330,P(lt,0.4,1.6),'rgba(255,59,79,.15)',RED);txt('сток сократился',540,1330,{size:58,color:'#fff',p:P(lt,0.4,1.6)});txt('≈ −32 км³ в год',540,1460,{size:80,color:RED,p:P(lt,0.4,2.4)});src('naked-science.ru · azattyq-ruhy.kz');}
+ else if(id==='threats'){frame(t,'ПОСЛЕДСТВИЯ');T.text('ПОД УГРОЗОЙ',540,280,{size:90,color:RED});
+  [['⚓','порт Актау'],['🚰','водозабор Актау'],['🦭','каспийский тюлень'],['🐟','осетровые']].forEach(([e,s],i)=>{const p=P(lt,0.3,i*0.55);panel(110,430+i*280,860,220,p);if(p<=0)return;x.save();x.globalAlpha=p;T.text(e,230,540+i*280,{size:110});T.text(s,320,540+i*280,{size:44,align:'left'});x.restore();});src('ТАСС · Lada.kz');}
+ else if(id==='aral'){frame(t,'ВОПРОС');T.text('ПОВТОРИТ СУДЬБУ',540,300,{size:70,color:'#fff'});T.text('АРАЛА?',540,450,{size:150,color:GOLD});
+  x.save();x.globalAlpha=0.9;caspian(0.68,200,ease(cl(lt/2.5)));x.restore();txt('это вопрос, а не прогноз',540,1640,{size:38,font:'M',weight:800,color:MUTE,p:P(lt,0.4,0.8)});}
+ else {frame(t);const sc=0.85+0.15*back(cl(lt/0.4),2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';T.rr(-470,-280,940,560,40);x.fill();
+  T.text('Каспий можно',0,-160,{size:62,color:INK});T.text('ещё спасти?',0,-60,{size:72,color:RED});T.text('💬',0,70,{size:100});T.text('пиши в комментариях 👇',0,190,{size:44,font:'M',weight:800,color:'#444'});x.restore();}
+ x.restore();T.vignette(0.25);T.grain(t,0.035);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−≈.,«»?!—'),document.fonts.load('800 40px M','0123456789 ·«»—_>'),document.fonts.load(`40px ${T.EMO}`,'🌊🇰🇿🦭🐟⚓🚰☀️👇💬')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
