@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+
+
+
+// Кешбэк — broadcast infographic
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;const [A,Bq,C,D,F]=[SH.b1,SH.b2,SH.b3,SH.b4,SH.b5];
+const SHOTS=[[0,'hook'],[A[1],'shop'],[A[2],'every'],[Bq[0],'flow'],[Bq[1],'kaspi'],[Bq[2],'qr'],[C[0],'split'],[C[1],'source'],[C[2],'rule'],[C[3],'free'],
+ [D[0],'cut'],[D[1],'banks'],[D[2],'halyk'],[F[0],'ex'],[F[1],'math'],[F[2],'q'],[F[3],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.05)s=q;return [s[1],t-s[0]];}
+const GOLD='#f5c542',RED='#ff3b4f',UZC='#1eb53a',KZC='#00afca',INK='#0a0f1c',MUTE='#8fa3c4';
+const P=(lt,d=0.4,dl=0)=>ease(cl((lt-dl)/d));
+function txt(s,X,Y,o={}){const p=o.p===undefined?1:o.p;if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*40);T.text(s,X,Y,{size:o.size||60,color:o.color||'#fff',font:o.font,weight:o.weight,align:o.align});x.restore();}
+function panel(X,Y,w,h,p=1,col='rgba(255,255,255,.07)',edge='rgba(255,255,255,.18)'){if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*60);x.fillStyle=col;x.strokeStyle=edge;x.lineWidth=3;T.rr(X,Y,w,h,28);x.fill();x.stroke();x.restore();}
+function medal(X,Y,r,col=GOLD,p=1){if(p<=0)return;x.save();x.translate(X,Y);x.scale(p,p);x.fillStyle=RED;x.beginPath();x.moveTo(-r*0.5,-r*2.0);x.lineTo(-r*0.15,-r*0.8);x.lineTo(r*0.15,-r*0.8);x.lineTo(r*0.5,-r*2.0);x.fill();
+ const g=x.createRadialGradient(-r*0.3,-r*0.3,r*0.1,0,0,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=r*0.1;x.stroke();x.restore();}
+const SIL='#c9d3e3',BRZ='#cd7f32';
+function frame(t,tag='ДЕНЬГИ'){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#0d1730');g.addColorStop(1,'#05080f');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.save();x.strokeStyle='rgba(120,160,255,.06)';x.lineWidth=2;for(let k=-20;k<30;k++){x.beginPath();x.moveTo(k*90+(t*20)%90,0);x.lineTo(k*90-600+(t*20)%90,1920);x.stroke();}x.restore();
+ const sw=((t*0.25)%1)*1800-400;const lg=x.createLinearGradient(sw,0,sw+400,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(0.5,'rgba(255,255,255,.04)');lg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=lg;x.fillRect(0,0,1080,1920);
+ x.fillStyle=RED;T.rr(60,70,250,64,12);x.fill();T.text('FACTUM',185,103,{size:34,color:'#fff'});x.fillStyle='rgba(255,255,255,.1)';T.rr(320,70,260,64,12);x.fill();T.text(tag,450,103,{size:30,font:'M',weight:800,color:'#fff'});
+ x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,1800,1080,70);x.fillStyle=RED;x.fillRect(0,1800,12,70);
+ const tk='ДЕНЬГИ  ·  КЕШБЭК  ·  КОМИССИЯ ЭКВАЙРИНГА  ·  ЕДИНЫЙ QR  ·  КАК ЭТО РАБОТАЕТ  ·  ';x.save();x.beginPath();x.rect(12,1800,1068,70);x.clip();x.font='800 32px M, '+T.EMO;const tw=x.measureText(tk).width;const off=(t*120)%tw;for(let k=0;k<3;k++)T.text(tk,40-off+k*tw,1836,{size:32,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.restore();}
+function src(s){T.text(s,540,1750,{size:28,font:'M',weight:800,color:MUTE});}
+function row(Y,flag,name,cols,p,hi){panel(70,Y-70,940,140,p,hi?'rgba(245,197,66,.14)':'rgba(255,255,255,.07)');if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(flag,140,Y,{size:70});T.text(name,210,Y,{size:38,align:'left'});cols.forEach((v,i)=>{T.text(String(v[0]),v[1],Y,{size:v[2]||64,color:v[3]||'#fff'});});x.restore();}
+function vsRow(Y,label,uz,kz,lt,dl){const p=P(lt,0.4,dl);panel(70,Y-110,940,220,p);if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(label,540,Y-60,{size:34,font:'M',weight:800,color:MUTE});T.text('🇰🇿',170,Y+30,{size:76});T.text(String(kz),330,Y+30,{size:96,color:KZC});
+ T.text('🇺🇿',910,Y+30,{size:76});T.text(String(uz),750,Y+30,{size:96,color:UZC});T.text('🥇',540,Y+30,{size:70});x.restore();}
+function bigNum(s,Y,col,lt,dl=0,size=360){const p=back(cl((lt-dl)/0.35),2);if(p<=0)return;x.save();x.translate(540,Y);x.scale(p,p);T.text(s,0,0,{size,color:col});x.restore();}
+function stampT(s,Y,lt,dl,col=RED,size=70){if(lt<dl)return;const p=back(cl((lt-dl)/0.3),2.5);x.save();x.translate(540,Y);x.rotate(-0.04);x.scale(2-p,2-p);x.globalAlpha=cl((lt-dl)/0.15);
+ x.font=`900 ${size}px U9`;const w=x.measureText(s).width+90;x.strokeStyle=col;x.lineWidth=12;T.rr(-w/2,-size*0.95,w,size*1.9,18);x.stroke();T.text(s,0,4,{size,color:col});x.restore();}
+function head(s,Y,lt,col='#fff',size=78,dl=0){txt(s,540,Y,{size,color:col,p:P(lt,0.35,dl)});}
+
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/[ ,]/g,' ');
+function donut(X,Y,R,parts,p,lw=90){let a=-Math.PI/2;for(const [v,col] of parts){const b=a+v*2*Math.PI*p;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.arc(X,Y,R,a,b);x.stroke();a=b;}}
+function coin(X,Y,r,sym='₸'){x.save();const g=x.createRadialGradient(X-r*0.3,Y-r*0.3,r*0.1,X,Y,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,GOLD);x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=r*0.1;x.stroke();T.text(sym,X,Y+2,{size:r*1.1,color:'#7a5a00'});x.restore();}
+
+
+
+const GRN='#2ee59d';
+function node(X,Y,em,lab,p=1,col='rgba(255,255,255,.08)'){if(p<=0)return;x.save();x.globalAlpha=p;x.translate(X,Y);x.scale(0.8+0.2*p,0.8+0.2*p);x.fillStyle=col;x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=3;T.rr(-150,-130,300,260,30);x.fill();x.stroke();T.text(em,0,-25,{size:110});T.text(lab,0,85,{size:34,font:'M',weight:800,color:'#fff'});x.restore();}
+function arrow(x1,y1,x2,y2,p,col=GOLD,lab=''){if(p<=0)return;const X=x1+(x2-x1)*p,Y=y1+(y2-y1)*p;x.strokeStyle=col;x.lineWidth=10;x.beginPath();x.moveTo(x1,y1);x.lineTo(X,Y);x.stroke();
+ const a=Math.atan2(y2-y1,x2-x1);x.fillStyle=col;x.beginPath();x.moveTo(X+Math.cos(a)*10,Y+Math.sin(a)*10);x.lineTo(X-Math.cos(a-0.5)*34,Y-Math.sin(a-0.5)*34);x.lineTo(X-Math.cos(a+0.5)*34,Y-Math.sin(a+0.5)*34);x.fill();
+ if(lab&&p>0.6)T.text(lab,(x1+x2)/2+(y1===y2?0:110),(y1+y2)/2-(y1===y2?40:0),{size:36,font:'M',weight:800,color:col});}
+function rain(t,n=14){for(let k=0;k<n;k++){const r=T.rnd(k+11);const Y=((t*220+r()*1900)%1900);if(Y>230&&Y<1760)coin(80+r()*920,Y,26+r()*14);}}
+
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.04]),[[A[1],0.3,8],[D[0],0.4,12],[F[2],0.3,8]]);
+ if(id==='hook'){frame(t);x.save();x.globalAlpha=0.35;rain(t);x.restore();
+  T.text('КЕШБЭК —',540,520,{size:100,color:'#fff'});T.text('НЕ ПОДАРОК',540,680,{size:100,color:GOLD});T.text('БАНКА',540,830,{size:100,color:GOLD});
+  panel(120,1000,840,150,1,'rgba(255,59,79,.2)',RED);T.text('кто за него платит?',540,1077,{size:56,color:'#fff'});src('Kaspi · Нацбанк РК · inbusiness.kz');}
+ else if(id==='shop'){frame(t);T.text('ЕГО ОПЛАЧИВАЕТ',540,330,{size:78,color:'#fff'});bigNum('🏪',840,'#fff',lt,0,330);head('МАГАЗИН',1200,lt,GOLD,120,0.2);}
+ else if(id==='every'){frame(t);T.text('С КАЖДОЙ ПОКУПКИ',540,300,{size:64,color:'#fff'});
+  for(let k=0;k<5;k++){const p=P(lt,0.25,k*0.35);panel(140,420+k*230,800,190,p);if(p<=0)continue;x.save();x.globalAlpha=p;T.text(['🛒','☕','⛽','💊','🍞'][k],240,515+k*230,{size:80});T.text(['продукты','кофе','бензин','аптека','хлеб'][k],330,515+k*230,{size:50,align:'left'});T.text('− %',850,515+k*230,{size:56,color:RED,align:'right'});x.restore();}}
+ else if(id==='flow'){frame(t,'КАК ЭТО РАБОТАЕТ');T.text('ОПЛАТА КАРТОЙ ИЛИ QR',540,270,{size:62,color:'#fff'});
+  node(270,620,'💳','покупатель',P(lt,0.3));node(810,620,'🏪','магазин',P(lt,0.3,0.4));node(540,1220,'🏦','банк',P(lt,0.3,1.4));
+  arrow(430,620,650,620,cl((lt-0.8)/0.5),GRN,'100%');arrow(810,770,640,1080,cl((lt-1.9)/0.5),RED,'комиссия');
+  txt('магазин отдаёт банку % с каждой оплаты',540,1560,{size:40,font:'M',weight:800,p:P(lt,0.4,2.4)});}
+ else if(id==='kaspi'){frame(t,'ТАРИФ');T.text('KASPI POS',540,330,{size:90,color:'#fff'});txt('Kaspi QR или карта Kaspi Gold · с 02.10.2026',540,430,{size:36,font:'M',weight:800,color:MUTE,p:1});
+  const n=0.95*ease(cl(lt/1.3));T.text(n.toFixed(2).replace('.',',')+'%',540,800,{size:250,color:GOLD});txt('от каждой продажи',540,1000,{size:56,color:'#fff',p:P(lt,0.4,1.0)});src('guide.kaspi.kz · digitalbusiness.kz');}
+ else if(id==='qr'){frame(t,'ЕДИНЫЙ QR');T.text('ЕДИНЫЙ QR',540,300,{size:96,color:'#fff'});txt('межбанковский · с 19 июля 2026',540,400,{size:38,font:'M',weight:800,color:MUTE,p:1});
+  T.text('1,1–1,35%',540,720,{size:135,color:GOLD});txt('у большинства банков',540,880,{size:50,color:'#fff',p:P(lt,0.4,0.4)});
+  const items=[['Kaspi POS',0.95,KZC],['Единый QR (мин.)',1.1,GOLD],['Единый QR (макс.)',1.35,RED]];const p=cl((lt-1.2)/1.5);
+  items.forEach(([l,v,col],i)=>{const Y=1080+i*190;const w=700*v/1.35*ease(cl(p*1.6-i*0.3));T.text(l,120,Y,{size:36,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.fillStyle=col;T.rr(120,Y+30,Math.max(4,w),90,14);x.fill();if(w>200)T.text(v.toFixed(2).replace('.',',')+'%',120+w-20,Y+77,{size:44,color:INK,align:'right'});});
+  src('inbusiness.kz · finratings.kz');}
+ else if(id==='split'){frame(t,'КОМИССИЯ');T.text('КУДА ИДЁТ КОМИССИЯ',540,290,{size:58,color:'#fff'});const p=ease(cl(lt/1.3));
+  donut(540,800,280,[[0.6,GOLD],[0.4,KZC]],p,110);T.text('💸',540,810,{size:150});
+  txt('■ часть — банку покупателя',540,1230,{size:48,color:GOLD,p:P(lt,0.4,0.8)});txt('■ часть — банку магазина',540,1320,{size:48,color:KZC,p:P(lt,0.4,1.2)});txt('доли — схема, у каждого банка свои',540,1450,{size:34,font:'M',weight:800,color:MUTE,p:P(lt,0.4,1.2)});}
+ else if(id==='source'){frame(t,'КОМИССИЯ');rain(t,10);x.fillStyle='rgba(5,8,15,.6)';x.fillRect(0,180,1080,1610);T.text('ИЗ НЕЁ',540,640,{size:130,color:'#fff'});T.text('И ПЛАТЯТ',540,800,{size:130,color:'#fff'});stampT('КЕШБЭК',1060,lt,0.3,GOLD,120);src('t-j.ru · pay.yandex.ru');}
+ else if(id==='rule'){frame(t,'НАЦБАНК');T.text('ПРАВИЛО НАЦБАНКА',540,300,{size:70,color:GOLD});panel(90,450,900,620,P(lt,0.3));
+  txt('комиссия по Единому QR',540,560,{size:52,p:P(lt,0.3)});txt('для бизнеса',540,640,{size:52,p:P(lt,0.3)});txt('≤',540,820,{size:200,color:GOLD,p:P(lt,0.3,0.5)});txt('комиссии по карте',540,990,{size:56,color:'#fff',p:P(lt,0.3,0.9)});
+  src('kapital.kz · forbes.kz · bizmedia.kz');}
+ else if(id==='free'){frame(t,'НАЦБАНК');T.text('ДЛЯ ПОКУПАТЕЛЯ',540,330,{size:76,color:'#fff'});bigNum('0 ₸',820,GRN,lt,0,300);head('платёж бесплатный',1150,lt,'#fff',66,0.3);src('kapital.kz · forbes.kz');}
+ else if(id==='cut'){frame(t,'2026');T.text('💳',540,780,{size:330});const p=cl((lt-0.6)/0.5);if(p>0){x.strokeStyle=RED;x.lineWidth=16;x.beginPath();x.moveTo(220,600);x.lineTo(220+640*p,600+360*p);x.stroke();}
+  T.text('БАНКИ РЕЖУТ',540,300,{size:90,color:'#fff'});stampT('КЕШБЭК ✂️',1250,lt,0.9,RED,90);}
+ else if(id==='banks'){frame(t,'2026');T.text('КТО УРЕЗАЛ В 2026',540,290,{size:70,color:'#fff'});
+  [['Freedom','с марта','часть кешбэков отменена'],['RBK','с 1 мая','% зависит от остатка'],['Евразийский','с 12 мая','Smartcard: бонусы отключены']].forEach(([b,d,w],i)=>{const p=P(lt,0.3,i*0.7);const Y=520+i*330;panel(80,Y-120,920,270,p);if(p<=0)return;x.save();x.globalAlpha=p;
+   T.text(b,130,Y-30,{size:62,align:'left',color:GOLD});T.text(d,950,Y-30,{size:40,font:'M',weight:800,color:MUTE,align:'right'});T.text(w,130,Y+70,{size:40,font:'M',weight:800,align:'left'});x.restore();});
+  src('digitalbusiness.kz · finratings.kz · inbusiness.kz');}
+ else if(id==='halyk'){frame(t,'2026');T.text('HALYK+',540,330,{size:120,color:GOLD});txt('бонусы привязаны',540,520,{size:66,color:'#fff',p:P(lt,0.3,0.2)});txt('к остаткам на счетах',540,610,{size:66,color:'#fff',p:P(lt,0.3,0.4)});
+  for(let k=0;k<4;k++){const h=(k+1)*90*ease(cl((lt-0.6-k*0.2)/0.4));x.fillStyle=k===3?GOLD:'rgba(245,197,66,.45)';T.rr(220+k*170,1450-h,120,h,14);x.fill();}
+  txt('больше держишь — больше бонус',540,1580,{size:42,font:'M',weight:800,color:MUTE,p:P(lt,0.4,1.4)});src('finratings.kz · zakon.kz');}
+ else if(id==='ex'){frame(t,'ПРИМЕР');T.text('МАГАЗИН ПРОДАЛ НА',540,330,{size:66,color:'#fff'});const n=1000000*ease(cl(lt/1.4));T.text(fmt(n),540,700,{size:125,color:GOLD});T.text('тенге',540,860,{size:70,color:GOLD});
+  for(let k=0;k<6;k++){const p=P(lt,0.3,0.4+k*0.2);if(p>0){x.save();x.globalAlpha=p;coin(240+k*120,1200-((k%2)*40),50);x.restore();}}txt('расчёт для примера',540,1450,{size:36,font:'M',weight:800,color:MUTE,p:1});}
+ else if(id==='math'){frame(t,'ПРИМЕР');T.text('1 000 000 ₸',540,420,{size:110,color:'#fff'});txt('× 1,2%',540,600,{size:110,color:MUTE,p:P(lt,0.3,0.3)});
+  x.fillStyle='rgba(255,255,255,.3)';x.fillRect(200,700,680,6);bigNum('12 000 ₸',900,RED,lt,1.2,150);txt('ушло банку',540,1080,{size:60,color:'#fff',p:P(lt,0.4,1.7)});txt('расчёт для примера',540,1450,{size:36,font:'M',weight:800,color:MUTE,p:1});}
+ else if(id==='q'){frame(t,'ВОПРОС');T.text('💳',330,760,{size:220});T.text('vs',540,760,{size:70,color:MUTE});T.text('💵',760,760,{size:220});
+  head('платит ли за кешбэк',1080,lt,'#fff',64,0.2);head('тот, кто платит наличными?',1180,lt,GOLD,48,0.5);txt('это вопрос, а не вывод',540,1560,{size:36,font:'M',weight:800,color:MUTE,p:P(lt,0.4,1)});}
+ else {frame(t);const sc=0.85+0.15*back(cl(lt/0.4),2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';T.rr(-470,-280,940,560,40);x.fill();
+  T.text('Кешбэк — выгода',0,-160,{size:62,color:INK});T.text('или иллюзия?',0,-60,{size:72,color:RED});T.text('💬',0,70,{size:100});T.text('пиши в комментариях 👇',0,190,{size:44,font:'M',weight:800,color:'#444'});x.restore();}
+ x.restore();T.vignette(0.25);T.grain(t,0.035);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−≈.,«»?!—'),document.fonts.load('800 40px M','0123456789 ·«»—_>'),document.fonts.load(`40px ${T.EMO}`,'💳🏪🏦💸🛒🧾✂️💵👇💬₸')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
