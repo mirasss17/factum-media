@@ -31,6 +31,10 @@ Invent new formats too; when one works, add it here.
 
 Mechanics you can change inside templates: labels, moral line, colours, props (books/coins/blocks), counters, camera path, confetti, durations. The A-vs-B climb is only one mechanic — also try: pushing a boulder, filling a jar, a crowd walking one way, a bar chart growing, two paths splitting, a timer race.
 
+## Owner feedback 13.12 + analytics (MUST)
+Miras 13.12: «что будет если», научпоп про тело/мороз, бытовые мелочи — «фигня». Темы: актуальные, новостные, конкретные, для взрослых, острые/общественные (спорт vs соседи, деньги государства, коррупционные дела из Генпрокуратуры/АПК, громкие суды, экология, цены). Факты — 2 источника; оценки и «кто виноват» — только вопросом к зрителю; без призывов и без оскорблений. Захватывающие реальные истории — да.
+Analytics 30 days (vidIQ, 13.12): топ — 1 200–1 500 просмотров у коротких (18–41 c) роликов с удержанием 47–73%; база ~110–160; ролики 50–70 c держат 16–25% и не растут. Делать 25–40 c, первая фраза = главный контраст/цифра, минимум вступлений.
+
 ## Market research (10.12.2026, web data)
 - December: year-in-review / "итоги года", holiday edits, light shareable content; people scroll relaxed → saves/shares on "plan your 2027" content (выходные 2027, события 2027 — в тему).
 - 2026 formats rising: dramatic reveal transitions (replays), multi-character debate, "Netflix documentary" interview style, sketch→reality transitions, "real or AI?" checks (наш тигр-ролик: ИИ-фейки про тигров — ровно этот концепт, пересобран под KZ).
