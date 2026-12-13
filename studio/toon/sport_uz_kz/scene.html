@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+
+// Спорт: Узбекистан vs Казахстан — toon news explainer
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;const B=SH;
+const SHOTS=[[0,'hook'],[B.b1[1],'kz1'],[B.b2[0],'chess'],[B.b3[0],'box'],[B.b3[1],'zero'],[B.b3[2],'football'],[B.b4[0],'system'],[B.b4[1],'mahalla'],
+ [B.b5[0],'corrupt'],[B.b6[0],'winter'],[B.b6[1],'notsystem'],[B.b7[0],'soviet'],[B.b7[1],'question'],[B.b7[2],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.05)s=q;return [s[1],t-s[0]];}
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||60,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:o.static});}
+function mono(s,Y,col='#fff'){T.text(s,540,Y,{size:34,font:'M',weight:800,color:col});}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function arena(t,a='#0c2340',b='#06101f'){bg(a,b);for(let k=0;k<7;k++){const X=80+k*155;const gr=x.createRadialGradient(X,120,10,X,120,260);gr.addColorStop(0,'rgba(255,255,255,.18)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(X-260,0,520,600);}
+ for(let k=0;k<50;k++){const r=T.rnd(k+3);x.fillStyle=`rgba(255,255,255,${0.15+0.5*Math.abs(Math.sin(t*3+k))})`;x.fillRect(r()*1080,r()*500+60,3,3);}x.fillStyle='#14365e';x.fillRect(0,1700,1080,220);}
+function ath(t,X,Y,s,col,band,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col,w:100,h:118,mood:'happy',blink:T.blink(t,X%7),eye:27,arms:[2.4,0.7],armLen:85,handCol:band,
+ acc:(cy,W,H)=>{x.fillStyle=band;x.strokeStyle='#1b1030';x.lineWidth=6;x.fillRect(-W*0.95,cy-H*0.7,W*1.9,26);x.strokeRect(-W*0.95,cy-H*0.7,W*1.9,26);}},o));}
+const UZ=(t,X,Y,s,o)=>ath(t,X,Y,s,'#3fbf6a','#1e90ff',o), KZ=(t,X,Y,s,o)=>ath(t,X,Y,s,'#22b8d6','#ffd23f',o);
+function medal(X,Y,r,col='#ffcf3a'){x.save();x.fillStyle='#e3263b';x.beginPath();x.moveTo(X-r*0.5,Y-r*2.2);x.lineTo(X-r*0.15,Y-r*0.8);x.lineTo(X+r*0.15,Y-r*0.8);x.lineTo(X+r*0.5,Y-r*2.2);x.fill();
+ x.fillStyle=col;x.strokeStyle='#1b1030';x.lineWidth=Math.max(3,r*0.12);x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.arc(X-r*0.3,Y-r*0.3,r*0.3,0,7);x.fill();x.restore();}
+function stamp(s,X,Y,t0,t,rot,col='#e3263b',sz=80){if(t<t0)return;const p=back(cl((t-t0)/0.3),2.5);x.save();x.translate(X,Y);x.rotate(rot);x.scale(2-p,2-p);x.globalAlpha=cl((t-t0)/0.15);x.strokeStyle=col;x.lineWidth=14;x.font=`900 ${sz}px U9`;const w=x.measureText(s).width+80;T.rr(-w/2,-75,w,150,20);x.fillStyle='rgba(255,255,255,.92)';x.fill();x.stroke();T.text(s,0,4,{size:sz,color:col});x.restore();}
+function score(lt){ // UZ 8 vs KZ 1 gold stacks
+ const n=Math.min(8,Math.floor(lt*6)+1);for(let k=0;k<8;k++){if(k>=n)break;medal(300+(k%2)*110,1380-Math.floor(k/2)*150,50);}
+ medal(780,1380,50);T.text('🇺🇿',355,1560,{size:110});T.text('🇰🇿',780,1560,{size:110});
+ T.text(String(n),355,640,{size:200,color:'#ffcf3a',sticker:true});T.text('1',780,640,{size:200,color:'#fff',sticker:true});T.text('vs',570,650,{size:70,color:'#9fb3d1'});}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.05]),[[B.b1[1],0.35,10],[B.b3[1],0.35,10],[B.b5[0],0.4,8]]);
+ if(id==='hook'){arena(t);score(t+1.4);cap('Узбекистан vs Казахстан',220,0,t,{size:56,static:true});cap('золото Парижа',330,0,t,{size:84,static:true,color:'#ffcf3a'});}
+ else if(id==='kz1'){arena(t);score(9);KZ(t,780,1700,0.0001);
+  x.save();x.fillStyle='rgba(6,16,31,.55)';x.fillRect(0,0,1080,1920);x.restore();medal(780,1100,110);KZ(t,780,1640,1.3,{mood:'sad',look:[0,-0.6],arms:[2.8,0.4]});
+  cap('Казахстан —',240,0,lt,{size:80});cap('одно',350,0.2,lt,{size:110,color:'#ffcf3a'});mono('Париж-2024: 🇺🇿 8 золотых · 🇰🇿 1',1830);}
+ else if(id==='chess'){bg('#2b1d0e','#120a04');for(let r=0;r<8;r++)for(let k=0;k<8;k++){x.fillStyle=(r+k)%2?'#c9a26b':'#f3dfb8';x.fillRect(140+k*100,980+r*60,100,60);}
+  T.text('♟️',540,800,{size:300});const p=back(cl((lt-0.3)/0.4),2);x.save();x.translate(540,520);x.scale(p,p);T.text('👑',0,0,{size:190});x.restore();
+  T.text('🇺🇿',540,1600,{size:120});cap('Чемпион мира',220,0,lt,{size:80,color:'#ffcf3a'});cap('Синдаров, 21 год',330,0.3,lt,{size:62});mono('Женева · 10 декабря 2026',1780,'#f3dfb8');}
+ else if(id==='box'){arena(t,'#3a0a0a','#120303');
+  for(let k=0;k<5;k++){const p=back(cl((lt-k*0.18)/0.3),2);if(p<=0)continue;x.save();x.translate(170+k*185,1000);x.scale(p,p);medal(0,0,70);x.restore();}
+  T.text('🥊',300,1450,{size:220});T.text('🥊',780,1450,{size:220});
+  cap('Бокс, Париж',220,0,lt,{size:70});cap('🇺🇿 5 золотых',330,0.2,lt,{size:84,color:'#ffcf3a'});}
+ else if(id==='zero'){bg('#151515','#000');T.text('0',540,1000,{size:700,color:'#e3263b',sticker:true});cap('🇰🇿 у нас',260,0,lt,{size:90,static:true});cap('ни одного',1650,0.1,lt,{size:84,color:'#fff'});}
+ else if(id==='football'){bg('#1f7a3a','#0f4a22');x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=10;x.beginPath();x.arc(540,1100,220,0,7);x.stroke();x.beginPath();x.moveTo(0,1100);x.lineTo(1080,1100);x.stroke();
+  const b=Math.abs(Math.sin(lt*4))*160;T.text('⚽',540,1000-b,{size:220});UZ(t,300,1650,1.3,{mood:'happy',arms:[3.6,-0.4]});T.text('🇺🇿',780,1550,{size:130});
+  cap('Футбол 🇺🇿',220,0,lt,{size:70});cap('впервые на ЧМ-2026',330,0.2,lt,{size:66,color:'#ffd23f'});}
+ else if(id==='system'){bg('#0d2a4a','#06152a');T.sparkles(t,30,3,'#4fd8ff',[100,500,880,900]);stamp('СИСТЕМА',540,900,0.05,lt,-0.05,'#1e90ff',120);UZ(t,540,1620,1.4,{mood:'smug'});cap('Секрет —',300,0,lt,{size:84});}
+ else if(id==='mahalla'){bg('#fff1d6','#ffd9a0');const steps=['🏘 махалля','🏫 спортшкола','🏟 сборная'];
+  for(let k=0;k<3;k++){const p=back(cl((lt-0.3-k*0.9)/0.35),2);if(p<=0)continue;const Y=620+k*330;x.save();x.translate(540,Y);x.scale(p,p);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=8;T.rr(-330,-110,660,220,40);x.fill();x.stroke();T.text(steps[k],0,6,{size:62,color:'#1b1030'});x.restore();
+   if(k<2&&lt>1.0+k*0.9)T.text('⬇',540,Y+165,{size:70});}
+  UZ(t,170,1720,0.8,{mood:'happy'});cap('Детей отбирают',200,0,lt,{size:64,color:'#fff'});cap('прямо в махаллях',300,0.2,lt,{size:64,color:'#ffd23f'});cap('тренерам — доплата 💰',1820,1.8,lt,{size:56,color:'#fff'});}
+ else if(id==='corrupt'){bg('#1a1a1a','#050505');const p=ease(cl(lt/2.5));
+  T.text('💰',540,900,{size:380});for(let k=0;k<14;k++){const r=T.rnd(k+5);const q=((lt*0.8+r())%1);x.globalAlpha=1-q;T.text('💵',540+(r()-0.5)*500+q*(r()-0.5)*300,1100+q*600,{size:70});x.globalAlpha=1;}
+  KZ(t,200,1720,0.9,{mood:'sad'});cap('🇰🇿 Федерация футбола',220,0,lt,{size:54});cap('ущерб ≈ 3 млрд ₸',340,0.3,lt,{size:84,color:'#e3263b'});mono('Проверка Генпрокуратуры РК, 2025',1830);}
+ else if(id==='winter'){bg('#cfe7ff','#7fb2e5');for(let k=0;k<40;k++){const r=T.rnd(k+9);x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.arc(r()*1080,(r()*1920+t*80)%1920,3+r()*5,0,7);x.fill();}
+  x.fillStyle='#eef7ff';x.fillRect(0,1560,1080,360);T.text('⛸',540,1250,{size:260});medal(540,800,110);KZ(t,250,1700,1.0,{mood:'happy',arms:[3.8,-0.6]});
+  cap('Зимой мы сильнее',220,0,lt,{size:66,color:'#fff'});cap('Шайдоров — золото 🇰🇿',330,0.3,lt,{size:60,color:'#ffcf3a'});mono('Милан-Кортина 2026 · фигурное катание',1830,'#1b1030');}
+ else if(id==='notsystem'){bg('#0d2a4a','#06152a');medal(300,1000,110);T.text('≠',540,1000,{size:200,color:'#fff',sticker:true});
+  for(let r=0;r<4;r++)for(let k=0;k<=r;k++)medal(780-r*55+k*110,760+r*120,40,'#ffcf3a');
+  cap('одна медаль',260,0,lt,{size:76});cap('≠ система',370,0.2,lt,{size:84,color:'#4fd8ff'});}
+ else if(id==='soviet'){bg('#5a4632','#2a1f15');x.save();x.globalAlpha=0.9;x.fillStyle='#d8c39a';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(140,520,800,760,30);x.fill();x.stroke();x.restore();
+  T.text('СОВЕТСКАЯ',540,760,{size:80,color:'#8a1a1a'});T.text('ШКОЛА',540,880,{size:100,color:'#8a1a1a'});T.text('🥇🥇🥇',540,1060,{size:90});
+  if(lt>1.2){x.strokeStyle='#1b1030';x.lineWidth=8;x.beginPath();x.moveTo(300,520);x.lineTo(420,760);x.lineTo(360,960);x.lineTo(520,1280);x.stroke();}
+  KZ(t,540,1700,1.1,{mood:lt>1.2?'shock':'happy'});cap('Держались на ней?',220,0,lt,{size:70,color:'#ffd23f'});}
+ else if(id==='question'){bg('#e3263b','#7a0a14');T.text('?',540,1000,{size:700,color:'#fff',sticker:true});cap('Что должно',260,0,lt,{size:84,static:true});cap('измениться?',370,0,lt,{size:90,static:true,color:'#ffd23f'});}
+ else {arena(t);
+  const sc=0.85+0.15*back(lt/0.4,2);x.save();x.translate(540,960);x.scale(sc,sc);x.fillStyle='#fff';x.strokeStyle='#1b1030';x.lineWidth=10;T.rr(-470,-230,940,460,56);x.fill();x.stroke();
+  T.text('Что исправить',0,-120,{size:66,color:'#1b1030'});T.text('в нашем спорте?',0,-20,{size:66,color:'#1e90ff'});T.text('пиши в комментариях 👇',0,100,{size:42,font:'M',weight:800,color:'#444'});x.restore();
+  KZ(t,300,1680,1.1,{mood:'smug'});UZ(t,780,1680,1.1,{mood:'happy'});}
+ x.restore();T.vignette(0.28);T.grain(t,0.03);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−₸≈≠?!—'),document.fonts.load('800 40px M','0123456789 ·'),document.fonts.load(`40px ${T.EMO}`,'🇺🇿🇰🇿👑🥊⚽🏘🏫🏟⬇💰💵⛸🥇👇♚')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
