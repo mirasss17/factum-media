@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+
+// ЕНПФ: 29 трлн и 39 тысяч — broadcast infographic
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;const [A,Bq,C,D,F]=[SH.b1,SH.b2,SH.b3,SH.b4,SH.b5];
+const SHOTS=[[0,'hook'],[A[1],'pay'],[A[2],'mzp'],[Bq[0],'opv'],[Bq[1],'opvr'],[Bq[2],'grow'],[C[0],'yield'],[C[1],'infl'],[C[2],'million'],
+ [D[0],'why'],[D[1],'usd'],[D[2],'rate'],[D[3],'bonds'],[F[0],'lock'],[F[1],'risk'],[F[2],'q'],[F[3],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.05)s=q;return [s[1],t-s[0]];}
+const GOLD='#f5c542',RED='#ff3b4f',UZC='#1eb53a',KZC='#00afca',INK='#0a0f1c',MUTE='#8fa3c4';
+const P=(lt,d=0.4,dl=0)=>ease(cl((lt-dl)/d));
+function txt(s,X,Y,o={}){const p=o.p===undefined?1:o.p;if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*40);T.text(s,X,Y,{size:o.size||60,color:o.color||'#fff',font:o.font,weight:o.weight,align:o.align});x.restore();}
+function panel(X,Y,w,h,p=1,col='rgba(255,255,255,.07)',edge='rgba(255,255,255,.18)'){if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*60);x.fillStyle=col;x.strokeStyle=edge;x.lineWidth=3;T.rr(X,Y,w,h,28);x.fill();x.stroke();x.restore();}
+function medal(X,Y,r,col=GOLD,p=1){if(p<=0)return;x.save();x.translate(X,Y);x.scale(p,p);x.fillStyle=RED;x.beginPath();x.moveTo(-r*0.5,-r*2.0);x.lineTo(-r*0.15,-r*0.8);x.lineTo(r*0.15,-r*0.8);x.lineTo(r*0.5,-r*2.0);x.fill();
+ const g=x.createRadialGradient(-r*0.3,-r*0.3,r*0.1,0,0,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=r*0.1;x.stroke();x.restore();}
+const SIL='#c9d3e3',BRZ='#cd7f32';
+function frame(t,tag='ЕНПФ'){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#0d1730');g.addColorStop(1,'#05080f');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.save();x.strokeStyle='rgba(120,160,255,.06)';x.lineWidth=2;for(let k=-20;k<30;k++){x.beginPath();x.moveTo(k*90+(t*20)%90,0);x.lineTo(k*90-600+(t*20)%90,1920);x.stroke();}x.restore();
+ const sw=((t*0.25)%1)*1800-400;const lg=x.createLinearGradient(sw,0,sw+400,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(0.5,'rgba(255,255,255,.04)');lg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=lg;x.fillRect(0,0,1080,1920);
+ x.fillStyle=RED;T.rr(60,70,250,64,12);x.fill();T.text('FACTUM',185,103,{size:34,color:'#fff'});x.fillStyle='rgba(255,255,255,.1)';T.rr(320,70,260,64,12);x.fill();T.text(tag,450,103,{size:30,font:'M',weight:800,color:'#fff'});
+ x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,1800,1080,70);x.fillStyle=RED;x.fillRect(0,1800,12,70);
+ const tk='ЕНПФ  ·  ТВОЯ ПЕНСИЯ В ЦИФРАХ  ·  ДАННЫЕ ЕНПФ, НБРК, БНС  ·  ';x.save();x.beginPath();x.rect(12,1800,1068,70);x.clip();x.font='800 32px M, '+T.EMO;const tw=x.measureText(tk).width;const off=(t*120)%tw;for(let k=0;k<3;k++)T.text(tk,40-off+k*tw,1836,{size:32,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.restore();}
+function src(s){T.text(s,540,1750,{size:28,font:'M',weight:800,color:MUTE});}
+function row(Y,flag,name,cols,p,hi){panel(70,Y-70,940,140,p,hi?'rgba(245,197,66,.14)':'rgba(255,255,255,.07)');if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(flag,140,Y,{size:70});T.text(name,210,Y,{size:38,align:'left'});cols.forEach((v,i)=>{T.text(String(v[0]),v[1],Y,{size:v[2]||64,color:v[3]||'#fff'});});x.restore();}
+function vsRow(Y,label,uz,kz,lt,dl){const p=P(lt,0.4,dl);panel(70,Y-110,940,220,p);if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(label,540,Y-60,{size:34,font:'M',weight:800,color:MUTE});T.text('🇰🇿',170,Y+30,{size:76});T.text(String(kz),330,Y+30,{size:96,color:KZC});
+ T.text('🇺🇿',910,Y+30,{size:76});T.text(String(uz),750,Y+30,{size:96,color:UZC});T.text('🥇',540,Y+30,{size:70});x.restore();}
+function bigNum(s,Y,col,lt,dl=0,size=360){const p=back(cl((lt-dl)/0.35),2);if(p<=0)return;x.save();x.translate(540,Y);x.scale(p,p);T.text(s,0,0,{size,color:col});x.restore();}
+function stampT(s,Y,lt,dl,col=RED,size=70){if(lt<dl)return;const p=back(cl((lt-dl)/0.3),2.5);x.save();x.translate(540,Y);x.rotate(-0.04);x.scale(2-p,2-p);x.globalAlpha=cl((lt-dl)/0.15);
+ x.font=`900 ${size}px U9`;const w=x.measureText(s).width+90;x.strokeStyle=col;x.lineWidth=12;T.rr(-w/2,-size*0.95,w,size*1.9,18);x.stroke();T.text(s,0,4,{size,color:col});x.restore();}
+function head(s,Y,lt,col='#fff',size=78,dl=0){txt(s,540,Y,{size,color:col,p:P(lt,0.35,dl)});}
+
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/[ ,]/g,' ');
+function donut(X,Y,R,parts,p,lw=90){let a=-Math.PI/2;for(const [v,col] of parts){const b=a+v*2*Math.PI*p;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.arc(X,Y,R,a,b);x.stroke();a=b;}}
+function coin(X,Y,r,sym='₸'){x.save();const g=x.createRadialGradient(X-r*0.3,Y-r*0.3,r*0.1,X,Y,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,GOLD);x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=r*0.1;x.stroke();T.text(sym,X,Y+2,{size:r*1.1,color:'#7a5a00'});x.restore();}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.04]),[[A[1],0.3,10],[C[1],0.3,8],[D[2],0.3,8]]);
+ if(id==='hook'){frame(t,'ЕНПФ');T.text('ПЕНСИОННЫЕ НАКОПЛЕНИЯ',540,250,{size:46,color:GOLD});
+  for(let k=0;k<14;k++){const r=T.rnd(k+3);coin(160+r()*760,1020+((t*90+r()*500)%380),36+r()*20);}
+  T.text('≈29',540,620,{size:300,color:'#fff'});T.text('трлн ₸',540,850,{size:110,color:GOLD});
+  panel(90,1520,900,200,1,'rgba(255,59,79,.15)',RED);T.text('а пенсия оттуда — 39 000 ₸',540,1620,{size:50,color:'#fff'});}
+ else if(id==='pay'){frame(t,'ЕНПФ');head('СРЕДНЯЯ ВЫПЛАТА ИЗ ЕНПФ',250,lt,GOLD,46);const n=39000*ease(cl(lt/1.2));bigNum(fmt(n),760,'#fff',lt,0,200);head('₸ в месяц',960,lt,GOLD,80,0.2);src('ЕНПФ: в среднем 39 008–39 040 ₸, 2026');}
+ else if(id==='mzp'){frame(t,'СРАВНИ');head('ВЫПЛАТА vs МЗП',250,lt,GOLD,54);
+  const p=ease(cl(lt/1.0));[[85000,'МЗП 2026',KZC],[39000,'пенсия из ЕНПФ',RED]].forEach(([v,l,col],i)=>{const Y=620+i*360;panel(70,Y-120,940,300,P(lt,0.4,i*0.2));const w=v/85000*800*p;x.fillStyle=col;T.rr(140,Y,Math.max(10,w),110,20);x.fill();
+   T.text(l,140,Y-50,{size:40,font:'M',weight:800,align:'left',color:'#fff'});T.text(fmt(v)+' ₸',140+Math.max(10,w)-20,Y+56,{size:48,align:'right',color:'#05080f'});});
+  head('меньше половины',1450,lt,RED,80,0.8);}
+ else if(id==='opv'){frame(t,'ВЗНОСЫ');head('ТВОЯ ЗАРПЛАТА',250,lt,'#fff',62);const p=ease(cl(lt/1.0));
+  panel(70,420,940,360,1);x.fillStyle=KZC;T.rr(120,520,840*0.9,160,24);x.fill();x.fillStyle=GOLD;T.rr(120+840*0.9,520,840*0.1*p,160,24);x.fill();
+  T.text('90%',120+840*0.45,600,{size:70,color:'#05080f'});if(p>0.5)T.text('10%',120+840*0.95,600,{size:40,color:'#05080f'});
+  if(lt>0.6){x.strokeStyle=GOLD;x.lineWidth=10;x.beginPath();x.moveTo(1000,700);x.quadraticCurveTo(1000,900,760,1000);x.stroke();}
+  txt('10% → ЕНПФ',540,1080,{size:96,color:GOLD,p:P(lt,0.4,0.6)});txt('каждый месяц · ОПВ',540,1220,{size:44,font:'M',weight:800,color:MUTE,p:P(lt,0.4,0.8)});}
+ else if(id==='opvr'){frame(t,'ВЗНОСЫ');head('+ РАБОТОДАТЕЛЬ',260,lt,'#fff',66);bigNum('3,5%',760,GOLD,lt,0,260);head('с 1 января 2026',1000,lt,'#fff',58,0.2);txt('было 2,5% · ОПВР',540,1120,{size:44,font:'M',weight:800,color:MUTE,p:P(lt,0.4,0.4)});}
+ else if(id==='grow'){frame(t,'ОЖИДАНИЕ');head('ДЕНЬГИ ЛЕЖАТ ДЕСЯТИЛЕТИЯМИ',250,lt,GOLD,44);const p=ease(cl(lt/1.6));
+  x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=4;x.beginPath();x.moveTo(140,1400);x.lineTo(960,1400);x.moveTo(140,1400);x.lineTo(140,500);x.stroke();
+  x.strokeStyle=UZC;x.lineWidth=14;x.beginPath();for(let k=0;k<=60*p;k++){const X=140+k/60*820,Y=1400-Math.pow(k/60,1.6)*820;k?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();
+  txt('…и должны расти',540,1560,{size:70,color:'#fff',p:P(lt,0.4,0.6)});}
+ else if(id==='yield'||id==='infl'){frame(t,'ДОХОДНОСТЬ');head('12 МЕСЯЦЕВ ДО 1 ОКТЯБРЯ 2026',250,9,GOLD,40);
+  const pa=ease(cl((id==='yield'?lt:9)/1.0));const base=1500;x.fillStyle=UZC;T.rr(220,base-2.64*80*pa,240,2.64*80*pa,20);x.fill();T.text((2.64*pa).toFixed(2).replace('.',',')+'%',340,base-2.64*80*pa-70,{size:72,color:UZC});T.text('доходность',340,base+60,{size:36,font:'M',weight:800});
+  if(id==='infl'){const pb=ease(cl(lt/1.0));x.fillStyle=RED;T.rr(620,base-9.2*80*pb,240,9.2*80*pb,20);x.fill();T.text((9.2*pb).toFixed(1).replace('.',',')+'%',740,base-9.2*80*pb-70,{size:72,color:RED});T.text('инфляция',740,base+60,{size:36,font:'M',weight:800});}
+  src('ЕНПФ · Бюро нацстатистики (инфляция, ноябрь 2026)');}
+ else if(id==='million'){frame(t,'ГРУБЫЙ РАСЧЁТ');head('ТВОЙ 1 000 000 ₸ ЧЕРЕЗ ГОД',250,lt,GOLD,46);const n=1000000-60000*ease(cl((lt-0.5)/1.5));
+  bigNum(fmt(n),780,n<990000?RED:'#fff',lt,0,150);head('₸ по покупательной силе',960,lt,'#fff',48,0.2);txt('×1,0264 ÷ 1,092 ≈ 0,94',540,1100,{size:44,font:'M',weight:800,color:MUTE,p:P(lt,0.4,0.6)});
+  for(let k=0;k<8;k++){const r=T.rnd(k+20);const q=((lt*0.7+r())%1);x.globalAlpha=1-q;T.text('💸',200+r()*680,1250+q*400,{size:70});x.globalAlpha=1;}}
+ else if(id==='why'){frame(t);bigNum('?',800,GOLD,lt,0,520);head('ПОЧЕМУ ТАК',1220,lt,'#fff',88,0.1);}
+ else if(id==='usd'||id==='bonds'){frame(t,'КУДА ВЛОЖЕНЫ');head('ПЕНСИОННЫЙ ПОРТФЕЛЬ',250,9,GOLD,50);const p=ease(cl((id==='usd'?lt:9)/1.2));
+  if(id==='usd'){donut(540,800,300,[[0.41,'#3fae5a'],[0.59,'#33415e']],p);T.text('41%',540,770,{size:130,color:'#3fae5a'});T.text('в долларах 💵',540,900,{size:44,font:'M',weight:800});}
+  else{const q=ease(cl(lt/1.2));donut(540,800,300,[[0.4332,KZC],[0.5668,'#33415e']],q);T.text('43%',540,770,{size:130,color:KZC});T.text('облигации Минфина',540,900,{size:40,font:'M',weight:800});
+   txt('= в долг государству',540,1280,{size:66,color:GOLD,p:P(lt,0.4,0.6)});}
+  src('Структура портфеля ЕНПФ (НБРК), 1 июля 2026');}
+ else if(id==='rate'){frame(t,'КУРС');head('ДОЛЛАР В 2026',250,lt,GOLD,56);const p=ease(cl(lt/1.6));
+  x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=4;x.beginPath();x.moveTo(140,1300);x.lineTo(960,1300);x.stroke();
+  const pts=[511,466];x.setLineDash([28,18]);x.strokeStyle=RED;x.lineWidth=12;x.beginPath();x.moveTo(140,1300-(511-450)*11);x.lineTo(140+820*p,1300-(511-45*p-450)*11);x.stroke();x.setLineDash([]);
+  T.text('511',170,1300-(511-450)*11-70,{size:64,color:'#fff'});if(p>0.95)T.text('466',920,1300-(466-450)*11-70,{size:64,color:RED});
+  txt('−45 ₸ за доллар',540,1480,{size:72,color:RED,p:P(lt,0.4,1.2)});T.text('янв',170,1350,{size:30,font:'M',weight:800,color:MUTE});T.text('10 дек',920,1350,{size:30,font:'M',weight:800,color:MUTE});src('KASE: 511,26 (январь) → 466,43 (10.12.2026)');}
+ else if(id==='lock'){frame(t,'ПРАВИЛА');T.text('🔒',540,640,{size:280});head('до пенсии — только частично',1000,lt,'#fff',52,0.1);
+  ['🏠 жильё','🏥 лечение'].forEach((s,i)=>{panel(140+i*420,1120,380,150,P(lt,0.4,0.3+i*0.2));txt(s,330+i*420,1195,{size:50,p:P(lt,0.4,0.3+i*0.2)});});txt('и только сверх порога достаточности',540,1380,{size:40,font:'M',weight:800,color:MUTE,p:P(lt,0.4,0.7)});}
+ else if(id==='risk'){frame(t,'ВЫВОД');stampT('РИСКОВАННО',760,lt,0.1,RED,100);head('рассчитывать только на ЕНПФ',1080,lt,'#fff',52,0.3);}
+ else if(id==='q'){frame(t,'ВОПРОС');T.text('🏦',320,760,{size:220});T.text('или',540,760,{size:60,color:MUTE});T.text('🐷',760,760,{size:220});head('ЕНПФ или копишь сам?',1150,lt,GOLD,66,0.2);}
+ else {frame(t);const sc=0.85+0.15*back(cl(lt/0.4),2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';T.rr(-470,-260,940,520,40);x.fill();
+  T.text('На что ты',0,-140,{size:66,color:INK});T.text('рассчитываешь?',0,-40,{size:66,color:RED});T.text('🏦  vs  🐷',0,80,{size:70});T.text('пиши в комментариях 👇',0,180,{size:42,font:'M',weight:800,color:'#444'});x.restore();}
+ x.restore();T.vignette(0.22);T.grain(t,0.02);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−₸≈×÷:,%?!—'),document.fonts.load('800 40px M','0123456789 ·«»—+%×÷'),document.fonts.load(`40px ${T.EMO}`,'💸💵🔒🏠🏥🏦🐷👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
