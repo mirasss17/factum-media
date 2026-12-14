@@ -1,0 +1,119 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+
+
+
+
+
+// Семипалатинский полигон — documentary story
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;const [A,Bq,C,D,F]=[SH.b1,SH.b2,SH.b3,SH.b4,SH.b5];
+const SHOTS=[[0,'hook'],[A[1],'count'],[A[2],'same'],[Bq[0],'date'],[Bq[1],'first'],[Bq[2],'map'],
+ [C[0],'types'],[C[1],'boom65'],[C[2],'lake'],[C[3],'crater'],[C[4],'water'],[C[5],'atomic'],
+ [D[0],'people'],[D[1],'until'],[D[2],'dateq'],[F[0],'d91'],[F[1],'decree'],[F[2],'exact'],[F[3],'day'],[F[4],'tour'],[F[5],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.05)s=q;return [s[1],t-s[0]];}
+const GOLD='#f5c542',RED='#ff3b4f',UZC='#1eb53a',KZC='#00afca',INK='#0a0f1c',MUTE='#8fa3c4';
+const P=(lt,d=0.4,dl=0)=>ease(cl((lt-dl)/d));
+function txt(s,X,Y,o={}){const p=o.p===undefined?1:o.p;if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*40);T.text(s,X,Y,{size:o.size||60,color:o.color||'#fff',font:o.font,weight:o.weight,align:o.align});x.restore();}
+function panel(X,Y,w,h,p=1,col='rgba(255,255,255,.07)',edge='rgba(255,255,255,.18)'){if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*60);x.fillStyle=col;x.strokeStyle=edge;x.lineWidth=3;T.rr(X,Y,w,h,28);x.fill();x.stroke();x.restore();}
+function medal(X,Y,r,col=GOLD,p=1){if(p<=0)return;x.save();x.translate(X,Y);x.scale(p,p);x.fillStyle=RED;x.beginPath();x.moveTo(-r*0.5,-r*2.0);x.lineTo(-r*0.15,-r*0.8);x.lineTo(r*0.15,-r*0.8);x.lineTo(r*0.5,-r*2.0);x.fill();
+ const g=x.createRadialGradient(-r*0.3,-r*0.3,r*0.1,0,0,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=r*0.1;x.stroke();x.restore();}
+const SIL='#c9d3e3',BRZ='#cd7f32';
+function frame(t,tag='ИСТОРИЯ'){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#0d1730');g.addColorStop(1,'#05080f');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.save();x.strokeStyle='rgba(120,160,255,.06)';x.lineWidth=2;for(let k=-20;k<30;k++){x.beginPath();x.moveTo(k*90+(t*20)%90,0);x.lineTo(k*90-600+(t*20)%90,1920);x.stroke();}x.restore();
+ const sw=((t*0.25)%1)*1800-400;const lg=x.createLinearGradient(sw,0,sw+400,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(0.5,'rgba(255,255,255,.04)');lg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=lg;x.fillRect(0,0,1080,1920);
+ x.fillStyle=RED;T.rr(60,70,250,64,12);x.fill();T.text('FACTUM',185,103,{size:34,color:'#fff'});x.fillStyle='rgba(255,255,255,.1)';T.rr(320,70,260,64,12);x.fill();T.text(tag,450,103,{size:30,font:'M',weight:800,color:'#fff'});
+ x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,1800,1080,70);x.fillStyle=RED;x.fillRect(0,1800,12,70);
+ const tk='ИСТОРИЯ  ·  СЕМИПАЛАТИНСКИЙ ПОЛИГОН  ·  1949–1991  ·  456 ВЗРЫВОВ  ·  АБАЙСКАЯ ОБЛАСТЬ, КАЗАХСТАН  ·  ';x.save();x.beginPath();x.rect(12,1800,1068,70);x.clip();x.font='800 32px M, '+T.EMO;const tw=x.measureText(tk).width;const off=(t*120)%tw;for(let k=0;k<3;k++)T.text(tk,40-off+k*tw,1836,{size:32,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.restore();}
+function src(s){T.text(s,540,1750,{size:28,font:'M',weight:800,color:MUTE});}
+function row(Y,flag,name,cols,p,hi){panel(70,Y-70,940,140,p,hi?'rgba(245,197,66,.14)':'rgba(255,255,255,.07)');if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(flag,140,Y,{size:70});T.text(name,210,Y,{size:38,align:'left'});cols.forEach((v,i)=>{T.text(String(v[0]),v[1],Y,{size:v[2]||64,color:v[3]||'#fff'});});x.restore();}
+function vsRow(Y,label,uz,kz,lt,dl){const p=P(lt,0.4,dl);panel(70,Y-110,940,220,p);if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(label,540,Y-60,{size:34,font:'M',weight:800,color:MUTE});T.text('🇰🇿',170,Y+30,{size:76});T.text(String(kz),330,Y+30,{size:96,color:KZC});
+ T.text('🇺🇿',910,Y+30,{size:76});T.text(String(uz),750,Y+30,{size:96,color:UZC});T.text('🥇',540,Y+30,{size:70});x.restore();}
+function bigNum(s,Y,col,lt,dl=0,size=360){const p=back(cl((lt-dl)/0.35),2);if(p<=0)return;x.save();x.translate(540,Y);x.scale(p,p);T.text(s,0,0,{size,color:col});x.restore();}
+function stampT(s,Y,lt,dl,col=RED,size=70){if(lt<dl)return;const p=back(cl((lt-dl)/0.3),2.5);x.save();x.translate(540,Y);x.rotate(-0.04);x.scale(2-p,2-p);x.globalAlpha=cl((lt-dl)/0.15);
+ x.font=`900 ${size}px U9`;const w=x.measureText(s).width+90;x.strokeStyle=col;x.lineWidth=12;T.rr(-w/2,-size*0.95,w,size*1.9,18);x.stroke();T.text(s,0,4,{size,color:col});x.restore();}
+function head(s,Y,lt,col='#fff',size=78,dl=0){txt(s,540,Y,{size,color:col,p:P(lt,0.35,dl)});}
+
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/[ ,]/g,' ');
+function donut(X,Y,R,parts,p,lw=90){let a=-Math.PI/2;for(const [v,col] of parts){const b=a+v*2*Math.PI*p;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.arc(X,Y,R,a,b);x.stroke();a=b;}}
+function coin(X,Y,r,sym='₸'){x.save();const g=x.createRadialGradient(X-r*0.3,Y-r*0.3,r*0.1,X,Y,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,GOLD);x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=r*0.1;x.stroke();T.text(sym,X,Y+2,{size:r*1.1,color:'#7a5a00'});x.restore();}
+
+
+
+
+
+const ORG='#ff8a3d';
+function steppe(t,sky1='#2b3a55',sky2='#d9a066',gy=1250){const g=x.createLinearGradient(0,170,0,gy);g.addColorStop(0,sky1);g.addColorStop(1,sky2);x.fillStyle=g;x.fillRect(0,170,1080,gy-170);
+ const g2=x.createLinearGradient(0,gy,0,1800);g2.addColorStop(0,'#8a7340');g2.addColorStop(1,'#3d3218');x.fillStyle=g2;x.fillRect(0,gy,1080,1800-gy);
+ x.fillStyle='rgba(60,50,25,.5)';x.beginPath();x.moveTo(0,gy);for(let X=0;X<=1080;X+=60)x.lineTo(X,gy-20-30*Math.abs(Math.sin(X*0.01)));x.lineTo(1080,gy);x.fill();}
+function mushroom(X,gy,s,p,t){if(p<=0)return;x.save();x.translate(X,gy);x.scale(s,s);const h=520*ease(cl(p));
+ x.fillStyle=`rgba(255,${180+40*Math.sin(t*3)},120,.9)`;x.beginPath();x.moveTo(-40,0);x.quadraticCurveTo(-30,-h*0.5,-50,-h);x.lineTo(50,-h);x.quadraticCurveTo(30,-h*0.5,40,0);x.fill();
+ for(let k=0;k<9;k++){const a=k/9*Math.PI*2+t*0.3;const r=150*ease(cl(p*1.3));x.fillStyle=k%2?'rgba(255,170,90,.85)':'rgba(255,220,160,.9)';x.beginPath();x.arc(Math.cos(a)*r*0.9,-h-40+Math.sin(a)*r*0.35,r*0.55,0,7);x.fill();}
+ x.fillStyle='rgba(255,255,220,.95)';x.beginPath();x.arc(0,-h-40,90*ease(cl(p*1.3)),0,7);x.fill();
+ x.fillStyle='rgba(210,190,150,.6)';for(let k=0;k<10;k++){x.beginPath();x.arc((k-4.5)*60*ease(cl(p)),-10,60,0,7);x.fill();}x.restore();}
+function flash(lt){const f=cl(1-lt/0.5);if(f>0){x.fillStyle=`rgba(255,250,230,${f*0.8})`;x.fillRect(0,0,1080,1920);}}
+function cal(X,Y,d,m,y,p=1,col=RED){if(p<=0)return;x.save();x.translate(X,Y);x.scale(p,p);x.fillStyle='#fff';T.rr(-170,-190,340,380,28);x.fill();x.fillStyle=col;T.rr(-170,-190,340,100,28);x.fill();x.fillRect(-170,-120,340,30);
+ T.text(m,0,-138,{size:40,color:'#fff'});T.text(d,0,30,{size:150,color:INK});T.text(y,0,140,{size:50,color:'#555'});x.restore();}
+function stamp2(s,Y,lt,dl,col,size){stampT(s,Y,lt,dl,col,size);}
+function dark(){x.fillStyle='rgba(5,8,15,.55)';x.fillRect(0,170,1080,1630);}
+function crowd(n,p){for(let k=0;k<n;k++){const r=T.rnd(k+21);if(r()>p)continue;const X=80+(k%24)*39,Y=820+Math.floor(k/24)*70;x.fillStyle='rgba(255,138,61,.85)';x.beginPath();x.arc(X,Y,12,0,7);x.fill();x.fillRect(X-12,Y+14,24,32);}}
+
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.04]),[[Bq[1],0.6,18],[C[1],0.5,14],[F[1],0.4,10]]);
+ if(id==='hook'||id==='count'){frame(t);steppe(t);mushroom(540,1250,1.0,0.6+t*0.15,t);dark();
+  T.text('456',540,520,{size:260,color:ORG});T.text('АТОМНЫХ ВЗРЫВОВ',540,680,{size:70,color:'#fff'});T.text('в казахской степи · 40 лет',540,780,{size:44,font:'M',weight:800,color:'#dfe7f5'});
+  if(id==='count'){const n=Math.round(456*ease(cl(lt/2.6)));panel(110,1300,860,300,1,'rgba(5,8,15,.8)');for(let k=0;k<n;k++){x.fillStyle=ORG;x.fillRect(150+(k%38)*21,1330+Math.floor(k/38)*20,14,14);}
+   T.text(n+' раз',540,1660,{size:56,color:GOLD});}src('МИД РК · NTI · zakon.kz');}
+ else if(id==='same'){frame(t);dark();T.text('А ЗАКРЫЛИ',540,330,{size:90,color:'#fff'});T.text('В ТОТ ЖЕ ДЕНЬ,',540,450,{size:80,color:GOLD});T.text('когда всё началось',540,550,{size:56,color:'#fff'});
+  cal(540,1000,'?','АВГУСТ','????',back(cl(lt/0.4),2));}
+ else if(id==='date'){frame(t,'1949');dark();const s='29.08.1949';const n=Math.floor(cl(lt/1.2)*s.length);T.text(s.slice(0,n),540,820,{size:150,color:'#fff'});
+  txt('Семипалатинск · Казахская ССР',540,1000,{size:46,font:'M',weight:800,color:MUTE,p:P(lt,0.4,0.8)});}
+ else if(id==='first'){frame(t,'1949');steppe(t,'#1d2840','#e0a060');mushroom(540,1250,1.15,lt/2.2,t);flash(lt);
+  x.fillStyle='rgba(5,8,15,.7)';T.rr(60,190,960,230,28);x.fill();T.text('ПЕРВАЯ СОВЕТСКАЯ',540,270,{size:64,color:'#fff'});T.text('АТОМНАЯ БОМБА',540,370,{size:72,color:ORG});src('МИД РК · zakon.kz');}
+ else if(id==='map'){frame(t,'ПОЛИГОН');x.save();x.fillStyle='rgba(0,175,202,.12)';x.strokeStyle=KZC;x.lineWidth=6;x.beginPath();
+  const pts=[[150,700],[330,600],[560,620],[760,560],[930,640],[960,820],[860,960],[700,1000],[560,1100],[380,1080],[230,980],[130,860]];pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();x.fill();x.stroke();x.restore();
+  T.text('🇰🇿',540,500,{size:70});const pp=back(cl((lt-0.2)/0.5),2);x.save();x.translate(800,700);x.scale(pp,pp);x.fillStyle='rgba(255,138,61,.6)';x.strokeStyle=ORG;x.lineWidth=5;x.beginPath();x.ellipse(0,0,80,55,0.3,0,7);x.fill();x.stroke();x.restore();
+  T.text('☢️',800,700,{size:60});txt('18 500 км²',540,1280,{size:130,color:ORG,p:P(lt,0.4,0.6)});txt('степи — площадь полигона',540,1400,{size:46,font:'M',weight:800,p:P(lt,0.4,0.9)});src('forbes.kz · gazeta.ru');}
+ else if(id==='types'){frame(t,'ИСПЫТАНИЯ');T.text('ВЗРЫВАЛИ',540,300,{size:90,color:'#fff'});
+  [['💥','в воздухе',ORG],['🔥','на земле',GOLD],['⛏️','под землёй',RED]].forEach(([e,s,col],i)=>{const p=P(lt,0.3,i*0.8);panel(110,450+i*330,860,260,p);if(p<=0)return;x.save();x.globalAlpha=p;T.text(e,250,580+i*330,{size:120});T.text(s,370,580+i*330,{size:70,color:col,align:'left'});x.restore();});src('МИД РК · NTI');}
+ else if(id==='boom65'||id==='lake'){frame(t,'1965');steppe(t,'#22304a','#9fb3c8',1100);const p=id==='boom65'?cl(lt/2.5):1;
+  x.fillStyle='rgba(120,100,60,.95)';for(let k=0;k<30;k++){const r=T.rnd(k+5);const a=-Math.PI*r();const d=500*p*(0.4+r());x.beginPath();x.arc(540+Math.cos(a)*d*0.8,1100+Math.sin(a)*d,20+r()*30,0,7);x.fill();}
+  x.fillStyle='#2a2112';x.beginPath();x.ellipse(540,1180,360*ease(p),110*ease(p),0,0,7);x.fill();
+  T.text('15 января 1965',540,300,{size:72,color:'#fff'});txt('взрыв под землёй · 178 м',540,400,{size:42,font:'M',weight:800,color:MUTE,p:1});
+  if(id==='lake')bigNum('= ОЗЕРО',1500,GOLD,lt,0,120);src('zakon.kz · bes.media · nnc.kz');}
+ else if(id==='crater'||id==='water'){frame(t,'1965');steppe(t,'#22304a','#9fb3c8',1100);x.fillStyle='#2a2112';x.beginPath();x.ellipse(540,1180,360,110,0,0,7);x.fill();
+  if(id==='water'){const w=ease(cl(lt/1.2));x.fillStyle='#2f7fc4';x.beginPath();x.ellipse(540,1180,340*w,100*w,0,0,7);x.fill();}
+  x.strokeStyle=GOLD;x.lineWidth=6;x.beginPath();x.moveTo(180,1340);x.lineTo(900,1340);x.moveTo(180,1310);x.lineTo(180,1370);x.moveTo(900,1310);x.lineTo(900,1370);x.stroke();
+  T.text('≈ 400 м',540,1420,{size:80,color:GOLD});T.text(id==='crater'?'ВОРОНКА':'ЕЁ ЗАПОЛНИЛА ВОДА',540,330,{size:id==='crater'?110:62,color:'#fff'});src('zakon.kz · bes.media');}
+ else if(id==='atomic'){frame(t,'ЧАГАН');steppe(t,'#22304a','#9fb3c8',1100);x.fillStyle='#2f7fc4';x.beginPath();x.ellipse(540,1180,340,100,0,0,7);x.fill();
+  T.text('☢️',540,700,{size:200});stampT('«АТОМНОЕ ОЗЕРО»',1520,lt,0.4,ORG,72);txt('Чаган · до сих пор существует',540,350,{size:42,color:'#fff',p:1});src('bes.media · zakon.kz');}
+ else if(id==='people'){frame(t,'ЛЮДИ');dark();T.text('40 ЛЕТ РАДИАЦИИ',540,330,{size:70,color:'#fff'});crowd(240,ease(cl(lt/2.5)));
+  txt('СОТНИ ТЫСЯЧ ЛЮДЕЙ',540,1600,{size:70,color:ORG,p:P(lt,0.4,1.4)});src('ООН · inform.kz');}
+ else if(id==='until'){frame(t,'1949–1989');T.text('ИСПЫТАНИЯ',540,330,{size:96,color:'#fff'});const p=ease(cl(lt/2.2));x.fillStyle='rgba(255,255,255,.15)';x.fillRect(120,880,840,16);x.fillStyle=ORG;x.fillRect(120,880,840*p,16);
+  T.text('1949',150,980,{size:64,color:'#fff'});if(p>0.95)T.text('1989',930,980,{size:64,color:ORG});for(let k=0;k<40;k++){if(k/40>p)break;x.fillStyle=ORG;x.beginPath();x.arc(120+k*21.5,860-(k%3)*18,6,0,7);x.fill();}
+  txt('до осени 1989-го',540,1200,{size:66,color:GOLD,p:P(lt,0.4,1.6)});src('МИД РК · forbes.kz');}
+ else if(id==='dateq'){frame(t);dark();const f=Math.floor(t*12)%4;cal(540,900,['?','2','9','?'][f],'АВГУСТ','19??',1,ORG);txt('А потом наступила дата…',540,1300,{size:60,color:'#fff',p:P(lt,0.3)});}
+ else if(id==='d91'){frame(t,'1991');dark();cal(540,880,'29','АВГУСТ','1991',back(cl(lt/0.4),2),KZC);}
+ else if(id==='decree'){frame(t,'1991');dark();cal(540,700,'29','АВГУСТ','1991',1,KZC);T.text('УКАЗ',540,1060,{size:90,color:'#fff'});stampT('ПОЛИГОН ЗАКРЫТ',1300,lt,0.4,RED,80);src('МИД РК · zakon.kz · UN News');}
+ else if(id==='exact'||id==='day'){frame(t,'ДЕНЬ В ДЕНЬ');dark();cal(290,760,'29','АВГУСТ','1949',1,RED);cal(790,760,'29','АВГУСТ','1991',1,KZC);
+  T.text('первый взрыв',290,1000,{size:38,font:'M',weight:800,color:'#fff'});T.text('закрытие',790,1000,{size:38,font:'M',weight:800,color:'#fff'});
+  if(id==='exact'){const n=Math.round(42*ease(cl(lt/2)));bigNum(n+' ГОДА',1250,GOLD,lt,0.2,130);}
+  else{T.text('42 ГОДА',540,1250,{size:130,color:GOLD});stampT('ДЕНЬ В ДЕНЬ',1500,lt,0.05,ORG,90);}}
+ else if(id==='tour'){frame(t,'ВОПРОС');steppe(t,'#22304a','#9fb3c8',1100);x.fillStyle='#2f7fc4';x.beginPath();x.ellipse(540,1180,340,100,0,0,7);x.fill();
+  x.fillStyle='rgba(5,8,15,.65)';T.rr(60,230,960,420,30);x.fill();T.text('Открывать для',540,350,{size:70,color:'#fff'});T.text('ТУРИСТОВ?',540,480,{size:100,color:GOLD});T.text('🏕️  или  🚫',540,590,{size:60});}
+ else {frame(t);const sc=0.85+0.15*back(cl(lt/0.4),2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';T.rr(-470,-280,940,560,40);x.fill();
+  T.text('Такие места —',0,-160,{size:62,color:INK});T.text('для туристов?',0,-60,{size:72,color:RED});T.text('💬',0,70,{size:100});T.text('пиши в комментариях 👇',0,190,{size:44,font:'M',weight:800,color:'#444'});x.restore();}
+ x.restore();T.vignette(0.25);T.grain(t,0.035);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−≈.,«»?!—'),document.fonts.load('800 40px M','0123456789 ·«»—_>'),document.fonts.load(`40px ${T.EMO}`,'☢️🇰🇿📅💬👇❓🏕️🚫')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
