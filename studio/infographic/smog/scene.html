@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+
+
+
+
+
+
+// Смог Алматы — broadcast infographic
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;const [A,Bq,C,D,F,G]=[SH.b1,SH.b2,SH.b3,SH.b4,SH.b5,SH.b6];
+const SHOTS=[[0,'hook'],[A[1],'never'],[Bq[0],'aai'],[Bq[1],'pm'],[C[0],'dec'],[C[2],'peak'],[D[0],'district'],[F[0],'cars'],[F[1],'valley'],[G[0],'now'],[G[2],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.05)s=q;return [s[1],t-s[0]];}
+const GOLD='#f5c542',RED='#ff3b4f',UZC='#1eb53a',KZC='#00afca',INK='#0a0f1c',MUTE='#8fa3c4';
+const P=(lt,d=0.4,dl=0)=>ease(cl((lt-dl)/d));
+function txt(s,X,Y,o={}){const p=o.p===undefined?1:o.p;if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*40);T.text(s,X,Y,{size:o.size||60,color:o.color||'#fff',font:o.font,weight:o.weight,align:o.align});x.restore();}
+function panel(X,Y,w,h,p=1,col='rgba(255,255,255,.07)',edge='rgba(255,255,255,.18)'){if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*60);x.fillStyle=col;x.strokeStyle=edge;x.lineWidth=3;T.rr(X,Y,w,h,28);x.fill();x.stroke();x.restore();}
+function medal(X,Y,r,col=GOLD,p=1){if(p<=0)return;x.save();x.translate(X,Y);x.scale(p,p);x.fillStyle=RED;x.beginPath();x.moveTo(-r*0.5,-r*2.0);x.lineTo(-r*0.15,-r*0.8);x.lineTo(r*0.15,-r*0.8);x.lineTo(r*0.5,-r*2.0);x.fill();
+ const g=x.createRadialGradient(-r*0.3,-r*0.3,r*0.1,0,0,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=r*0.1;x.stroke();x.restore();}
+const SIL='#c9d3e3',BRZ='#cd7f32';
+function frame(t,tag='ВОЗДУХ'){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#0d1730');g.addColorStop(1,'#05080f');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.save();x.strokeStyle='rgba(120,160,255,.06)';x.lineWidth=2;for(let k=-20;k<30;k++){x.beginPath();x.moveTo(k*90+(t*20)%90,0);x.lineTo(k*90-600+(t*20)%90,1920);x.stroke();}x.restore();
+ const sw=((t*0.25)%1)*1800-400;const lg=x.createLinearGradient(sw,0,sw+400,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(0.5,'rgba(255,255,255,.04)');lg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=lg;x.fillRect(0,0,1080,1920);
+ x.fillStyle=RED;T.rr(60,70,250,64,12);x.fill();T.text('FACTUM',185,103,{size:34,color:'#fff'});x.fillStyle='rgba(255,255,255,.1)';T.rr(320,70,260,64,12);x.fill();T.text(tag,450,103,{size:30,font:'M',weight:800,color:'#fff'});
+ x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,1800,1080,70);x.fillStyle=RED;x.fillRect(0,1800,12,70);
+ const tk='СМОГ В АЛМАТЫ  ·  518 СИГАРЕТ В ГОД  ·  PM2.5 В 6 РАЗ ВЫШЕ НОРМЫ ВОЗ  ·  7 ДЕКАБРЯ — 145 МКГ  ·  ';x.save();x.beginPath();x.rect(12,1800,1068,70);x.clip();x.font='800 32px M, '+T.EMO;const tw=x.measureText(tk).width;const off=(t*120)%tw;for(let k=0;k<3;k++)T.text(tk,40-off+k*tw,1836,{size:32,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.restore();}
+function src(s){T.text(s,540,1750,{size:28,font:'M',weight:800,color:MUTE});}
+function row(Y,flag,name,cols,p,hi){panel(70,Y-70,940,140,p,hi?'rgba(245,197,66,.14)':'rgba(255,255,255,.07)');if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(flag,140,Y,{size:70});T.text(name,210,Y,{size:38,align:'left'});cols.forEach((v,i)=>{T.text(String(v[0]),v[1],Y,{size:v[2]||64,color:v[3]||'#fff'});});x.restore();}
+function vsRow(Y,label,uz,kz,lt,dl){const p=P(lt,0.4,dl);panel(70,Y-110,940,220,p);if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(label,540,Y-60,{size:34,font:'M',weight:800,color:MUTE});T.text('🇰🇿',170,Y+30,{size:76});T.text(String(kz),330,Y+30,{size:96,color:KZC});
+ T.text('🇺🇿',910,Y+30,{size:76});T.text(String(uz),750,Y+30,{size:96,color:UZC});T.text('🥇',540,Y+30,{size:70});x.restore();}
+function bigNum(s,Y,col,lt,dl=0,size=360){const p=back(cl((lt-dl)/0.35),2);if(p<=0)return;x.save();x.translate(540,Y);x.scale(p,p);T.text(s,0,0,{size,color:col});x.restore();}
+function stampT(s,Y,lt,dl,col=RED,size=70){if(lt<dl)return;const p=back(cl((lt-dl)/0.3),2.5);x.save();x.translate(540,Y);x.rotate(-0.04);x.scale(2-p,2-p);x.globalAlpha=cl((lt-dl)/0.15);
+ x.font=`900 ${size}px U9`;const w=x.measureText(s).width+90;x.strokeStyle=col;x.lineWidth=12;T.rr(-w/2,-size*0.95,w,size*1.9,18);x.stroke();T.text(s,0,4,{size,color:col});x.restore();}
+function head(s,Y,lt,col='#fff',size=78,dl=0){txt(s,540,Y,{size,color:col,p:P(lt,0.35,dl)});}
+
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/[ ,]/g,' ');
+function donut(X,Y,R,parts,p,lw=90){let a=-Math.PI/2;for(const [v,col] of parts){const b=a+v*2*Math.PI*p;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.arc(X,Y,R,a,b);x.stroke();a=b;}}
+function coin(X,Y,r,sym='₸'){x.save();const g=x.createRadialGradient(X-r*0.3,Y-r*0.3,r*0.1,X,Y,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,GOLD);x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=r*0.1;x.stroke();T.text(sym,X,Y+2,{size:r*1.1,color:'#7a5a00'});x.restore();}
+
+
+
+
+const GRN='#2ee59d',PUR='#8b5cf6';
+function card(col,t){x.save();x.globalAlpha=0.22;const g=x.createRadialGradient(540,700,50,540,900,1100);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,170,1080,1630);x.restore();
+ x.save();x.globalAlpha=0.12;x.fillStyle=col;for(let k=0;k<6;k++){const r=T.rnd(k+3);x.beginPath();x.arc(r()*1080,300+r()*1400+Math.sin(t+k)*30,80+r()*160,0,7);x.fill();}x.restore();}
+function chip(s,Y,col){x.font='800 34px M';const w=x.measureText(s).width+60;x.fillStyle=col;T.rr(540-w/2,Y-34,w,68,34);x.fill();T.text(s,540,Y+2,{size:34,font:'M',weight:800,color:INK});}
+const INF=[['Инфляция, год','9,2',9.2,'#fff'],['Продукты','6,9',6.9,GRN],['Товары','10,3',10.3,GOLD],['Услуги','11,3',11.3,RED]];
+function inflChart(n,lt){T.text('ЦЕНЫ ЗА ГОД',540,290,{size:80,color:'#fff'});txt('ноябрь 2026 к ноябрю 2025',540,375,{size:36,font:'M',weight:800,color:MUTE,p:1});
+ INF.forEach(([l,v,f,col],i)=>{if(i>n)return;const Y=560+i*290;const p=i===n?ease(cl(lt/0.9)):1;const w=760*f/11.3*p;
+  T.text(l,110,Y-55,{size:44,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.fillStyle=col;T.rr(110,Y-10,Math.max(4,w),120,18);x.fill();if(p>0.4)T.text('+'+v+'%',Math.max(330,110+w-24),Y+52,{size:64,color:INK,align:'right'});});
+ src('stat.gov.kz · kapital.kz · sputnik.kz');}
+
+
+
+
+
+const ORG2='#ff8a3d',SMK='#9aa3b2';
+function cig(X,Y,s,rot=0){x.save();x.translate(X,Y);x.rotate(rot);x.scale(s,s);x.fillStyle='#f4f1ea';x.fillRect(-60,-9,90,18);x.fillStyle='#e0a050';x.fillRect(30,-9,30,18);x.fillStyle='#ff6a2a';x.fillRect(-66,-9,8,18);x.restore();}
+function smog(t,a=0.5,y0=0){x.save();for(let k=0;k<14;k++){const r=T.rnd(k+77);const X=((r()*1400+t*(15+r()*25))%1400)-160,Y=y0+300+r()*1300;const g=x.createRadialGradient(X,Y,10,X,Y,220+r()*200);g.addColorStop(0,`rgba(150,140,130,${a*0.55})`);g.addColorStop(1,'rgba(150,140,130,0)');x.fillStyle=g;x.fillRect(X-450,Y-450,900,900);}x.restore();}
+function mountains(Y,col='#2b3550'){x.fillStyle=col;x.beginPath();x.moveTo(0,Y);x.lineTo(140,Y-260);x.lineTo(280,Y-120);x.lineTo(430,Y-380);x.lineTo(600,Y-160);x.lineTo(760,Y-340);x.lineTo(900,Y-140);x.lineTo(1080,Y-300);x.lineTo(1080,Y+200);x.lineTo(0,Y+200);x.closePath();x.fill();
+ x.fillStyle='#e8eef7';for(const [px,py] of [[430,Y-380],[760,Y-340],[140,Y-260],[1080,Y-300]]){x.beginPath();x.moveTo(px-45,py+60);x.lineTo(px,py);x.lineTo(px+45,py+60);x.closePath();x.fill();}}
+function city(Y){for(let k=0;k<16;k++){const r=T.rnd(k+5);const w=50+r()*40,h=80+r()*220;x.fillStyle='#1a2236';x.fillRect(k*70,Y-h,w,h);x.fillStyle='rgba(255,210,63,.7)';for(let q=0;q<h/45;q++)if(r()>0.55)x.fillRect(k*70+12,Y-h+15+q*45,12,18);}}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.04]),[[C[2],0.4,10],[A[1],0.3,8]]);
+ if(id==='hook'||id==='never'){frame(t,'АЛМАТЫ');mountains(1500,'#262d40');city(1560);x.fillStyle='#0b0f1a';x.fillRect(0,1560,1080,240);smog(t,0.9);
+  const n=518;T.text(String(n),540,560,{size:300,color:GOLD});T.text('СИГАРЕТ ЗА ГОД',540,750,{size:70,color:'#fff'});
+  for(let k=0;k<18;k++){const r=T.rnd(k+3);cig(160+(k%6)*150,930+Math.floor(k/6)*70+Math.sin(t*2+k)*6,1.1,r()*0.4-0.2);}
+  txt('каждый житель Алматы',540,380,{size:44,font:'M',weight:800,color:'#dfe7f5',p:1});
+  if(id==='never')stampT('ДАЖЕ НЕКУРЯЩИЙ 🚭',1300,lt,0.1,RED,56);src('Almaty Air Initiative · nur.kz · inform.kz');}
+ else if(id==='aai'){frame(t,'ИСТОЧНИК');card(PUR,t);T.text('🔬',540,640,{size:200});head('ALMATY AIR',900,lt,'#fff',90,0.1);head('INITIATIVE',1010,lt,GOLD,90,0.25);
+  txt('мониторинг воздуха · итоги 2025 года',540,1160,{size:42,font:'M',weight:800,color:'#dfe7f5',p:P(lt,0.4,0.5)});src('Almaty Air Initiative · nur.kz · inform.kz');}
+ else if(id==='pm'){frame(t,'PM2.5');card(ORG2,t);T.text('СРЕДНЕГОДОВОЙ PM2.5',540,290,{size:60,color:'#fff'});txt('мкг/м³ · 2025 год',540,370,{size:38,font:'M',weight:800,color:MUTE,p:1});
+  const X1=Bq[2]-Bq[1];const hW=760*5/31.2,hA=760*ease(cl(lt/1.2));
+  T.text('Норма ВОЗ',110,560,{size:44,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.fillStyle=GRN;T.rr(110,600,hW,120,18);x.fill();T.text('5',110+hW+30,662,{size:70,color:GRN,align:'left'});
+  T.text('Алматы',110,860,{size:44,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.fillStyle=RED;T.rr(110,900,Math.max(6,hA),120,18);x.fill();if(lt>0.6)T.text('31,2',110+hA-24,962,{size:70,color:INK,align:'right'});
+  if(lt>X1)bigNum('×6',1350,RED,lt,X1,300);src('Almaty Air Initiative · ВОЗ · nur.kz');}
+ else if(id==='dec'){frame(t,'ДЕКАБРЬ');x.fillStyle='rgba(60,50,40,.35)';x.fillRect(0,170,1080,1630);smog(t,0.7);T.text('ХУЖЕ ВСЕГО —',540,320,{size:70,color:'#fff'});T.text('ДЕКАБРЬ',540,460,{size:140,color:ORG2});if(lt<C[1]-C[0]+0.3)T.text('📅',540,850,{size:260});
+  const X1=C[1]-C[0];if(lt>X1){bigNum('62,4',820,ORG2,lt,X1,240);txt('мкг/м³ в среднем за месяц',540,980,{size:44,font:'M',weight:800,p:P(lt,0.4,X1+0.3)});txt('в 12 раз выше годовой нормы ВОЗ',540,1120,{size:46,color:'#fff',p:P(lt,0.4,X1+0.9)});}
+  src('Almaty Air Initiative · nur.kz · kursiv.media');}
+ else if(id==='peak'){frame(t,'7 ДЕКАБРЯ');x.fillStyle='rgba(70,40,30,.5)';x.fillRect(0,170,1080,1630);smog(t,1.0);T.text('7 ДЕКАБРЯ 2025',540,320,{size:76,color:'#fff'});txt('самый грязный день года',540,410,{size:42,font:'M',weight:800,color:'#dfe7f5',p:1});
+  T.text(String(Math.round(145*ease(cl(lt/1.2)))),540,800,{size:330,color:RED});T.text('мкг/м³',540,990,{size:80,color:RED});if(lt>1.4)stampT('≈ 10 СУТОЧНЫХ НОРМ ВОЗ',1260,lt,1.4,RED,48);src('Almaty Air Initiative · nur.kz');}
+ else if(id==='district'){frame(t,'РАЙОНЫ');card(RED,t);T.text('САМЫЙ ГРЯЗНЫЙ',540,300,{size:70,color:'#fff'});T.text('РАЙОН',540,400,{size:70,color:'#fff'});
+  const X1=D[1]-D[0];const p1=ease(cl(lt/1)),p2=ease(cl((lt-X1)/1));
+  T.text('Турксибский',110,640,{size:48,font:'M',weight:800,color:'#fff',align:'left'});x.fillStyle=RED;T.rr(110,680,Math.max(6,820*p1),150,20);x.fill();if(p1>0.5)T.text('×2',110+820*p1-30,758,{size:80,color:INK,align:'right'});
+  if(lt>X1){T.text('Бостандыкский',110,980,{size:48,font:'M',weight:800,color:'#fff',align:'left'});x.fillStyle=GRN;T.rr(110,1020,Math.max(6,400*p2),150,20);x.fill();}
+  if(lt>X1+1.2)txt('воздух вдвое грязнее',540,1380,{size:64,color:GOLD,p:P(lt,0.4,X1+1.2)});src('Almaty Air Initiative · nur.kz · inform.kz');}
+ else if(id==='cars'){frame(t,'ИСТОЧНИКИ');card(KZC,t);T.text('ОФИЦИАЛЬНО:',540,300,{size:66,color:'#fff'});T.text('🚗',540,700,{size:150});
+  x.lineCap='butt';donut(540,700,250,[[0.6,RED],[0.4,'rgba(255,255,255,.12)']],ease(cl(lt/1.4)),80);T.text('≈ 60%',540,1100,{size:150,color:RED});
+  txt('выбросов — автотранспорт',540,1250,{size:50,font:'M',weight:800,p:P(lt,0.4,0.8)});src('Управление экологии Алматы · zakon.kz · orda.kz');}
+ else if(id==='valley'){frame(t,'КОТЛОВИНА');const g=x.createLinearGradient(0,170,0,1800);g.addColorStop(0,'#3a5c8a');g.addColorStop(1,'#141a2a');x.fillStyle=g;x.fillRect(0,170,1080,1630);
+  x.fillStyle='#262d40';x.beginPath();x.moveTo(0,700);x.lineTo(200,1500);x.lineTo(880,1500);x.lineTo(1080,600);x.lineTo(1080,1800);x.lineTo(0,1800);x.closePath();x.fill();city(1500);
+  const lid=ease(cl(lt/1.5));x.save();x.globalAlpha=0.75*lid;const sg=x.createLinearGradient(0,1000,0,1500);sg.addColorStop(0,'rgba(138,125,106,.95)');sg.addColorStop(1,'rgba(138,125,106,.5)');x.fillStyle=sg;x.fillRect(0,1000+(1-lid)*500,1080,500*lid);x.restore();smog(t,0.5*lid,500);
+  T.text('ГОРОД В КОТЛОВИНЕ',540,320,{size:66,color:'#fff'});txt('нет ветра — смог висит над городом',540,410,{size:40,font:'M',weight:800,color:'#dfe7f5',p:P(lt,0.4,0.6)});
+  if(lt>1.2){x.save();x.strokeStyle=GOLD;x.lineWidth=8;x.setLineDash([20,14]);x.beginPath();x.moveTo(60,1000);x.lineTo(1020,1000);x.stroke();x.restore();T.text('«крышка» тёплого воздуха',540,960,{size:36,font:'M',weight:800,color:GOLD});}
+  src('timesca.com · RSC Environmental Science');}
+ else if(id==='now'){frame(t,'ВОПРОС');mountains(1500,'#262d40');city(1560);x.fillStyle='#0b0f1a';x.fillRect(0,1560,1080,240);smog(t,0.9);
+  T.text('СЕЙЧАС',540,420,{size:90,color:'#fff'});T.text('СНОВА ДЕКАБРЬ',540,560,{size:78,color:ORG2});if(lt>0.9)head('кто главный виновник?',780,lt,GOLD,62,0.9);}
+ else {frame(t);const sc=0.85+0.15*back(cl(lt/0.4),2);x.save();x.translate(540,900);x.scale(sc,sc);x.fillStyle='#fff';T.rr(-470,-280,940,560,40);x.fill();
+  T.text('Кто главный',0,-160,{size:62,color:INK});T.text('виновник смога?',0,-60,{size:62,color:RED});T.text('💬',0,70,{size:100});T.text('пиши в комментариях 👇',0,190,{size:44,font:'M',weight:800,color:'#444'});x.restore();}
+ x.restore();T.vignette(0.25);T.grain(t,0.035);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−≈.,«»?!—%×'),document.fonts.load('800 40px M','0123456789 ·«»—_>→³'),document.fonts.load(`40px ${T.EMO}`,'🚭🔬🚗💬👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
