@@ -1,0 +1,119 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Вайолет Джессоп — «Мисс Непотопляемая». Shots keyed to SH.
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;const B=SH;const INK='#1b1030';
+const SHOTS=[[0,'three'],[B.b1[1],'crash3'],[B.b1[2],'alive'],
+ [B.b2[0],'violet'],[B.b2[1],'port'],[B.b2[2],'hawke'],[B.b2[3],'hole'],
+ [B.b3[0],'titanic'],[B.b3[1],'age'],[B.b3[2],'boat16'],
+ [B.b4[0],'morning'],[B.b4[1],'gone'],[B.b4[2],'memoir'],
+ [B.b5[0],'y1916'],[B.b5[1],'war'],[B.b5[2],'nurse'],[B.b5[3],'mine'],
+ [B.b6[0],'brush'],[B.b6[1],'screws'],[B.b6[2],'jump'],
+ [B.b7[0],'rescue'],[B.b7[1],'again'],[B.b7[2],'why'],
+ [B.b8[0],'e3'],[B.b8[1],'e3b'],[B.b8[2],'e3c'],[B.b8[3],'q'],[B.b8[4],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0],i=0;for(let j=0;j<SHOTS.length;j++)if(t>=SHOTS[j][0]-0.05){s=SHOTS[j];i=j;}return [s[1],t-s[0],i];}
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||58,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:o.static});}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function floor(col,Y=1560){x.fillStyle=col;x.fillRect(0,Y,1080,1920-Y);}
+function stamp(s,X,Y,t0,t,rot,col='#e3263b',sz=86){if(t<t0)return;const p=back(cl((t-t0)/0.3),2.5);x.save();x.translate(X,Y);x.rotate(rot);x.scale(2-p,2-p);x.globalAlpha=cl((t-t0)/0.15);x.strokeStyle=col;x.lineWidth=14;
+ x.font=`900 ${sz}px U9`;const w=x.measureText(s).width+80;T.rr(-w/2,-80,w,160,20);x.stroke();T.text(s,0,4,{size:sz,color:col});x.restore();}
+
+function sea(t,Y=1300,col='#1e5fa8'){x.fillStyle=col;x.fillRect(0,Y,1080,1920-Y);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=5;for(let r=0;r<6;r++){x.beginPath();for(let k=0;k<=24;k++){const X=k*48,yy=Y+40+r*90+Math.sin(k*0.9+t*2+r)*12;k?x.lineTo(X,yy):x.moveTo(X,yy);}x.stroke();}}
+function clouds(t,n,seed,y0,y1,sp=60){const r=T.rnd(seed);for(let k=0;k<n;k++){const s=0.8+r()*1.6;T.cloud(((r()*1400-t*sp*(0.5+r()))%1400+1400)%1400-200,y0+r()*(y1-y0),s,0.9);}}
+function bubble(s1,s2,X,Y,w,h){x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=8;T.rr(X-w/2,Y-h/2,w,h,40);x.fill();x.stroke();x.beginPath();x.moveTo(X-60,Y+h/2-4);x.lineTo(X-110,Y+h/2+70);x.lineTo(X+10,Y+h/2-4);x.fill();x.stroke();
+ T.text(s1,X,Y-(s2?40:0),{size:50,color:INK});if(s2)T.text(s2,X,Y+45,{size:50,color:'#e3263b'});}
+
+// Violet: pink blob with stewardess cap (or nurse cap with red cross)
+function violet(t,X,Y,s,o={}){const nurse=o.nurse;return T.blobChar(Object.assign({x:X,y:Y,s,col:'#ff9ec4',w:95,h:110,mood:'happy',blink:T.blink(t,2),eye:26,arms:[2.4,0.7],armLen:70,handCol:'#fff',
+ acc:(cy,W,H)=>{const top=cy-H*0.97;x.fillStyle='#5a2a1a';x.strokeStyle=INK;x.lineWidth=7;x.beginPath();x.ellipse(0,top+40,W*0.95,50,0,Math.PI,0);x.fill();x.stroke();
+    x.fillStyle='#fff';T.rr(-W*0.6,top-14,W*1.2,40,12);x.fill();x.stroke();if(nurse){x.fillStyle='#e3263b';x.fillRect(-10,top-10,20,32);x.fillRect(-18,top-2,36,16);}
+  if(o.band){x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=6;x.beginPath();x.ellipse(0,top+34,W*0.9,22,0,0,7);x.fill();x.stroke();x.fillStyle='#e3263b';x.beginPath();x.arc(-W*0.5,top+34,9,0,7);x.fill();}
+  x.fillStyle=nurse?'#fff':'#2a3f6b';x.strokeStyle=INK;x.lineWidth=6;x.beginPath();x.moveTo(-W*0.7,cy+H*0.45);x.quadraticCurveTo(0,cy+H*0.75,W*0.7,cy+H*0.45);x.quadraticCurveTo(W*0.5,cy+H*0.95,0,cy+H*1.0);x.quadraticCurveTo(-W*0.5,cy+H*0.95,-W*0.7,cy+H*0.45);x.fill();x.stroke();
+  if(o.extra2)o.extra2(cy,W,H);}},o));}
+// liner: black hull, white decks, 4 buff funnels; name on bow
+function liner(X,Y,s,t,o={}){x.save();x.translate(X,Y);x.rotate(o.rot||0);x.scale(s*(o.dir||1),s);x.strokeStyle=INK;x.lineWidth=8;x.lineJoin='round';
+ const hc=o.hull||'#1c1c24';x.fillStyle=hc;x.beginPath();x.moveTo(-330,-40);x.lineTo(340,-40);x.lineTo(300,60);x.lineTo(-290,60);x.closePath();x.fill();x.stroke();
+ x.fillStyle=o.red?'#e3263b':'#b0322a';x.fillRect(-286,40,582,18);
+ x.fillStyle='#fff';T.rr(-250,-100,480,62,8);x.fill();x.stroke();T.rr(-200,-140,380,42,8);x.fill();x.stroke();
+ x.fillStyle='#1c1c24';for(let k=0;k<14;k++){x.beginPath();x.arc(-220+k*32,-70,7,0,7);x.fill();}
+ if(o.cross){x.fillStyle='#2e9b4f';x.fillRect(-330,-12,670,16);x.fillStyle='#e3263b';x.fillRect(-30,-36,24,72);x.fillRect(-54,-12,72,24);}
+ for(let k=0;k<4;k++){const fx=-150+k*95;x.fillStyle='#e8a33a';x.beginPath();x.moveTo(fx-24,-140);x.lineTo(fx-18,-250);x.lineTo(fx+28,-250);x.lineTo(fx+30,-140);x.closePath();x.fill();x.stroke();x.fillStyle=INK;x.fillRect(fx-19,-250,47,26);
+  if(o.smoke){for(let q=0;q<3;q++){const kk=((t*0.6+q/3+k*0.2)%1);x.save();x.globalAlpha=0.55*(1-kk);x.fillStyle='#d7d7de';x.beginPath();x.arc(fx+5-kk*120,-280-kk*160,24+kk*40,0,7);x.fill();x.restore();}}}
+ if(o.name){x.save();x.scale(o.dir||1,1);T.text(o.name,(o.dir||1)*200,10,{size:34,color:'#fff',font:'M',weight:800});x.restore();}
+ x.restore();}
+function lifeboat(X,Y,s,lab,t){x.save();x.translate(X,Y+Math.sin(t*2)*8);x.rotate(Math.sin(t*1.6)*0.04);x.scale(s,s);x.fillStyle='#f4f1ea';x.strokeStyle=INK;x.lineWidth=8;x.beginPath();x.moveTo(-220,-30);x.lineTo(220,-30);x.quadraticCurveTo(190,60,0,60);x.quadraticCurveTo(-190,60,-220,-30);x.fill();x.stroke();
+ if(lab)T.text(lab,0,15,{size:46,color:INK});x.restore();}
+function baby(X,Y,s){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle='#fff7e0';x.strokeStyle=INK;x.lineWidth=6;x.beginPath();x.ellipse(0,20,46,58,0,0,7);x.fill();x.stroke();x.fillStyle='#ffd6b0';x.beginPath();x.arc(0,-28,30,0,7);x.fill();x.stroke();
+ x.fillStyle=INK;x.beginPath();x.arc(-10,-30,4,0,7);x.arc(10,-30,4,0,7);x.fill();x.restore();}
+function toothbrush(X,Y,s,rot=0){x.save();x.translate(X,Y);x.rotate(rot);x.scale(s,s);x.fillStyle='#4fd8ff';x.strokeStyle=INK;x.lineWidth=7;T.rr(-150,-16,260,32,16);x.fill();x.stroke();x.fillStyle='#fff';T.rr(100,-42,70,30,6);x.fill();x.stroke();
+ x.strokeStyle='#4fd8ff';x.lineWidth=5;for(let k=0;k<6;k++){x.beginPath();x.moveTo(108+k*11,-42);x.lineTo(108+k*11,-62);x.stroke();}x.restore();}
+function nightSky(t){bg('#070b1f','#18234a');T.sparkles(t,40,4,'#fff',[0,120,1080,900]);}
+function dayHarbor(t){bg('#8fd0ff','#e8f6ff');clouds(t,5,3,250,700,40);x.fillStyle='#9aa7b8';x.fillRect(0,1080,320,140);x.strokeStyle=INK;x.lineWidth=8;x.strokeRect(-10,1080,330,140);}
+function bigNum(s,Y,col,lt,dl=0,size=260){const p=back(cl((lt-dl)/0.35),2);if(p<=0)return;x.save();x.translate(540,Y);x.scale(p,p);T.text(s,0,0,{size,sticker:true,color:col});x.restore();}
+function threeShips(t,lt,mode){bg('#1e4f8f','#7fb4e8');sea(t,1250,'#123f73');
+ const names=['ОЛИМПИК','ТИТАНИК','БРИТАНИК'],ys=[520,880,1240];
+ names.forEach((n,i)=>{const p=mode==='static'?1:ease(cl((lt-i*0.25)/0.5));if(p<=0)return;x.save();x.globalAlpha=p;liner(540+(1-p)*500,ys[i],0.95,t,{smoke:true,cross:i===2,name:n});
+  if(mode==='crash'||mode==='crash2'){const q=back(cl((lt-0.3-i*0.35)/0.3),2.4);if(q>0){x.save();x.translate(880,ys[i]-150);x.scale(q,q);T.text('💥',0,0,{size:110});x.restore();}}
+  x.restore();});}
+
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.05]),[[B.b2[2],0.5,12],[B.b5[3],0.6,16],[B.b6[1],1.0,5]]);
+ if(id==='three'){threeShips(t,lt,'static');cap('3 корабля-близнеца',230,0,lt,{size:70,static:true});}
+ else if(id==='crash3'){threeShips(t,lt,'crash');cap('все три — в катастрофе',230,0,lt,{size:60,color:'#ffd23f'});}
+ else if(id==='alive'){bg('#ffcf7a','#ff8fb1');T.sparkles(t,20,6,'#fff');x.strokeStyle='#e3263b';x.lineWidth=60;x.beginPath();x.arc(540,1150,300,0,7);x.stroke();x.strokeStyle='#fff';x.lineWidth=60;x.setLineDash([140,170]);x.beginPath();x.arc(540,1150,300,0.3,7.3);x.stroke();x.setLineDash([]);
+  violet(t,540,1420,1.6,{arms:[3.6,-0.5+Math.sin(t*4)*0.2],talk:0});cap('а она выжила',260,0,lt,{size:78});cap('на каждом',370,0.3,lt,{size:78,color:'#fff'});}
+ else if(id==='violet'){bg('#ffe2b8','#ffb38a');floor('#c98a5a',1560);x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=7;T.rr(700,1180,260,40,10);x.fill();x.stroke();
+  violet(t,430,1560,1.5,{arms:[2.6,-0.2],look:[0.3,0]});T.text('🍽️',830,1130,{size:90});cap('Вайолет Джессоп',250,0,lt,{size:72});cap('стюардесса',360,0.3,lt,{size:56,color:'#fff'});}
+ else if(id==='port'){dayHarbor(t);sea(t,1180,'#2b6cb0');const p=ease(cl(lt/2.5));liner(380+p*240,1130,1.05,t,{smoke:true,name:'ОЛИМПИК'});T.sticker('1911',540,560,140,0.1,lt,{color:'#ffd23f'});cap('«Олимпик»',250,0,lt,{size:80});cap('выходит из порта',340,0.2,lt,{size:56,color:'#fff'});}
+ else if(id==='hawke'){bg('#8fd0ff','#e8f6ff');sea(t,1150,'#2b6cb0');liner(470,1100,1.05,t,{smoke:true,name:'ОЛИМПИК'});
+  const p=ease(cl(lt/0.5));x.save();x.translate(1150-p*330,1220);x.rotate(-0.5);x.fillStyle='#7d8794';x.strokeStyle=INK;x.lineWidth=8;x.beginPath();x.moveTo(-60,-200);x.lineTo(60,-200);x.lineTo(70,200);x.lineTo(-70,200);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.moveTo(-60,-200);x.lineTo(0,-290);x.lineTo(60,-200);x.fill();x.stroke();x.fillStyle='#aab4c0';x.fillRect(-30,-60,60,90);x.strokeRect(-30,-60,60,90);x.restore();
+  if(lt>0.45){T.puff(820,1120,lt,0.45,10);T.text('💥',830,1060,{size:150*back(cl((lt-0.45)/0.25),2)||1})}cap('…и врезается',250,0,lt,{size:72});cap('в крейсер «Хок»',350,0.2,lt,{size:62,color:'#e3263b'});}
+ else if(id==='hole'){bg('#8fd0ff','#e8f6ff');sea(t,1250,'#2b6cb0');liner(540,1200,1.3,t,{name:'ОЛИМПИК'});x.fillStyle=INK;x.beginPath();x.moveTo(820,1170);x.lineTo(880,1150);x.lineTo(870,1230);x.lineTo(830,1240);x.closePath();x.fill();
+  cap('пробоина',260,0,lt,{size:80,color:'#e3263b'});stamp('НИКТО НЕ ПОГИБ',540,620,0.6,lt,-0.06,'#2e9b4f',62);}
+ else if(id==='titanic'){bg('#a8d8ff','#eaf6ff');clouds(t,5,7,250,700,30);sea(t,1250,'#1f5fa0');liner(540,1200,1.25,t,{smoke:true,name:'ТИТАНИК'});cap('через полгода —',250,0,lt,{size:62});cap('«Титаник»',370,0.3,lt,{size:100,color:'#ffd23f'});}
+ else if(id==='age'){bg('#ffd9b8','#ffb0c4');floor('#d79a6a',1560);violet(t,540,1560,1.7,{look:[0,-0.1],arms:[2.2,1.0]});bigNum('24',520,'#fff',lt,0,240);cap('ей 24 года',760,0.2,lt,{size:70,color:'#fff'});}
+ else if(id==='boat16'){nightSky(t);sea(t,1250,'#0b1d3f');x.save();x.globalAlpha=0.9;liner(880,1180,0.9,t,{rot:0.18});x.restore();lifeboat(430,1300,1.3,'16',t);
+  const v=violet(t,430,1260,0.9,{arms:[1.2,1.9],look:[0.2,0.3],mood:'sad'});baby(540,1190,0.7);cap('шлюпка №16',250,0,lt,{size:76});cap('и чужой младенец на руках',360,0.4,lt,{size:46,color:'#ffd23f'});}
+ else if(id==='morning'){bg('#ffcf9a','#bfe3ff');sea(t,1350,'#3f7fc4');x.fillStyle='#e6e1d8';x.fillRect(0,1150,1080,200);x.strokeStyle=INK;x.lineWidth=8;x.strokeRect(-10,1150,1100,200);
+  violet(t,320,1150,1.2,{arms:[1.3,1.8],look:[0.6,0]});baby(445,1060,0.6);const p=ease(cl(lt/1.6));T.blobChar({x:1000-p*420,y:1150,s:1.2,col:'#b9a2ff',w:90,h:105,mood:'shock',blink:T.blink(t,5),eye:24,legPhase:t*14,arms:[3.4,-0.3],armLen:70,handCol:'#fff'});
+  cap('утром',250,0,lt,{size:80});cap('на спасательном судне',350,0.3,lt,{size:54,color:'#fff'});}
+ else if(id==='gone'){bg('#ffcf9a','#bfe3ff');sea(t,1350,'#3f7fc4');x.fillStyle='#e6e1d8';x.fillRect(0,1150,1080,200);x.strokeStyle=INK;x.lineWidth=8;x.strokeRect(-10,1150,1100,200);
+  violet(t,320,1150,1.2,{arms:[2.4,0.4],look:[1,0],mood:'shock'});const p=ease(cl(lt/1.8));const W=T.blobChar({x:580+p*700,y:1150,s:1.2,col:'#b9a2ff',w:90,h:105,mood:'happy',blink:0,eye:24,legPhase:t*16,arms:[1.6,1.5],armLen:70,handCol:'#fff',look:[1,0]});baby(580+p*700,1000,0.65);
+  cap('забирает ребёнка',250,0,lt,{size:64});cap('— и исчезает',350,0.3,lt,{size:64,color:'#e3263b'});T.text('?',300,820,{size:130,sticker:true,color:'#fff'});}
+ else if(id==='memoir'){bg('#3a2a20','#1a120c');x.fillStyle='#8a5a2a';x.strokeStyle=INK;x.lineWidth=10;T.rr(240,620,600,760,24);x.fill();x.stroke();x.fillStyle='#f4e7c8';T.rr(280,660,520,680,14);x.fill();
+  for(let k=0;k<9;k++){x.fillStyle='rgba(60,40,20,.35)';x.fillRect(330,740+k*60,420*(k%3===2?0.6:1),12);}T.text('✍️',760,1250,{size:110});cap('так рассказывала',250,0,lt,{size:62});cap('сама Вайолет',360,0.3,lt,{size:72,color:'#ffd23f'});}
+ else if(id==='y1916'){bg('#2a2a33','#12121a');bigNum('1916',800,'#ffd23f',lt,0,280);}
+ else if(id==='war'){bg('#3a1f1f','#120808');for(let k=0;k<6;k++){const r=T.rnd(k+40);x.save();x.globalAlpha=0.3;T.cloud(r()*1000-100,600+r()*700,2+r()*2,0.5);x.restore();}stamp('ВОЙНА',540,900,0.05,lt,-0.08,'#e3263b',120);}
+ else if(id==='nurse'){bg('#cfe8ff','#f2f9ff');sea(t,1350,'#2b6cb0');liner(540,1300,1.0,t,{hull:'#f4f4f4',cross:true,smoke:true,name:'БРИТАНИК'});violet(t,540,900,1.1,{nurse:true,arms:[2.6,0.3]});cap('медсестра на «Британике»',250,0,lt,{size:52});}
+ else if(id==='mine'){bg('#ffb07a','#ffd9a0');sea(t,1300,'#2b6cb0');liner(540,1260,1.0,t,{hull:'#f4f4f4',cross:true,rot:ease(cl(lt/2))*0.08});const q=back(cl(lt/0.3),2);x.save();x.translate(560,1360);x.scale(q,q);T.text('💥',0,0,{size:300});x.restore();
+  for(let k=0;k<10;k++){const r=T.rnd(k+3);T.puff(400+r()*300,1300,lt,0.05+r()*0.3,6,'rgba(255,255,255,.9)');}cap('мина',260,0,lt,{size:110,color:'#e3263b'});cap('Эгейское море',390,0.3,lt,{size:56,color:'#fff'});}
+ else if(id==='brush'){bg('#5a3a2a','#2a1a12');floor('#3a2418',1560);const p=ease(cl(lt/1.2));violet(t,250+p*300,1560,1.3,{nurse:true,legPhase:t*16,arms:[3.4,-0.6],look:[1,0]});toothbrush(820,1060,1.1,-0.3+Math.sin(t*6)*0.05);T.sparkles(t,8,2,'#fff',[700,950,260,200]);
+  cap('бежит в каюту —',250,0,lt,{size:62});cap('за зубной щёткой 🪥',360,0.3,lt,{size:58,color:'#4fd8ff'});}
+ else if(id==='screws'){bg('#0d2b4f','#061428');x.fillStyle='#1c1c24';x.fillRect(560,0,520,1250);x.strokeStyle=INK;x.lineWidth=10;x.strokeRect(560,-10,530,1260);
+  x.save();x.translate(800,1150);x.rotate(t*7);x.fillStyle='#c79a3a';x.strokeStyle=INK;x.lineWidth=8;for(let k=0;k<3;k++){x.rotate(Math.PI*2/3);x.beginPath();x.ellipse(0,-130,55,130,0,0,7);x.fill();x.stroke();}x.beginPath();x.arc(0,0,40,0,7);x.fill();x.stroke();x.restore();
+  const p=ease(cl(lt/2.5));lifeboat(260+p*230,1350-p*80,1.0,'',t);violet(t,240+p*230,1310-p*80,0.7,{nurse:true,mood:'shock',arms:[3.6,-0.5]});T.speedLines(t,0.4);cap('шлюпку тянет',250,0,lt,{size:72,color:'#ffd23f'});cap('под винты',350,0.2,lt,{size:72,color:'#fff'});}
+ else if(id==='jump'){bg('#0d2b4f','#061428');sea(t,1350,'#0b2a52');const p=cl(lt/0.8);violet(t,540,700+p*500,1.2,{nurse:true,mood:'shock',arms:[3.9,-0.8],tilt:p*0.4});if(lt>0.8){x.save();x.globalAlpha=cl((lt-0.8)/0.3);x.fillStyle='rgba(6,20,40,.6)';x.fillRect(0,0,1080,1920);x.restore();}
+  cap('Вайолет прыгает в воду…',250,0,lt,{size:56});}
+ else if(id==='rescue'){bg('#ffd9a0','#ffb0c4');floor('#e6e1d8',1560);violet(t,540,1560,1.6,{nurse:true,band:true,mood:'sad',arms:[2.4,0.7],look:[0,-0.1]});cap('её вытаскивают',250,0,lt,{size:72});cap('травма головы',360,0.3,lt,{size:62,color:'#e3263b'});}
+ else if(id==='again'){bg('#a8d8ff','#eaf6ff');clouds(t,6,9,250,800,40);sea(t,1300,'#1f5fa0');liner(540,1250,1.1,t,{smoke:true});violet(t,540,880,1.0,{arms:[3.6,-0.4+Math.sin(t*4)*0.2]});cap('и снова уходит в море ⚓',250,0,lt,{size:54});}
+ else if(id==='why'){bg('#bff0ff','#e6fbff');violet(t,540,1560,1.4,{arms:[1.0,-0.6+Math.sin(t*12)*0.25],look:[0.2,0]});toothbrush(700,1040,0.8,-0.6+Math.sin(t*12)*0.25);
+  for(let k=0;k<6;k++){const kk=((t*0.8+k/6)%1);x.save();x.globalAlpha=1-kk;x.fillStyle='#fff';x.strokeStyle='#9fd3ff';x.lineWidth=4;x.beginPath();x.arc(560+Math.sin(k*2+t)*80,980-kk*250,14+k*3,0,7);x.fill();x.stroke();x.restore();}
+  cap('после «Титаника»',250,0,lt,{size:64});cap('ей нечем было',360,0.3,lt,{size:62,color:'#e3263b'});cap('почистить зубы 🪥',450,0.5,lt,{size:62,color:'#e3263b'});}
+ else if(id==='e3'||id==='e3b'||id==='e3c'){threeShips(t,lt,id==='e3'?'static':'crash2');
+  if(id==='e3')cap('3 корабля',230,0,lt,{size:80});else if(id==='e3b')cap('3 катастрофы',230,0,lt,{size:80,color:'#ffd23f'});else{cap('и она выжила на каждом',230,0,lt,{size:56});violet(t,180,1780,0.8,{arms:[3.6,-0.5]});}}
+ else{bg('#ff8fb1','#ffcf7a');T.sparkles(t,25,11,'#fff');violet(t,540,1500,1.5,{look:[0,-0.2],arms:[2.0,1.0]});toothbrush(800,1180,0.7,-0.4);
+  cap('везение',300,0,id==='q'?lt:9,{size:100});cap('или наоборот?',430,0.4,id==='q'?lt:9,{size:76,color:'#fff'});
+  if(id==='cta'){const p=back(cl(lt/0.4),2);x.save();x.translate(540,700);x.scale(p,p);T.text('💬 ПИШИ В КОММЕНТАРИЯХ',0,0,{size:46,sticker:true,color:'#ffd23f'});x.restore();}}
+ x.restore();T.vignette(0.3);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789«»—, ?!✗…'),document.fonts.load('800 40px M','0123456789 '),document.fonts.load(`40px ${T.EMO}`,'💥💬🪥⚓✍️🍽️👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
