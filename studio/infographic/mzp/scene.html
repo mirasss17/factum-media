@@ -113,7 +113,7 @@ window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
   txt('рост расходов на зарплаты',540,1600,{size:42,font:'M',weight:800,color:MUTE,p:P(lt,0.4,1.4)});src('kapital.kz · правительство РК');}
  else{frame(t,'ВОПРОС');card(GOLD,t);
   T.text('110 000 ₸',540,560,{size:158,color:GOLD});T.text('ХВАТИТ',540,800,{size:120,color:'#fff'});T.text('НА МЕСЯЦ?',540,950,{size:120,color:'#fff'});
-  if(id==='cta'){const p=back(cl(lt/0.4),2);x.save();x.translate(540,1300);x.scale(p,p);chip('💬  ПИШИ В КОММЕНТАРИЯХ',0,GOLD);x.restore();}}
+  if(id==='cta'){const p=back(cl(lt/0.4),2);x.save();x.translate(540,1300);x.scale(p,p);x.translate(-540,0);chip('💬  ПИШИ В КОММЕНТАРИЯХ',0,GOLD);x.restore();}}
  x.restore();
 };
 Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−≈.,«»?!—%×₸▼+'),document.fonts.load('800 40px M','0123456789 ·«»—_>→³₸−+%'),document.fonts.load(`40px ${T.EMO}`,'🚭🔬🚗💬👇')]).then(()=>{window.renderAt(0);window.ready=true;});

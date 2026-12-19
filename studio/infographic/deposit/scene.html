@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+
+
+
+
+
+
+// Депозит: миллион на год — сколько реально
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;const [A,Bq,C,D]=[SH.b1,SH.b2,SH.b3,SH.b4];
+const SHOTS=[[0,'hook'],[A[1],'print'],[Bq[0],'rate'],[Bq[1],'plus'],[C[0],'infl'],[C[1],'real'],[D[0],'base'],[D[1],'q'],[D[2],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.05)s=q;return [s[1],t-s[0]];}
+const GOLD='#f5c542',RED='#ff3b4f',UZC='#1eb53a',KZC='#00afca',INK='#0a0f1c',MUTE='#8fa3c4';
+const P=(lt,d=0.4,dl=0)=>ease(cl((lt-dl)/d));
+function txt(s,X,Y,o={}){const p=o.p===undefined?1:o.p;if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*40);T.text(s,X,Y,{size:o.size||60,color:o.color||'#fff',font:o.font,weight:o.weight,align:o.align});x.restore();}
+function panel(X,Y,w,h,p=1,col='rgba(255,255,255,.07)',edge='rgba(255,255,255,.18)'){if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*60);x.fillStyle=col;x.strokeStyle=edge;x.lineWidth=3;T.rr(X,Y,w,h,28);x.fill();x.stroke();x.restore();}
+function medal(X,Y,r,col=GOLD,p=1){if(p<=0)return;x.save();x.translate(X,Y);x.scale(p,p);x.fillStyle=RED;x.beginPath();x.moveTo(-r*0.5,-r*2.0);x.lineTo(-r*0.15,-r*0.8);x.lineTo(r*0.15,-r*0.8);x.lineTo(r*0.5,-r*2.0);x.fill();
+ const g=x.createRadialGradient(-r*0.3,-r*0.3,r*0.1,0,0,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=r*0.1;x.stroke();x.restore();}
+const PURP='#8b5cf6';const SIL='#c9d3e3',BRZ='#cd7f32';
+function frame(t,tag='ДЕНЬГИ'){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#0d1730');g.addColorStop(1,'#05080f');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.save();x.strokeStyle='rgba(120,160,255,.06)';x.lineWidth=2;for(let k=-20;k<30;k++){x.beginPath();x.moveTo(k*90+(t*20)%90,0);x.lineTo(k*90-600+(t*20)%90,1920);x.stroke();}x.restore();
+ const sw=((t*0.25)%1)*1800-400;const lg=x.createLinearGradient(sw,0,sw+400,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(0.5,'rgba(255,255,255,.04)');lg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=lg;x.fillRect(0,0,1080,1920);
+ x.fillStyle=RED;T.rr(60,70,250,64,12);x.fill();T.text('FACTUM',185,103,{size:34,color:'#fff'});x.fillStyle='rgba(255,255,255,.1)';T.rr(320,70,260,64,12);x.fill();T.text(tag,450,103,{size:30,font:'M',weight:800,color:'#fff'});
+ x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,1800,1080,70);x.fillStyle=RED;x.fillRect(0,1800,12,70);
+ const tk='ДЕПОЗИТ 12 МЕС — СРЕДНЯЯ СТАВКА 15,63%  ·  ИНФЛЯЦИЯ 9,2%  ·  БАЗОВАЯ СТАВКА 15,75%  ·  ';x.save();x.beginPath();x.rect(12,1800,1068,70);x.clip();x.font='800 32px M, '+T.EMO;const tw=x.measureText(tk).width;const off=(t*120)%tw;for(let k=0;k<3;k++)T.text(tk,40-off+k*tw,1836,{size:32,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.restore();}
+function src(s){T.text(s,540,1750,{size:28,font:'M',weight:800,color:MUTE});}
+function row(Y,flag,name,cols,p,hi){panel(70,Y-70,940,140,p,hi?'rgba(245,197,66,.14)':'rgba(255,255,255,.07)');if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(flag,140,Y,{size:70});T.text(name,210,Y,{size:38,align:'left'});cols.forEach((v,i)=>{T.text(String(v[0]),v[1],Y,{size:v[2]||64,color:v[3]||'#fff'});});x.restore();}
+function vsRow(Y,label,uz,kz,lt,dl){const p=P(lt,0.4,dl);panel(70,Y-110,940,220,p);if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(label,540,Y-60,{size:34,font:'M',weight:800,color:MUTE});T.text('🇰🇿',170,Y+30,{size:76});T.text(String(kz),330,Y+30,{size:96,color:KZC});
+ T.text('🇺🇿',910,Y+30,{size:76});T.text(String(uz),750,Y+30,{size:96,color:UZC});T.text('🥇',540,Y+30,{size:70});x.restore();}
+function bigNum(s,Y,col,lt,dl=0,size=360){const p=back(cl((lt-dl)/0.35),2);if(p<=0)return;x.save();x.translate(540,Y);x.scale(p,p);T.text(s,0,0,{size,color:col});x.restore();}
+function stampT(s,Y,lt,dl,col=RED,size=70){if(lt<dl)return;const p=back(cl((lt-dl)/0.3),2.5);x.save();x.translate(540,Y);x.rotate(-0.04);x.scale(2-p,2-p);x.globalAlpha=cl((lt-dl)/0.15);
+ x.font=`900 ${size}px U9`;const w=x.measureText(s).width+90;x.strokeStyle=col;x.lineWidth=12;T.rr(-w/2,-size*0.95,w,size*1.9,18);x.stroke();T.text(s,0,4,{size,color:col});x.restore();}
+function head(s,Y,lt,col='#fff',size=78,dl=0){txt(s,540,Y,{size,color:col,p:P(lt,0.35,dl)});}
+
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/[ ,]/g,' ');
+function donut(X,Y,R,parts,p,lw=90){let a=-Math.PI/2;for(const [v,col] of parts){const b=a+v*2*Math.PI*p;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.arc(X,Y,R,a,b);x.stroke();a=b;}}
+function coin(X,Y,r,sym='₸'){x.save();const g=x.createRadialGradient(X-r*0.3,Y-r*0.3,r*0.1,X,Y,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,GOLD);x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=r*0.1;x.stroke();T.text(sym,X,Y+2,{size:r*1.1,color:'#7a5a00'});x.restore();}
+
+
+
+
+const GRN='#2ee59d',PUR='#8b5cf6';
+function card(col,t){x.save();x.globalAlpha=0.22;const g=x.createRadialGradient(540,700,50,540,900,1100);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,170,1080,1630);x.restore();
+ x.save();x.globalAlpha=0.12;x.fillStyle=col;for(let k=0;k<6;k++){const r=T.rnd(k+3);x.beginPath();x.arc(r()*1080,300+r()*1400+Math.sin(t+k)*30,80+r()*160,0,7);x.fill();}x.restore();}
+function chip(s,Y,col){x.font='800 34px M';const w=x.measureText(s).width+60;x.fillStyle=col;T.rr(540-w/2,Y-34,w,68,34);x.fill();T.text(s,540,Y+2,{size:34,font:'M',weight:800,color:INK});}
+const INF=[['Инфляция, год','9,2',9.2,'#fff'],['Продукты','6,9',6.9,GRN],['Товары','10,3',10.3,GOLD],['Услуги','11,3',11.3,RED]];
+function inflChart(n,lt){T.text('ЦЕНЫ ЗА ГОД',540,290,{size:80,color:'#fff'});txt('ноябрь 2026 к ноябрю 2025',540,375,{size:36,font:'M',weight:800,color:MUTE,p:1});
+ INF.forEach(([l,v,f,col],i)=>{if(i>n)return;const Y=560+i*290;const p=i===n?ease(cl(lt/0.9)):1;const w=760*f/11.3*p;
+  T.text(l,110,Y-55,{size:44,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.fillStyle=col;T.rr(110,Y-10,Math.max(4,w),120,18);x.fill();if(p>0.4)T.text('+'+v+'%',Math.max(330,110+w-24),Y+52,{size:64,color:INK,align:'right'});});
+ src('stat.gov.kz · kapital.kz · sputnik.kz');}
+
+
+
+
+
+
+function strike(X,Y,w,p){if(p<=0)return;x.strokeStyle=RED;x.lineWidth=16;x.lineCap='round';x.beginPath();x.moveTo(X-w/2,Y+10);x.lineTo(X-w/2+w*p,Y-10);x.stroke();}
+function people(n,lt){const cols=18,rows=10;for(let i=0;i<cols*rows;i++){const r=Math.floor(i/cols),q=i%cols;const p=cl(lt*3-(i/(cols*rows))*1.6);if(p<=0)continue;const X=120+q*49,Y=760+r*72;x.save();x.globalAlpha=p;x.fillStyle=(i<cols*rows*0.205)?GOLD:KZC;x.beginPath();x.arc(X,Y-18,11,0,7);x.fill();T.rr(X-13,Y-4,26,34,10);x.fill();x.restore();}}
+
+// receipt: paper slip with zigzag bottom; rows appear by count
+function receipt(rows,n,lt,Y0=360,h=900){const W=760,X=160;x.save();x.fillStyle='#f6f3ea';x.beginPath();x.moveTo(X,Y0);x.lineTo(X+W,Y0);x.lineTo(X+W,Y0+h);for(let k=0;k<=19;k++)x.lineTo(X+W-k*W/19,Y0+h+(k%2?0:22));x.lineTo(X,Y0);x.fill();
+ T.text('FACTUM BANK · ЧЕК',540,Y0+70,{size:34,font:'M',weight:800,color:'#555'});x.fillStyle='#bbb';for(let k=0;k<30;k++)x.fillRect(X+30+k*24,Y0+115,12,4);
+ rows.forEach(([l,v,col],i)=>{if(i>=n)return;const p=i===n-1?ease(cl(lt/0.35)):1;x.save();x.globalAlpha=p;const Y=Y0+190+i*120;T.text(l,X+40,Y,{size:40,font:'M',weight:800,color:'#333',align:'left'});T.text(v,X+W-40,Y,{size:50,color:col||'#111',align:'right'});x.restore();});x.restore();}
+const R0=[['Вклад','1 000 000 ₸'],['Срок','12 мес'],['Ставка','15,63%'],['Доход','+156 300',GRN],['Инфляция','−9,2%',RED],['Реально','≈ +59 000','#b07a00']];
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.04]),[[C[1],0.4,10]]);
+ if(id==='hook'||id==='print'){frame(t,'ДЕПОЗИТ');card(GOLD,t);
+  T.text('1 000 000 ₸',540,420,{size:118,color:GOLD});T.text('на депозит на год',540,560,{size:56,font:'M',weight:800,color:'#fff'});
+  T.text('СКОЛЬКО',540,860,{size:130,color:'#fff'});T.text('РЕАЛЬНО',540,1010,{size:130,color:'#fff'});T.text('ЗАРАБОТАЕШЬ?',540,1160,{size:96,color:GOLD});
+  if(id==='print'){for(let k=0;k<8;k++){const r=T.rnd(k+2);coin(150+r()*780,1350+((lt*300+r()*400)%400),40);}}
+  src('КФГД · kapital.kz · stat.gov.kz');}
+ else if(id==='rate'||id==='plus'){frame(t,'ДЕПОЗИТ');card(GRN,t);receipt(R0,id==='rate'?3:4,lt);
+  if(id==='rate'){const q=back(cl((lt-0.4)/0.35),2);if(q>0){x.save();x.translate(540,1450);x.scale(q,q);T.text('15,63%',0,0,{size:170,color:'#fff'});x.restore();}txt('средняя ставка · сберегательный · 12 мес',540,1600,{size:36,font:'M',weight:800,color:MUTE,p:P(lt,0.4,0.6)});}
+  else{const v=156300*ease(cl(lt/1.3));T.text('+'+fmt(v)+' ₸',540,1450,{size:130,color:GRN});}
+  src('обзор КФГД, ноябрь 2026 · kapital.kz');}
+ else if(id==='infl'){frame(t,'ИНФЛЯЦИЯ');card(RED,t);receipt(R0,5,lt);
+  const W=820,X0=130;const p=ease(cl(lt/1.2));x.fillStyle=GRN;T.rr(X0,1380,W,110,16);x.fill();x.fillStyle=RED;T.rr(X0+W-W*(92000/156300)*p,1380,W*(92000/156300)*p,110,16);x.fill();
+  T.text('доход',X0+20,1540,{size:40,font:'M',weight:800,color:GRN,align:'left'});T.text('съели цены ≈92 000',X0+W,1540,{size:40,font:'M',weight:800,color:RED,align:'right'});
+  src('инфляция ноябрь 2026 · stat.gov.kz · kapital.kz');}
+ else if(id==='real'){frame(t,'ИТОГ');card(GOLD,t);receipt(R0,6,lt,300,820);
+  const q=back(cl((lt-0.3)/0.35),2);if(q>0){x.save();x.translate(540,1400);x.scale(q,q);T.text('≈ +59 000 ₸',0,0,{size:140,color:GOLD});x.restore();}
+  txt('в ценах сегодняшнего дня',540,1560,{size:44,font:'M',weight:800,color:'#dfe7f5',p:P(lt,0.4,0.8)});src('расчёт: 1,1563 / 1,092 − 1 ≈ 5,9%');}
+ else if(id==='base'){frame(t,'НАЦБАНК');card(KZC,t);head('БАЗОВАЯ СТАВКА',330,lt,'#fff',80);T.text('15,75%',540,700,{size:200,color:KZC});
+  txt('сохранена 4 декабря',540,920,{size:52,font:'M',weight:800,color:'#fff',p:P(lt,0.4,0.5)});txt('23 октября: 16,25% → 15,75%',540,1010,{size:46,font:'M',weight:800,color:MUTE,p:P(lt,0.4,1.0)});src('kapital.kz · inform.kz · bizmedia.kz');}
+ else{frame(t,'ВОПРОС');card(GOLD,t);T.text('ГДЕ ТЫ',540,620,{size:130,color:'#fff'});T.text('ДЕРЖИШЬ',540,780,{size:130,color:'#fff'});T.text('СБЕРЕЖЕНИЯ?',540,940,{size:90,color:GOLD});
+  if(id==='cta'){const p=back(cl(lt/0.4),2);x.save();x.translate(540,1250);x.scale(p,p);x.translate(-540,0);chip('💬  ПИШИ В КОММЕНТАРИЯХ',0,GOLD);x.restore();}}
+ x.restore();
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−≈.,«»?!—%×₸▼+'),document.fonts.load('800 40px M','0123456789 ·«»—_>→³₸−+%'),document.fonts.load(`40px ${T.EMO}`,'🚭🔬🚗💬👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
