@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+
+
+
+
+
+
+// Астана: −51,6 и +39,5
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;
+window.DUR=E+2.6;
+const SHOTS=[[0,'hook'],[SH.b1[1],'plus'],[SH.b1[2],'same'],[SH.b1[3],'astana'],[SH.b2[0],'rank'],[SH.b2[1],'rec'],[SH.b2[2],'date'],[SH.b2[3],'m51'],[SH.b3[0],'july'],[SH.b3[1],'p39'],[SH.b3[2],'old'],[SH.b4[0],'gap'],[SH.b5[0],'q'],[SH.b5[1],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.05)s=q;return [s[1],t-s[0]];}
+const GOLD='#f5c542',RED='#ff3b4f',UZC='#1eb53a',KZC='#00afca',INK='#0a0f1c',MUTE='#8fa3c4';
+const P=(lt,d=0.4,dl=0)=>ease(cl((lt-dl)/d));
+function txt(s,X,Y,o={}){const p=o.p===undefined?1:o.p;if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*40);T.text(s,X,Y,{size:o.size||60,color:o.color||'#fff',font:o.font,weight:o.weight,align:o.align});x.restore();}
+function panel(X,Y,w,h,p=1,col='rgba(255,255,255,.07)',edge='rgba(255,255,255,.18)'){if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*60);x.fillStyle=col;x.strokeStyle=edge;x.lineWidth=3;T.rr(X,Y,w,h,28);x.fill();x.stroke();x.restore();}
+function medal(X,Y,r,col=GOLD,p=1){if(p<=0)return;x.save();x.translate(X,Y);x.scale(p,p);x.fillStyle=RED;x.beginPath();x.moveTo(-r*0.5,-r*2.0);x.lineTo(-r*0.15,-r*0.8);x.lineTo(r*0.15,-r*0.8);x.lineTo(r*0.5,-r*2.0);x.fill();
+ const g=x.createRadialGradient(-r*0.3,-r*0.3,r*0.1,0,0,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=r*0.1;x.stroke();x.restore();}
+const PURP='#8b5cf6';const SIL='#c9d3e3',BRZ='#cd7f32';
+function frame(t,tag='ДЕНЬГИ'){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#0d1730');g.addColorStop(1,'#05080f');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.save();x.strokeStyle='rgba(120,160,255,.06)';x.lineWidth=2;for(let k=-20;k<30;k++){x.beginPath();x.moveTo(k*90+(t*20)%90,0);x.lineTo(k*90-600+(t*20)%90,1920);x.stroke();}x.restore();
+ const sw=((t*0.25)%1)*1800-400;const lg=x.createLinearGradient(sw,0,sw+400,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(0.5,'rgba(255,255,255,.04)');lg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=lg;x.fillRect(0,0,1080,1920);
+ x.fillStyle=RED;T.rr(60,70,250,64,12);x.fill();T.text('FACTUM',185,103,{size:34,color:'#fff'});x.fillStyle='rgba(255,255,255,.1)';T.rr(320,70,260,64,12);x.fill();T.text(tag,450,103,{size:30,font:'M',weight:800,color:'#fff'});
+ x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,1800,1080,70);x.fillStyle=RED;x.fillRect(0,1800,12,70);
+ const tk='АСТАНА  ·  РЕКОРД ХОЛОДА −51,6 °C (05.01.1893)  ·  14.07.2026: +39,5 °C  ·  РАЗНИЦА 91 °C  ·  ';x.save();x.beginPath();x.rect(12,1800,1068,70);x.clip();x.font='800 32px M, '+T.EMO;const tw=x.measureText(tk).width;const off=(t*120)%tw;for(let k=0;k<3;k++)T.text(tk,40-off+k*tw,1836,{size:32,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.restore();}
+function src(s){T.text(s,540,1750,{size:28,font:'M',weight:800,color:MUTE});}
+function row(Y,flag,name,cols,p,hi){panel(70,Y-70,940,140,p,hi?'rgba(245,197,66,.14)':'rgba(255,255,255,.07)');if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(flag,140,Y,{size:70});T.text(name,210,Y,{size:38,align:'left'});cols.forEach((v,i)=>{T.text(String(v[0]),v[1],Y,{size:v[2]||64,color:v[3]||'#fff'});});x.restore();}
+function vsRow(Y,label,uz,kz,lt,dl){const p=P(lt,0.4,dl);panel(70,Y-110,940,220,p);if(p<=0)return;x.save();x.globalAlpha=p;
+ T.text(label,540,Y-60,{size:34,font:'M',weight:800,color:MUTE});T.text('🇰🇿',170,Y+30,{size:76});T.text(String(kz),330,Y+30,{size:96,color:KZC});
+ T.text('🇺🇿',910,Y+30,{size:76});T.text(String(uz),750,Y+30,{size:96,color:UZC});T.text('🥇',540,Y+30,{size:70});x.restore();}
+function bigNum(s,Y,col,lt,dl=0,size=360){const p=back(cl((lt-dl)/0.35),2);if(p<=0)return;x.save();x.translate(540,Y);x.scale(p,p);T.text(s,0,0,{size,color:col});x.restore();}
+function stampT(s,Y,lt,dl,col=RED,size=70){if(lt<dl)return;const p=back(cl((lt-dl)/0.3),2.5);x.save();x.translate(540,Y);x.rotate(-0.04);x.scale(2-p,2-p);x.globalAlpha=cl((lt-dl)/0.15);
+ x.font=`900 ${size}px U9`;const w=x.measureText(s).width+90;x.strokeStyle=col;x.lineWidth=12;T.rr(-w/2,-size*0.95,w,size*1.9,18);x.stroke();T.text(s,0,4,{size,color:col});x.restore();}
+function head(s,Y,lt,col='#fff',size=78,dl=0){txt(s,540,Y,{size,color:col,p:P(lt,0.35,dl)});}
+
+const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/[ ,]/g,' ');
+function donut(X,Y,R,parts,p,lw=90){let a=-Math.PI/2;for(const [v,col] of parts){const b=a+v*2*Math.PI*p;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.arc(X,Y,R,a,b);x.stroke();a=b;}}
+function coin(X,Y,r,sym='₸'){x.save();const g=x.createRadialGradient(X-r*0.3,Y-r*0.3,r*0.1,X,Y,r);g.addColorStop(0,'#fff6c9');g.addColorStop(1,GOLD);x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=r*0.1;x.stroke();T.text(sym,X,Y+2,{size:r*1.1,color:'#7a5a00'});x.restore();}
+
+
+
+
+const GRN='#2ee59d',PUR='#8b5cf6';
+function card(col,t){x.save();x.globalAlpha=0.22;const g=x.createRadialGradient(540,700,50,540,900,1100);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,170,1080,1630);x.restore();
+ x.save();x.globalAlpha=0.12;x.fillStyle=col;for(let k=0;k<6;k++){const r=T.rnd(k+3);x.beginPath();x.arc(r()*1080,300+r()*1400+Math.sin(t+k)*30,80+r()*160,0,7);x.fill();}x.restore();}
+function chip(s,Y,col){x.font='800 34px M';const w=x.measureText(s).width+60;x.fillStyle=col;T.rr(540-w/2,Y-34,w,68,34);x.fill();T.text(s,540,Y+2,{size:34,font:'M',weight:800,color:INK});}
+const INF=[['Инфляция, год','9,2',9.2,'#fff'],['Продукты','6,9',6.9,GRN],['Товары','10,3',10.3,GOLD],['Услуги','11,3',11.3,RED]];
+function inflChart(n,lt){T.text('ЦЕНЫ ЗА ГОД',540,290,{size:80,color:'#fff'});txt('ноябрь 2026 к ноябрю 2025',540,375,{size:36,font:'M',weight:800,color:MUTE,p:1});
+ INF.forEach(([l,v,f,col],i)=>{if(i>n)return;const Y=560+i*290;const p=i===n?ease(cl(lt/0.9)):1;const w=760*f/11.3*p;
+  T.text(l,110,Y-55,{size:44,font:'M',weight:800,color:'#dfe7f5',align:'left'});x.fillStyle=col;T.rr(110,Y-10,Math.max(4,w),120,18);x.fill();if(p>0.4)T.text('+'+v+'%',Math.max(330,110+w-24),Y+52,{size:64,color:INK,align:'right'});});
+ src('stat.gov.kz · kapital.kz · sputnik.kz');}
+
+
+
+
+
+
+function strike(X,Y,w,p){if(p<=0)return;x.strokeStyle=RED;x.lineWidth=16;x.lineCap='round';x.beginPath();x.moveTo(X-w/2,Y+10);x.lineTo(X-w/2+w*p,Y-10);x.stroke();}
+function people(n,lt){const cols=18,rows=10;for(let i=0;i<cols*rows;i++){const r=Math.floor(i/cols),q=i%cols;const p=cl(lt*3-(i/(cols*rows))*1.6);if(p<=0)continue;const X=120+q*49,Y=760+r*72;x.save();x.globalAlpha=p;x.fillStyle=(i<cols*rows*0.205)?GOLD:KZC;x.beginPath();x.arc(X,Y-18,11,0,7);x.fill();T.rr(X-13,Y-4,26,34,10);x.fill();x.restore();}}
+
+// receipt: paper slip with zigzag bottom; rows appear by count
+function receipt(rows,n,lt,Y0=360,h=900){const W=760,X=160;x.save();x.fillStyle='#f6f3ea';x.beginPath();x.moveTo(X,Y0);x.lineTo(X+W,Y0);x.lineTo(X+W,Y0+h);for(let k=0;k<=19;k++)x.lineTo(X+W-k*W/19,Y0+h+(k%2?0:22));x.lineTo(X,Y0);x.fill();
+ T.text('FACTUM BANK · ЧЕК',540,Y0+70,{size:34,font:'M',weight:800,color:'#555'});x.fillStyle='#bbb';for(let k=0;k<30;k++)x.fillRect(X+30+k*24,Y0+115,12,4);
+ rows.forEach(([l,v,col],i)=>{if(i>=n)return;const p=i===n-1?ease(cl(lt/0.35)):1;x.save();x.globalAlpha=p;const Y=Y0+190+i*120;T.text(l,X+40,Y,{size:40,font:'M',weight:800,color:'#333',align:'left'});T.text(v,X+W-40,Y,{size:50,color:col||'#111',align:'right'});x.restore();});x.restore();}
+
+const ICE='#7fd8ff',HOT='#ff5a3c';
+function snow(t,n=60){x.save();x.fillStyle='rgba(255,255,255,.8)';const r=T.rnd(12);for(let k=0;k<n;k++){const X=(r()*1100+Math.sin(t+k)*30)%1100,Y=(r()*1920+t*(60+r()*80))%1920;x.beginPath();x.arc(X,Y,3+r()*5,0,7);x.fill();}x.restore();}
+function heatw(t){x.save();x.strokeStyle='rgba(255,180,120,.25)';x.lineWidth=6;for(let k=0;k<7;k++){x.beginPath();for(let j=0;j<=24;j++){const X=80+k*150+Math.sin(j*0.7+t*5+k)*16,Y=1700-j*45-((t*90)%90);j?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();}x.restore();}
+// thermometer: scale -60..+45 between Y0 (top, +45) and Y1 (bottom, -60)
+function thermo(X,Y0,Y1,v,o={}){const yv=u=>Y1-(u+60)/105*(Y1-Y0);x.save();x.fillStyle='rgba(255,255,255,.12)';x.strokeStyle='#dfe7f5';x.lineWidth=8;T.rr(X-45,Y0-40,90,Y1-Y0+80,45);x.fill();x.stroke();
+ x.beginPath();x.arc(X,Y1+90,80,0,7);x.fillStyle=v<0?ICE:HOT;x.fill();x.stroke();
+ const col=v<0?ICE:HOT;x.fillStyle=col;T.rr(X-24,yv(v),48,Y1+60-yv(v),24);x.fill();
+ for(let u=-60;u<=40;u+=10){const Y=yv(u);x.fillStyle='#dfe7f5';x.fillRect(X+55,Y-3,u%20===0?50:28,6);if(u%20===0)T.text((u>0?'+':'')+u,X+175,Y,{size:36,font:'M',weight:800,color:u===0?'#fff':MUTE,align:'right'});}
+ if(o.lab){T.text(o.lab,X-80,yv(v),{size:o.size||90,color:col,align:'right'});}x.restore();return yv;}
+const fmtT=v=>(v>0?'+':'−')+Math.abs(v).toFixed(1).replace('.',',');
+const SRC='climate-zone · extremeweatherwatch · euronews · Kursiv / Казгидромет';
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.04]),[[SH.b2[3],0.4,10],[SH.b4[0],0.35,8]]);
+ if(id==='hook'||id==='plus'||id==='same'){frame(t,'АСТАНА');const hot=true;
+  x.save();x.globalAlpha=0.25;const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,hot?HOT:ICE);g.addColorStop(0.5,'rgba(0,0,0,0)');g.addColorStop(1,ICE);x.fillStyle=g;x.fillRect(0,170,1080,1630);x.restore();snow(t,30);
+  T.text('−51,6°',540,1350,{size:220,color:ICE});T.text('5 января 1893',540,1520,{size:46,font:'M',weight:800,color:'#dfe7f5'});
+  if(hot){const q=back(cl(lt/0.35),2);x.save();x.translate(540,560);x.scale(id==='plus'?Math.max(q,0.85):1,id==='plus'?Math.max(q,0.85):1);T.text('+39,5°',0,0,{size:220,color:HOT});x.restore();T.text('14 июля 2026',540,730,{size:46,font:'M',weight:800,color:'#dfe7f5'});}
+  else{T.text('?',540,560,{size:240,color:'rgba(255,255,255,.25)'});}
+  if(id==='same'){const q=back(cl(lt/0.35),2);x.save();x.translate(540,950);x.scale(q,q);x.translate(-540,0);chip('ОДИН И ТОТ ЖЕ ГОРОД',0,GOLD);x.restore();}
+  else T.text('ОДИН ГОРОД',540,950,{size:96,color:GOLD});src(SRC);}
+ else if(id==='astana'){frame(t,'АСТАНА');card(GOLD,t);snow(t,20);bigNum('АСТАНА',800,'#fff',lt,0,170);
+  txt('−51,6°  ·  +39,5°',540,1050,{size:80,color:GOLD,p:P(lt,0.4,0.4)});src(SRC);}
+ else if(id==='rank'){frame(t,'ХОЛОД');card(ICE,t);snow(t,40);head('САМЫЕ ХОЛОДНЫЕ',300,lt,'#fff',80);head('СТОЛИЦЫ МИРА',400,lt,ICE,80,0.1);
+  row(650,'🇲🇳','Улан-Батор',[['1',930,90,ICE]],P(lt,0.4,0.4),false);row(870,'🇰🇿','Астана',[['2',930,90,GOLD]],P(lt,0.4,1.0),true);
+  txt('по данным Al Jazeera · Rambler',540,1100,{size:36,font:'M',weight:800,color:MUTE,p:P(lt,0.4,1.4)});src('aljazeera.com · weekend.rambler.ru');}
+ else if(id==='rec'||id==='date'||id==='m51'){frame(t,'РЕКОРД ХОЛОДА');card(ICE,t);snow(t,id==='m51'?90:40);
+  const v=id==='m51'?-51.6*ease(cl(lt/1.6))+0:(id==='date'?-14:-14);const yv=thermo(300,420,1460,id==='m51'?Math.min(-14,v):-14);
+  txt('РЕКОРД',760,380,{size:84,color:'#fff',p:id==='rec'?P(lt,0.35):1});txt('ХОЛОДА',760,480,{size:84,color:ICE,p:1});
+  if(id==='rec'){txt('позапрошлый век',720,700,{size:52,font:'M',weight:800,color:'#dfe7f5',p:P(lt,0.4,0.4)});}
+  if(id!=='rec'){const q=P(lt,0.4,0);x.save();x.globalAlpha=id==='date'?q:1;T.text('5 января',720,700,{size:72,color:'#fff'});T.text('1893',720,820,{size:110,color:GOLD});x.restore();}
+  if(id==='m51'){const q=back(cl((lt-1.4)/0.35),2);if(q>0){x.save();x.translate(720,1180);x.scale(q,q);T.text('−51,6°',0,0,{size:150,color:ICE});x.restore();}}
+  else txt('средний январь ≈ −14°',720,1180,{size:44,font:'M',weight:800,color:MUTE,p:P(lt,0.4,0.8)});
+  src('climate-zone.com · extremeweatherwatch.com');}
+ else if(id==='july'||id==='p39'||id==='old'){frame(t,'ЖАРА');card(HOT,t);heatw(t);
+  const v=id==='july'?20:(id==='p39'?20+19.5*ease(cl(lt/1.4)):39.5);const yv=thermo(300,420,1460,v);
+  T.text('14 июля',720,420,{size:80,color:'#fff'});T.text('2026',720,530,{size:100,color:GOLD});
+  if(id!=='july'){const q=back(cl(((id==='p39'?lt-1.2:9))/0.35),2);if(q>0){x.save();x.translate(720,800);x.scale(q,q);T.text('+39,5°',0,0,{size:150,color:HOT});x.restore();}}
+  if(id==='old'){panel(470,980,540,300,P(lt,0.4));txt('прежний рекорд дня',740,1050,{size:38,font:'M',weight:800,color:MUTE,p:P(lt,0.4,0.1)});txt('+35,3°',740,1150,{size:90,color:'#fff',p:P(lt,0.4,0.2)});txt('1992 год',740,1235,{size:40,font:'M',weight:800,color:'#dfe7f5',p:P(lt,0.4,0.3)});
+   strike(740,1150,300,ease(cl((lt-0.9)/0.4)));stampT('+4,2°',1450,lt,1.4,HOT,80);}
+  src('euronews · Kursiv / Казгидромет');}
+ else if(id==='gap'){frame(t,'РАЗНИЦА');card(GOLD,t);const yv=thermo(300,380,1460,39.5);
+  x.save();x.globalAlpha=0.9;x.fillStyle=ICE;x.fillRect(276,yv(-51.6),48,6);x.restore();T.text('−51,6',220,yv(-51.6),{size:60,color:ICE,align:'right'});T.text('+39,5',220,yv(39.5),{size:60,color:HOT,align:'right'});
+  const p=ease(cl(lt/1.0));x.strokeStyle=GOLD;x.lineWidth=10;x.beginPath();x.moveTo(530,yv(39.5));x.lineTo(530,yv(39.5)+(yv(-51.6)-yv(39.5))*p);x.stroke();
+  {const q=back(cl((lt-0.6)/0.35),2);if(q>0){x.save();x.translate(790,880);x.scale(q,q);T.text('91°',0,0,{size:230,sticker:true,color:GOLD});x.restore();}}txt('между рекордами',790,1100,{size:50,font:'M',weight:800,color:'#fff',p:P(lt,0.4,1.0)});src('расчёт: 39,5 − (−51,6) = 91,1');}
+ else{frame(t,'ВОПРОС');card(GOLD,t);snow(t,20);T.text('МОРОЗ',540,560,{size:140,color:ICE});T.text('или',540,700,{size:70,font:'M',weight:800,color:'#fff'});T.text('ЖАРА?',540,850,{size:140,color:HOT});
+  T.text('что тяжелее?',540,1020,{size:60,color:'#fff'});
+  if(id==='cta'){const p=back(cl(lt/0.4),2);x.save();x.translate(540,1250);x.scale(p*1.6,p*1.6);x.translate(-540,0);chip('💬  ПИШИ В КОММЕНТАРИЯХ',0,GOLD);x.restore();}}
+ x.restore();
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789−≈.,«»?!—%×₸▼+'),document.fonts.load('800 40px M','0123456789 ·«»—_>→³₸−+%'),document.fonts.load(`40px ${T.EMO}`,'🇲🇳🇰🇿💬👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
