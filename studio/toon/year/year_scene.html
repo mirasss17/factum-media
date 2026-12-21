@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// «Кажется, я ничего не сделал за 2026» — месяц за месяцем (юмор, без голоса)
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;const INK='#1b1030';
+window.DUR=E+2.6;const MS=SH.m;
+const MON=[['ЯНВАРЬ','пережил каникулы|и оливье','🥗','#bfe3ff','#eaf6ff'],['ФЕВРАЛЬ','сходил в зал. Один раз.|Считается','🏋️','#d9d2ff','#f1eeff'],
+ ['МАРТ','подарил цветы|8 Марта','💐','#ffd6e8','#fff0f6'],['АПРЕЛЬ','переобул|машину','🚗','#c9f2c7','#effcee'],['МАЙ','первый шашлык|сезона','🍢','#ffe1b0','#fff6e6'],
+ ['ИЮНЬ','пережил жару','☀️','#ffd27a','#fff1c9'],['ИЮЛЬ','отпуск!|целых 5 дней','🏖️','#a8e6ff','#e8f9ff'],['АВГУСТ','купил тетради|к 1 сентября','📒','#ffe9a8','#fffbe8'],
+ ['СЕНТЯБРЬ','начал новую жизнь|с понедельника','💪','#ffcfb0','#fff0e6'],['ОКТЯБРЬ','нашёл тёплую|куртку','🧥','#f2c38f','#fdeedd'],['НОЯБРЬ','не упал|на первом гололёде','❄️','#cfe0f2','#f2f7fc'],
+ ['ДЕКАБРЬ','досмотрел|этот ролик','✅','#c8f7d8','#effef4']];
+const SHOTS=[[0,'hook'],[SH.b1[1],'turn'],...MS.map((t,i)=>[t,'m'+i]),[SH.b6[0],'win'],[SH.b6[1],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.03)s=q;return [s[1],t-s[0]];}
+function guy(t,X,Y,s,o){return T.blobChar(Object.assign({x:X,y:Y,s,col:'#7ec8ff',w:95,h:110,mood:'happy',blink:T.blink(t,X*0.01),eye:26,arms:[2.4,0.7],armLen:70,handCol:'#fff'},o));}
+function sofa(X,Y){x.fillStyle='#b5523b';x.strokeStyle=INK;x.lineWidth=8;T.rr(X-260,Y-150,520,170,40);x.fill();x.stroke();T.rr(X-300,Y-210,90,230,30);x.fill();x.stroke();T.rr(X+210,Y-210,90,230,30);x.fill();x.stroke();}
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||58,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:o.static});}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function floor(col,Y=1560){x.fillStyle=col;x.fillRect(0,Y,1080,1920-Y);x.strokeStyle=INK;x.lineWidth=8;x.beginPath();x.moveTo(0,Y);x.lineTo(1080,Y);x.stroke();}
+function calendar(X,Y,s,n){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=8;T.rr(-170,-150,340,300,20);x.fill();x.stroke();x.fillStyle='#e3263b';T.rr(-170,-150,340,80,20);x.fill();x.stroke();T.text('2026',0,-108,{size:52,color:'#fff'});
+ for(let k=0;k<12;k++){const r=Math.floor(k/4),q=k%4;const cx=-120+q*80,cy=-20+r*60;x.fillStyle=k<n?'#2ee59d':'#e8e8ee';T.rr(cx-30,cy-22,60,44,8);x.fill();if(k<n){x.strokeStyle=INK;x.lineWidth=6;x.beginPath();x.moveTo(cx-12,cy);x.lineTo(cx-2,cy+10);x.lineTo(cx+14,cy-10);x.stroke();}}x.restore();}
+function dots(n,lt){for(let k=0;k<12;k++){const X=100+k*80;x.fillStyle=k<n?'#2ee59d':(k===n?'#ffd23f':'rgba(27,16,48,.18)');x.beginPath();x.arc(X,160,k===n?22:16,0,7);x.fill();if(k<=n){x.strokeStyle=INK;x.lineWidth=4;x.stroke();}}}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.03]),[]);
+ if(id==='hook'||id==='turn'){bg('#6f7fa0','#c3cbe0');floor('#8a7a9a');sofa(540,1560);guy(t,540,1520,1.6,{mood:'sad',legs:false,arms:[1.9,1.2],look:[0,0.3],col:'#9fb3c8'});
+  cap('КАЖЕТСЯ,',330,0,lt,{size:100,static:true});cap('Я НИЧЕГО',460,0,lt,{size:96,static:true});cap('НЕ СДЕЛАЛ',580,0,lt,{size:96,static:true});cap('ЗА 2026 ГОД…',710,0,lt,{size:96,color:'#ffd23f',static:true});
+  if(id==='turn'){const p=back(cl(lt/0.35),2);x.save();x.translate(540,860);x.scale(p,p);T.text('проверим по месяцам 👇',0,0,{size:56,sticker:true,color:'#2ee59d'});x.restore();}
+  else calendar(820,980,0.8,0);}
+ else if(id[0]==='m'){const i=+id.slice(1);const [mn,txt,em,c1,c2]=MON[i];bg(c1,c2);floor(T.light(c1,-0.25));dots(i,lt);
+  const p=back(cl(lt/0.3),2);x.save();x.translate(540,330);x.scale(p,p);T.text(mn,0,0,{size:120,sticker:true,color:'#fff'});x.restore();
+  const j=Math.sin(lt*10)*0.15;guy(t,380,1560,1.75,{mood:i===1||i===5||i===10?'shock':'happy',arms:[3.6+j,-0.4-j],look:[0.5,-0.1]});
+  const q=back(cl((lt-0.1)/0.3),2.2);x.save();x.translate(790,1180);x.rotate(Math.sin(t*4)*0.08);x.scale(q,q);T.text(em,0,0,{size:240});x.restore();
+  txt.split('|').forEach((l,k)=>cap(l,540+k*100,0.15+k*0.1,lt,{size:66,color:k?'#ffd23f':'#fff'}));
+  x.fillStyle=INK;T.rr(800,1640,240,80,40);x.fill();T.text((i+1)+' / 12',920,1680,{size:40,color:'#fff'});}
+ else if(id==='win'||id==='cta'){bg('#ffd27a','#ff9e7a');T.confetti(t,SH.b6[0],7,110);floor('#c98a5a');guy(t,540,1600,1.4,{mood:'happy',arms:[3.9,-0.8+Math.sin(t*8)*0.2],look:[0,-0.2]});
+  calendar(540,830,1.1,12);cap('12 МЕСЯЦЕВ ✅',300,0,id==='win'?lt:9,{size:96,color:'#fff'});
+  if(id==='win'){cap('и это',1060,0.4,lt,{size:66,color:'#fff'});cap('«ничего»?',1160,0.55,lt,{size:80,color:'#ffd23f'});}
+  else{x.save();x.fillStyle='rgba(10,5,30,.7)';x.fillRect(0,0,1080,1920);const p=back(cl(lt/0.4),2);x.translate(540,860);x.scale(p,p);T.text('А ЧТО СДЕЛАЛ ТЫ?',0,-90,{size:70,sticker:true,color:'#fff'});T.text('одно дело за 2026 👇',0,40,{size:60,sticker:true,color:'#ffd23f'});T.text('пиши в комментариях',0,150,{size:54,sticker:true,color:'#fff'});x.restore();}}
+ x.restore();T.vignette(0.22);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789«»—, ?!…/'),document.fonts.load('800 40px M','0123456789 '),document.fonts.load(`40px ${T.EMO}`,'🥗🏋️💐🚗🍢☀️🏖️📒📅🧥❄️✅👇')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
