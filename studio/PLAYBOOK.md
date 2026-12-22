@@ -206,3 +206,17 @@ Paid vidIQ analytics is off-limits. When Claude in Chrome is connected, open ins
 - Если vidIQ даёт pacing too_close, ставим публикацию на suggestedPublishAt, а не ждём.
 - Gemini TTS быстро упирается в 429: при лимите резервная модель, иначе мультик без голоса с крупными подписями.
 - Риск: при 20 постах в день охват одного ролика обычно падает, Instagram может резать частые публикации. Следить по аналитике; если охват резко просел, предложить владельцу снизить частоту.
+
+## Скиллы на каждом этапе и самообучение (с 22.12.2026, по просьбе владельца)
+
+Владелец: «у тебя много скиллов для генерации видео, применяй их все, делай качественное видео, улучшай и учись». В каждом запуске загружать скиллы (Skill tool) по этапам:
+1. **Идея и факты:** social-media-skills:idea-generation-and-ideation, content-research-and-sourcing (2 источника на факт), trend-jacking, если есть свежий инфоповод.
+2. **Хук и сценарий:** social-media-skills:hook-writer, reels-script / short-form-video-script, storytelling-and-narrative (напряжение → поворот → вывод), scripting-and-storyboarding (раскадровка до кода).
+3. **Картинка:** lemo-opuscar (мультстили) — основной; metaphor-stickman-reel — для бессловесных метафор «А против Б»; dataviz + social-media-skills:infographic-and-data-viz — для цифр и графиков.
+4. **Звук:** social-media-skills:ai-music-and-sound (как рекомендации по структуре звука; сам звук numpy), DIRECTOR.md §6 lemo-opuscar.
+5. **Упаковка:** social-media-skills:caption-writer, hashtag-strategy, instagram-reels-publishing.
+6. **Рынок:** social-media-skills:viral-reverse-engineering + rea-video для разбора вирусных референсов (в 12:00-запуске).
+
+Не использовать (платно или недоступно): генерация видео vidIQ (≈120 кредитов за ролик, на счету 75), creative-claw (сервер закрыт сетью), Kling, Runway, Veo, Luma, HeyGen, Synthesia, Wan2.2 (нет GPU). Скиллы-подсказки к ним (kling, veo-3 и т.п.) можно читать ради приёмов промптинга и монтажа, но не генерировать.
+
+**Самообучение:** файл studio/LESSONS.md. Перед каждым роликом прочитать его; после каждого ролика дописать 1–3 урока: что было криво на контакт-листе и как исправил, что сработало. Уроки, повторившиеся 2+ раза, переносить в контрольный лист качества.
