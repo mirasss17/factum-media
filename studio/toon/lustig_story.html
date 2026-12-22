@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-cyrillic-900-normal.woff2)}
+@font-face{font-family:U9;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-cyrillic-800-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2);unicode-range:U+0000-00FF}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><script src="toon.js"></script><script src="tl.js"></script></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Виктор Люстиг продал Эйфелеву башню (1925) — история дня
+const c=document.getElementById('c'),x=c.getContext('2d');T.init(x);const {ease,back,cl}=T;const INK='#1b1030';
+window.DUR=E+2.6;const B=SH;
+const SHOTS=[[0,'hook'],[3.2,'coins'],[B.b1[1],'nodocs'],[B.b1[2],'notower'],[B.b2[0],'name'],[B.b2[1],'paper'],[B.b2[1]+3.4,'temp'],[B.b3[0],'forge'],[B.b3[0]+3.1,'role'],
+ [B.b4[0],'hotel'],[B.b4[0]+2.4,'meet'],[B.b4[1],'news'],[B.b4[2],'auction'],[B.b5[0],'dark'],[B.b5[1],'pick'],[B.b6[0],'poisson'],[B.b6[1],'pay'],[B.b7[0],'train'],[B.b7[0]+2.6,'read'],[B.b7[1],'wait'],
+ [B.b8[0],'nothing'],[B.b8[1],'shame'],[B.b8[2],'back'],[B.b9[0],'police'],[B.b9[0]+2.6,'flee'],[B.b9[1],'alcatraz'],[B.b10[0],'echo'],[B.b10[1],'q'],[B.b10[2],'cta']];
+window.EV=SHOTS.map(([t,k])=>({t,k}));
+function shot(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-0.05)s=q;return [s[1],t-s[0]];}
+const GOLD='#ffd23f',RED='#e3263b';
+const P=(lt,d=0.4,dl=0)=>ease(cl((lt-dl)/d));
+function cap(s,Y,t0,t,o={}){if(t<t0)return;T.sticker(s,o.x||540,Y,o.size||58,t0,t,{color:o.color||'#fff',rot:o.rot||0,static:o.static});}
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function floor(col,Y=1560){x.fillStyle=col;x.fillRect(0,Y,1080,1920-Y);x.strokeStyle=INK;x.lineWidth=8;x.beginPath();x.moveTo(0,Y);x.lineTo(1080,Y);x.stroke();}
+function stamp(s,X,Y,t0,t,rot,col=RED,sz=86){if(t<t0)return;const p=back(cl((t-t0)/0.3),2.5);x.save();x.translate(X,Y);x.rotate(rot);x.scale(2-p,2-p);x.globalAlpha=cl((t-t0)/0.15);x.font=`900 ${sz}px U9`;const w=x.measureText(s).width+80;x.strokeStyle=col;x.lineWidth=12;T.rr(-w/2,-sz*0.9,w,sz*1.8,18);x.stroke();T.text(s,0,4,{size:sz,color:col});x.restore();}
+function clouds(t,n,seed,y0,y1,sp=40){const r=T.rnd(seed);for(let k=0;k<n;k++){const s=0.8+r()*1.4;T.cloud(((r()*1400-t*sp*(0.5+r()))%1400+1400)%1400-200,y0+r()*(y1-y0),s,0.85);}}
+function tower(X,Y,s,col='#8a6a4a'){x.save();x.translate(X,Y);x.scale(s,s);x.strokeStyle=INK;x.lineWidth=7;x.fillStyle=col;
+ x.beginPath();x.moveTo(-170,0);x.quadraticCurveTo(-60,-260,-28,-560);x.lineTo(-10,-760);x.lineTo(10,-760);x.lineTo(28,-560);x.quadraticCurveTo(60,-260,170,0);x.lineTo(110,0);x.quadraticCurveTo(0,-170,-110,0);x.closePath();x.fill();x.stroke();
+ x.strokeStyle='rgba(27,16,48,.45)';x.lineWidth=4;for(let k=1;k<9;k++){const y=-k*80;const w=170*(1-k/9.2)**1.3;x.beginPath();x.moveTo(-w,y);x.lineTo(w,y-40);x.moveTo(w,y);x.lineTo(-w,y-40);x.stroke();}
+ x.fillStyle=col;x.strokeStyle=INK;x.lineWidth=7;T.rr(-120,-260,240,26,6);x.fill();x.stroke();T.rr(-70,-520,140,22,6);x.fill();x.stroke();x.beginPath();x.moveTo(0,-760);x.lineTo(0,-820);x.stroke();x.restore();}
+function paris(t,night){bg(night?'#1d2550':'#9fd3ff',night?'#47406e':'#fde7c8');clouds(t,4,5,180,520);x.fillStyle=night?'#2a2f55':'#c7b9a4';for(let k=0;k<9;k++){const h=200+((k*137)%5)*40;x.fillRect(k*130-20,1560-h,120,h);}floor(night?'#30284a':'#a88f6f');}
+function con(t,X,Y,s,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col:'#c9b2ff',w:92,h:118,mood:'smug',blink:T.blink(t,1.7),eye:25,arms:[2.4,0.7],armLen:70,handCol:'#fff',
+ acc:(cy,W,H)=>{x.fillStyle=INK;x.beginPath();x.ellipse(-22,cy+H*0.22,26,9,-0.25,0,7);x.ellipse(22,cy+H*0.22,26,9,0.25,0,7);x.fill();
+  x.fillStyle='#222';T.rr(-62,cy-H-80,124,90,10);x.fill();T.rr(-95,cy-H+2,190,18,8);x.fill();x.fillStyle=RED;x.fillRect(-62,cy-H-10,124,14);}},o));}
+function buyer(t,X,Y,s,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col:'#ffcf8a',w:100,h:110,mood:'happy',blink:T.blink(t,3.1),eye:24,arms:[2.4,0.7],armLen:66,handCol:'#fff',
+ acc:(cy,W,H)=>{x.fillStyle='#5a3a1a';T.rr(-70,cy-H-34,140,44,20);x.fill();}},o));}
+function dealer(t,X,Y,s,col,seed,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col,w:80,h:95,mood:'happy',blink:T.blink(t,seed),eye:20,arms:[2.4,0.7],armLen:55,handCol:'#fff'},o));}
+function cop(t,X,Y,s,o={}){return T.blobChar(Object.assign({x:X,y:Y,s,col:'#6f9bff',w:90,h:110,mood:'angry',blink:T.blink(t,5),eye:24,arms:[2.4,0.7],armLen:66,handCol:'#fff',
+ acc:(cy,W,H)=>{x.fillStyle='#1f2f6b';T.rr(-80,cy-H-30,160,50,14);x.fill();x.fillStyle=GOLD;x.beginPath();x.arc(0,cy-H-6,12,0,7);x.fill();}},o));}
+function paper(X,Y,s,lines,rot=0){x.save();x.translate(X,Y);x.rotate(rot);x.scale(s,s);x.fillStyle='#f4efe2';x.strokeStyle=INK;x.lineWidth=7;T.rr(-300,-380,600,760,14);x.fill();x.stroke();
+ T.text('LE JOURNAL',0,-310,{size:58,color:INK});x.fillStyle=INK;x.fillRect(-260,-260,520,6);lines.forEach((l,i)=>T.text(l[0],0,-170+i*120,{size:l[1]||54,color:l[2]||INK}));
+ x.fillStyle='rgba(27,16,48,.18)';for(let k=0;k<6;k++)x.fillRect(-250,170+k*30,500-(k%3)*90,12);x.restore();}
+function money(X,Y,s,rot=0){x.save();x.translate(X,Y);x.rotate(rot);x.scale(s,s);x.fillStyle='#8fd18a';x.strokeStyle=INK;x.lineWidth=5;T.rr(-70,-36,140,72,8);x.fill();x.stroke();T.text('₣',0,4,{size:46,color:'#2d6b2a'});x.restore();}
+function coinsRain(t,t0,n=14){const k=t-t0;if(k<0)return;const r=T.rnd(4);for(let i=0;i<n;i++){const X=200+r()*680,v=600+r()*400;const Y=-100+((k*v+r()*900)%1500);money(X,Y,0.9,Math.sin(k*4+i));}}
+function spot(X,a=0.75){x.save();x.fillStyle=`rgba(5,3,15,${a})`;x.beginPath();x.rect(0,0,1080,1920);x.moveTo(X+190,1500);x.ellipse(X,1500,190,90,0,0,Math.PI*2,true);x.fill();
+ const g=x.createLinearGradient(X,0,X,1500);g.addColorStop(0,'rgba(255,240,180,.0)');g.addColorStop(1,'rgba(255,240,180,.25)');x.fillStyle=g;x.beginPath();x.moveTo(X-40,0);x.lineTo(X+40,0);x.lineTo(X+190,1500);x.lineTo(X-190,1500);x.fill();x.restore();}
+function train(X,Y,s){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle='#2f4b7c';x.strokeStyle=INK;x.lineWidth=7;T.rr(-260,-160,340,160,18);x.fill();x.stroke();T.rr(80,-110,200,110,14);x.fill();x.stroke();
+ x.fillStyle='#ffd88a';for(let k=0;k<3;k++){T.rr(-230+k*100,-130,70,60,8);x.fill();x.stroke();}x.fillStyle='#222';for(const w of[-200,-60,160]){x.beginPath();x.arc(w,10,40,0,7);x.fill();}x.fillStyle='#555';T.rr(200,-190,40,80,6);x.fill();x.restore();}
+function bars(a=1){x.save();x.globalAlpha=a;x.fillStyle='#3a3f4a';for(let k=0;k<8;k++){x.fillRect(80+k*130,300,26,1300);}x.fillRect(60,300,960,30);x.fillRect(60,1570,960,30);x.restore();}
+window.renderAt=function(t){x.setTransform(1,0,0,1,0,0);const [id,lt]=shot(t);
+ x.save();T.camera(t,SHOTS.map(s=>[s[0],0.025]),[]);
+ if(id==='hook'||id==='coins'||id==='nodocs'||id==='notower'){paris(t);tower(760,1560,1.05);
+  con(t,330,1580,1.5,{mood:'smug',arms:[3.9,0.6],talk:id==='hook'?T.talk(lt,[[0.2,3]]):0});
+  x.save();x.translate(250,820);x.rotate(-0.08);x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=7;T.rr(-140,-60,280,120,14);x.fill();x.stroke();T.text('ПРОДАНО',0,4,{size:46,color:RED});x.restore();
+  cap('1925',230,0,lt,{size:90,color:GOLD,static:true});cap('ОН ПРОДАЛ',350,0,lt,{size:92,static:true});cap('ЭЙФЕЛЕВУ БАШНЮ',470,0,lt,{size:68,static:true,color:'#fff'});
+  if(id==='coins')coinsRain(t,SHOTS[1][0]);
+  if(id==='nodocs')stamp('БЕЗ ДОКУМЕНТОВ',540,680,0.05,lt,-0.06,RED,62);
+  if(id==='notower'){stamp('БЕЗ ДОКУМЕНТОВ',540,680,-1,lt,-0.06,RED,62);stamp('И БЕЗ БАШНИ',540,830,0.05,lt,0.05,'#1d7a3a',70);}}
+ else if(id==='name'){paris(t);con(t,540,1600,1.9,{mood:'smug',arms:[3.7,-0.3],look:[0,-0.1]});cap('ВИКТОР',330,0.05,lt,{size:110});cap('ЛЮСТИГ',460,0.15,lt,{size:120,color:GOLD});cap('мошенник с манерами графа',590,0.4,lt,{size:46});}
+ else if(id==='paper'){bg('#efe3c8','#d6c29a');con(t,880,1650,1.0,{mood:'happy',look:[-0.6,-0.3]});const p=back(cl(lt/0.4),1.8);paper(480,900,0.95*p,[['БАШНЯ РЖАВЕЕТ',62,RED],['РЕМОНТ',58],['СТОИТ ДОРОГО',58]],-0.04);cap('💡',1450,1.2,lt,{size:110,x:880});}
+ else if(id==='temp'){paris(t);tower(540,1560,1.1);cap('ПОСТРОЕНА В 1889',300,0.05,lt,{size:66});cap('РАЗРЕШЕНИЕ —',420,0.3,lt,{size:66});cap('НА 20 ЛЕТ',540,0.5,lt,{size:96,color:GOLD});}
+ else if(id==='forge'||id==='role'){bg('#dfe9f5','#b9c9de');floor('#8d9db3');
+  if(id==='forge'){const n=Math.min(4,Math.floor(lt*2));for(let k=0;k<n;k++){x.save();x.translate(540+(k-1.5)*40,900+k*-20);x.rotate((k-1.5)*0.06);x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=6;T.rr(-230,-300,460,600,10);x.fill();x.stroke();
+    T.text('RÉPUBLIQUE',0,-230,{size:40,color:'#2f4b7c'});T.text('FRANÇAISE',0,-180,{size:40,color:'#2f4b7c'});x.fillStyle='rgba(27,16,48,.2)';for(let j=0;j<7;j++)x.fillRect(-180,-100+j*50,360-(j%2)*80,12);x.restore();}
+   cap('ФАЛЬШИВЫЕ БЛАНКИ',300,0.05,lt,{size:64});con(t,200,1700,0.9,{mood:'smug',look:[0.6,-0.4]});stamp('ПОДДЕЛКА',800,1350,1.6,lt,0.1,RED,54);}
+  else{con(t,540,1620,1.7,{mood:'smug',arms:[3.4,-0.2],acc2:1});x.fillStyle=GOLD;x.strokeStyle=INK;x.lineWidth=5;x.beginPath();x.arc(620,1200,40,0,7);x.fill();x.stroke();
+   cap('«ЗАМЕСТИТЕЛЬ',280,0.05,lt,{size:70});cap('ДИРЕКТОРА»',390,0.15,lt,{size:70});cap('министерство почт',520,0.35,lt,{size:52,color:GOLD});cap('и телеграфов',600,0.45,lt,{size:52,color:GOLD});}}
+ else if(id==='hotel'||id==='meet'||id==='news'||id==='auction'){
+  if(id==='hotel'){paris(t,true);x.fillStyle='#e8dcc4';x.strokeStyle=INK;x.lineWidth=8;T.rr(140,620,800,940,10);x.fill();x.stroke();x.fillStyle='#ffd88a';for(let r=0;r<4;r++)for(let q=0;q<5;q++){T.rr(190+q*150,700+r*180,90,120,8);x.fill();x.stroke();}
+   x.fillStyle=RED;T.rr(340,560,400,90,12);x.fill();x.stroke();T.text('HÔTEL DE CRILLON',540,606,{size:38,color:'#fff'});
+   const cols=['#ffb3a0','#a0e0ff','#c8f0a0','#ffe08a','#d9b3ff'];cols.forEach((col,i)=>{const X=1200-((lt*260+i*150)%1400);dealer(t,X,1640,0.85,col,i+1,{legPhase:t*10+i,look:[-0.6,0]});});cap('5 ТОРГОВЦЕВ',270,0.05,lt,{size:72});cap('МЕТАЛЛОЛОМОМ',370,0.15,lt,{size:66});cap('тайная встреча',470,0.3,lt,{size:50,color:GOLD});}
+  else{bg('#6b3a3a','#2e1a24');x.fillStyle='#7a4a2a';x.strokeStyle=INK;x.lineWidth=8;T.rr(90,1320,900,90,20);x.fill();x.stroke();
+   const cols=['#ffb3a0','#a0e0ff','#c8f0a0','#ffe08a','#d9b3ff'];cols.forEach((col,i)=>dealer(t,170+i*185,1330,0.75,col,i+1,{legs:false,look:[0,-0.3],mood:id==='news'?'shock':'happy'}));
+   con(t,540,900,1.05,{legs:false,mood:'smug',talk:T.talk(lt,[[0.1,2.2]]),arms:id==='meet'?[2.0,1.1]:[3.8,-0.6]});
+   if(id==='meet')T.bubble(['Тсс… это секретно 🤫'],540,380,540,640,lt,0.05,9,{size:58});
+   if(id==='news')T.bubble(['Башню сносят!'],540,380,540,640,lt,0.05,9,{size:70});
+   if(id==='auction'){T.bubble(['Металл — с аукциона'],540,380,540,640,lt,0.05,9,{size:60});T.text('🔨',880,1150+Math.abs(Math.sin(lt*6))*-40,{size:150});}}}
+ else if(id==='dark'||id==='pick'){bg('#2a2140','#120d20');floor('#1e1730');const cols=['#ffb3a0','#a0e0ff','#ffcf8a','#ffe08a','#d9b3ff'];
+  cols.forEach((col,i)=>{if(i===2)buyer(t,180+i*180,1600,0.9,{mood:id==='pick'?'shock':'happy',look:[0,-0.2]});else dealer(t,180+i*180,1600,0.9,col,i+1,{look:[0,-0.2]});});
+  if(id==='dark'){spot(540+Math.sin(lt*2.2)*380,0.7);cap('САМОЕ ХИТРОЕ —',320,0.05,lt,{size:72});cap('КОГО ОН ВЫБРАЛ',440,0.3,lt,{size:72,color:GOLD});}
+  else{spot(540,0.78);cap('ВОТ ЕГО',320,0.05,lt,{size:80,color:GOLD});T.text('👇',540,1150+Math.sin(t*6)*15,{size:110});}}
+ else if(id==='poisson'){bg('#ffe3c2','#ffc6a0');floor('#d49a72');buyer(t,360,1640,1.6,{mood:'happy',look:[0.6,-0.4],arms:[2.3,0.6]});
+  cap('АНДРЕ ПУАССОН',260,0.05,lt,{size:84});T.bubble(['🎩 🥂 🏰'],760,820,520,1150,lt,0.4,9,{size:110});cap('мечтал пробиться',380,0.8,lt,{size:56});cap('в высший свет',460,0.9,lt,{size:60,color:'#b0462a'});}
+ else if(id==='pay'){bg('#e6f5e0','#bfe3b5');floor('#8fbf80');buyer(t,260,1640,1.3,{mood:'happy',arms:[0.2,0.6]});con(t,820,1640,1.3,{mood:'smug',arms:[2.4,3.0]});
+  const k=cl(lt/1.2);for(let i=0;i<4;i++)money(330+k*420+i*12,1120-Math.sin(k*Math.PI)*260-i*30,1,0.2*i);cap('ДЕНЬГИ ЗА БАШНЮ',300,0.05,lt,{size:78});
+  if(lt>2){const q=back(cl((lt-2)/0.35),2);x.save();x.translate(560,820);x.scale(q,q);x.rotate(-0.05);x.fillStyle='#fff7d6';x.strokeStyle=INK;x.lineWidth=7;T.rr(-170,-90,340,180,12);x.fill();x.stroke();T.text('ВЗЯТКА',0,4,{size:56,color:RED});x.restore();cap('+ сверху',460,2.2,lt,{size:66,color:RED});}}
+ else if(id==='train'||id==='read'||id==='wait'){
+  if(id==='train'){bg('#bfe6ff','#f5fbff');clouds(t,4,8,200,600,120);T.hills(1350,'#9be07a',50,1.2,t,1.5);floor('#8a7a6a',1600);x.fillStyle='#555';x.fillRect(0,1610,1080,14);train(540+Math.sin(t*20)*3,1590,1.2);
+   cap('С ДЕНЬГАМИ —',280,0.05,lt,{size:70});cap('В АВСТРИЮ',390,0.15,lt,{size:80,color:GOLD});T.text('💰',680,1330,{size:90});}
+  else{bg('#3a2f55','#221a35');floor('#2b2340');con(t,540,1640,1.4,{mood:id==='wait'?'sad':'happy',look:[0,0.3],arms:[1.2,1.9]});paper(540,1180,0.5,[['?',90]],0);
+   const d=Math.floor(lt*3)+1;x.fillStyle='#fff';x.strokeStyle=INK;x.lineWidth=6;T.rr(760,330,240,220,16);x.fill();x.stroke();T.text('ДЕНЬ',880,390,{size:40,color:INK});T.text(String(id==='read'?d:d+7),880,480,{size:90,color:RED});
+   cap(id==='read'?'КАЖДЫЙ ДЕНЬ —':'ЖДАЛ СКАНДАЛА…',330,0.05,lt,{size:52,x:390});if(id==='read')cap('ГАЗЕТЫ',440,0.2,lt,{size:80,x:400,color:GOLD});}}
+ else if(id==='nothing'){bg('#efe3c8','#d6c29a');const p=back(cl(lt/0.4),1.8);paper(540,900,1.0*p,[['ПРО БАШНЮ —',60],['НИ СЛОВА',76,RED]],0.03);}
+ else if(id==='shame'){bg('#ffd9e0','#ffb3c3');floor('#d98a9a');buyer(t,360,1640,1.5,{mood:'sad',look:[-0.5,0.4],arms:[1.4,1.7],blushA:0.9});T.sweat(500,1120,t);
+  x.fillStyle='#e8eef8';x.strokeStyle=INK;x.lineWidth=8;T.rr(640,700,380,860,10);x.fill();x.stroke();x.fillStyle='#2f4b7c';T.rr(640,640,380,90,10);x.fill();x.stroke();T.text('POLICE',830,686,{size:52,color:'#fff'});x.fillStyle='#8a6a4a';T.rr(720,1080,220,480,10);x.fill();x.stroke();
+  cap('СЛИШКОМ СТЫДНО',300,0.05,lt,{size:76});cap('идти в полицию',410,0.25,lt,{size:58,color:'#b0462a'});}
+ else if(id==='back'){paris(t,true);tower(780,1560,0.95,'#6a5a7a');const k=ease(cl(lt/1.2));con(t,-150+k*480,1620,1.4,{mood:'smug',legPhase:t*10,look:[0.7,0]});
+  x.save();x.translate(-150+k*480+150,1450);x.fillStyle='#7a4a2a';x.strokeStyle=INK;x.lineWidth=6;T.rr(-70,-50,140,100,12);x.fill();x.stroke();x.restore();
+  cap('И ТОГДА ОН',300,0.1,lt,{size:70});cap('ВЕРНУЛСЯ…',400,0.2,lt,{size:70});if(lt>1.6)stamp('ПРОДАТЬ ЕЩЁ РАЗ?!',540,600,1.6,lt,-0.05,GOLD,62);}
+ else if(id==='police'||id==='flee'){paris(t);
+  if(id==='police'){dealer(t,330,1640,1.2,'#a0e0ff',7,{mood:'angry',talk:T.talk(lt,[[0.1,2]]),look:[0.6,0]});cop(t,760,1640,1.3,{look:[-0.6,0]});T.text('🚨',540,950+Math.sin(t*12)*8,{size:130});
+   cap('ВТОРОЙ ПОКУПАТЕЛЬ',300,0.05,lt,{size:60});cap('ПОШЁЛ В ПОЛИЦИЮ',410,0.2,lt,{size:70,color:GOLD});}
+  else{T.speedLines(t,0.6);const k=lt*500;con(t,1200-k,1620,1.2,{mood:'shock',legPhase:t*18,look:[-0.8,0]});cop(t,1600-k,1640,1.1,{legPhase:t*16,look:[-0.8,0]});cap('СНОВА БЕЖАТЬ',300,0.05,lt,{size:84});cap('из Франции',410,0.2,lt,{size:62,color:GOLD});}}
+ else if(id==='alcatraz'){bg('#5a7a9a','#9db6cc');x.fillStyle='#3d6a8a';x.fillRect(0,1300,1080,620);x.fillStyle='#8a8a7a';x.strokeStyle=INK;x.lineWidth=7;x.beginPath();x.moveTo(140,1320);x.quadraticCurveTo(540,1060,940,1320);x.closePath();x.fill();x.stroke();
+  x.fillStyle='#e8e2d2';T.rr(330,1060,420,200,8);x.fill();x.stroke();T.rr(640,920,60,160,6);x.fill();x.stroke();
+  con(t,540,760,0.9,{legs:false,mood:'sad',look:[0,0.3]});x.save();x.translate(0,0);x.fillStyle='#3a3f4a';for(let k=0;k<6;k++)x.fillRect(360+k*72,420,16,440);x.fillRect(340,410,400,20);x.fillRect(340,850,400,20);x.restore();
+  cap('А ЗАКОНЧИЛ ОН',230,0.05,lt,{size:70});cap('В АЛЬКАТРАСЕ',340,0.2,lt,{size:90,color:GOLD});}
+ else{paris(t,true);tower(540,1560,1.15,'#c9a24a');T.sparkles(t,30,3,'#ffe9a0',[0,0,1080,1300]);
+  if(id==='echo'){cap('ЧЕЛОВЕК,',300,0.05,lt,{size:84});cap('КОТОРЫЙ ПРОДАЛ',410,0.15,lt,{size:76});cap('ЭЙФЕЛЕВУ БАШНЮ',520,0.25,lt,{size:70,color:GOLD});con(t,200,1640,1.0,{mood:'smug'});}
+  else{x.save();x.fillStyle='rgba(10,5,30,.55)';x.fillRect(0,0,1080,1920);x.restore();const p=back(cl(lt/0.4),2);x.save();x.translate(540,700);x.scale(p,p);T.text('А ТЫ БЫ КУПИЛСЯ?',0,-60,{size:74,sticker:true,color:'#fff'});
+   if(id==='cta')T.text('пиши в комментариях 👇',0,90,{size:56,sticker:true,color:GOLD});x.restore();}}
+ x.restore();T.vignette(0.22);
+};
+Promise.all([document.fonts.load('900 60px U9'),document.fonts.load('900 60px U9','0123456789«»—, ?!…₣ÉÔÇ'),document.fonts.load('800 40px M','0123456789 '),document.fonts.load(`40px ${T.EMO}`,'💡🤫🔨👇🎩🥂🏰💰🚨')]).then(()=>{window.renderAt(0);window.ready=true;});
+</script></body></html>
