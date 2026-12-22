@@ -160,3 +160,8 @@ Line 1 = hook/aphorism. 2–4 short lines. CTA that triggers comments (opinion, 
 
 ## Analytics
 Paid vidIQ analytics is off-limits. When Claude in Chrome is connected, open instagram.com/factum.today/reels/, read view counts, and write a short "what works" note at the top of LOG.md; bias the next runs toward the winners.
+
+## Market research 22.12.2026
+- Обзоры декабря (MEAN CEO, Virlo, Vaizle): растут «спор персонажей» (multi-character debate) и сериалы с персонажами-предметами с быстрым эмоциональным разворотом; ролики до 30 с дают лучшую досмотренность; ностальгия и праздничный вайб в топе.
+- Сделано 22.12: «Наличка vs Карта» — спор двух персонажей toon.js без голоса, разворот через реальный факт (MIT: $29 vs $61) + факт КЗ (≈90% безнала). 28 с.
+- Идея серии: «X vs Y» о деньгах (аренда vs ипотека, депозит vs золото, такси vs своя машина) — каждый раз один проверенный факт как «удар».
