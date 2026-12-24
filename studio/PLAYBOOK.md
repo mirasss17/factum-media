@@ -136,6 +136,9 @@ What we do now:
 7. Each run takes its slot from `studio/PLAN_<date>.md`; log the foreign analog in the LOG row.
 8. Measure: views at 24 h per reel → keep formats that beat the median ×3, drop the rest. vidIQ analytics costs 5 credits/call (balance 2, refills 08.12) — use when available.
 
+## ⛔ BRAND RULE 24.12.2026 (из аналитики)
+Ролики с названием бренда/компании в хуке, озвучке или надписях кадра (Nokia, KFC, Monopoly, Apple, Mizuho, Bitcoin) получили 0–2 показа против 100–140 у остальных. Не писать товарные знаки на экране и в озвучке; компанию описывать словами, имя — только в подписи ниже первой строки. Темы про бренды — минимальный вес, пока гипотеза не опровергнута.
+
 ## ⛔ OWNER RULE 09.12 (Мирас): «Делай нормальные темы с хуками, а не вопросы с вариантами ответов»
 - NO quizzes / polls / «А, Б или В» / «ТОЙ или НЕТ» chips on frame 0 or anywhere. Format D (kinetic quiz) is RETIRED.
 - Frame 0 = a hook STATEMENT that hits: shock number, bold claim, conflict, secret, open loop («Казахстан ждал этого 32 года», «20 зарплат за один вечер», «В Германии платят в 5 раз больше — но есть подвох»).
