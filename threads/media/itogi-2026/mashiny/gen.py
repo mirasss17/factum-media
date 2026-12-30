@@ -1,0 +1,11 @@
+import sys;sys.path.insert(0,'..')
+from tpl import *
+D=Deck('машины','КАО, АКАБ · январь–ноябрь 2026')
+D.add(cover('🇰🇿 итоги года','машины<br>2026','210 633','новых авто продали за 11 месяцев<br>это всего на <b>+1,6%</b> больше, чем год назад',7),True)
+D.add('<h2>рынок<br>притормозил</h2>'+rows(('январь–ноябрь 2025','207 395'),('январь–ноябрь 2026','210 633'),('рост','+1,6%'),('только ноябрь 2026','22,9 тыс.'))+'<div class="note">аналитики ждут по итогам года<br>рост всего около <b>1%</b> — после рекордного 2025</div>',src='КАО, Orbis Auto, kursiv.media · 2026')
+D.add('<h2>китай забирает<br>половину рынка 🇨🇳</h2><div class="cardx sm"><div class="num">44,5%</div><div class="what">доля китайских марок</div></div><div class="note"><b>6 из 10</b> самых продаваемых брендов<br>в 2026 году — китайские</div><p class="lead">продажи hyundai упали почти на четверть, geely — больше чем на 25%</p>',src='АКАБ, the-tenge.kz · декабрь 2026')
+D.add('<h2>кто лидер</h2><p class="lead">продажи в ноябре 2026, штук</p>'+bar('chevrolet',4836,5000,'#ff5a3c','4 836')+bar('hyundai',3206,5000,'#f08a24','3 206')+bar('kia · 4-е место',2248,5000,'#2f9e6e','2 248')+'<p class="lead">в январе первой была kia (2 774), за ней hyundai и chevrolet — за год лидеры поменялись</p>',src='КАО, bizmedia.kz · 2026')
+D.add('<h2>что это значит</h2><div class="list">'+li('🚗','рынок почти не растёт: <b>+1,6%</b> после рекордного 2025')+li('🇨🇳','китайцы теснят корейцев: changan уже догоняет hyundai')+li('🔄','за год сменился лидер: kia → chevrolet')+'</div>',src='КАО, the-tenge.kz · 2026')
+D.add('<h2>январь vs ноябрь</h2><p class="lead">топ-3 бренда месяца</p><div class="duo"><div class="dc"><div class="cap">январь</div><div class="dn" style="font-size:44px">1. kia<br>2. hyundai<br>3. chevrolet</div></div><div class="dc"><div class="cap">ноябрь</div><div class="dn" style="font-size:44px">1. chevrolet<br>2. hyundai<br>4. kia</div></div></div>',src='КАО · 2026')
+D.add(end('на чём ездите<br>вы?','и что купили бы в 2027?<br>пишите в комментах 👇'),True)
+D.save()
