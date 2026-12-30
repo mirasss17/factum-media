@@ -1,0 +1,10 @@
+import sys;sys.path.insert(0,'..')
+from tpl import *
+D=Deck('ЕНТ','Минобрнауки РК · 2026')
+D.add(cover('🇰🇿 итоги года','ЕНТ<br>2026','69','средний балл из 140<br>по итогам основного ЕНТ',6),True)
+D.add('<h2>сколько сдавали</h2>'+rows(('сдавали ЕНТ','≈233 тыс.'),('прошли порог','≈177 тыс. · 76%'),('средний балл','69 из 140'))+'<div class="note">каждый <b>4-й</b> не набрал<br>пороговый балл</div>',src='Минобрнауки, inbusiness.kz · 2026')
+D.add('<h2>максимум —<br>140 баллов 🏆</h2><div class="person"><div class="nm">әсет альтаир</div><div class="ds">павлодарская область</div></div><div class="person"><div class="nm">балхан альфия</div><div class="ds">кызылординская область</div></div>',src='Минобрнауки · 2026')
+D.add('<h2>нарушения</h2><div class="duo"><div class="dc"><div class="cap">выявлено нарушений</div><div class="dn">890</div></div><div class="dc"><div class="cap">аннулировали результат</div><div class="dn">361</div></div></div><p class="lead">за нарушение во время теста результат аннулируют — и год подготовки впустую</p>',src='regtv.kz · июль 2026')
+D.add('<h2>для гранта</h2><div class="cardx sm"><div class="num" style="color:#161616">~92</div><div class="what">средний балл у получивших грант<br><span class="cap">по разбору php.academy, не официальная статистика</span></div></div><p class="lead">то есть для гранта нужно примерно на 23 балла больше среднего</p>',src='php.academy · 2026')
+D.add(end('сколько вы<br>набрали на ЕНТ?','признавайтесь 😅<br>и помогло ли это в жизни? 👇'),True)
+D.save()
